@@ -37,27 +37,27 @@ The LLMs tend to be over-inclusive, which allows researchers to safely double-ch
 
 **Conclusion**
 
-`AIscreenR` should currently be utilized to prioritize screening rather than to replace human review entirely. This tool can safely be used as a second screener for title and abstract screening in an evidence synthesis, such as the one conducted by the HZV team. Fine tuning the prompts is crucial. The recall and specificity values align with the recommendations of Vembye et al. [@vembye2025] for a trustworthy an valid use of `AIscreenR` in evidence synthesis. Further validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research.
+`AIscreenR` should currently be utilized to prioritize screening rather than to replace human review entirely. This tool can safely be used as a second screener for title and abstract screening in an evidence synthesis, such as the one conducted by the HZV team. Fine tuning the prompts is crucial. The recall and specificity values align with the recommendations of ([Vembye et al., 2025](#references)) for a trustworthy an valid use of `AIscreenR` in evidence synthesis. Further validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research.
 
 # Background
 
 ## AIscreenR
 
-`AIscreenR` [@vembye2025] is an R package designed to streamline the title and abstract screening phase of evidence synthesis by deploying Large Language Models (LLMs) through the [OpenAI API](https://openai.com/nb-NO/api/). `AIscreenR` provides a communication interface between researchers and large language models (LLMs). Researchers instruct the LLM to assess the eligibility of a study by using a prompt that mirrors the selection criteria. It is most commonly used to reduce the immense manual workload of evidence synthesis, particularly by serving as an efficient "second reviewer" that can accurately identify and remove irrelevant studies [@vembye2025].
+`AIscreenR` ([Vembye et al., 2025](#references)) is an R package designed to streamline the title and abstract screening phase of evidence synthesis by deploying Large Language Models (LLMs) through the [OpenAI API](https://openai.com/nb-NO/api/). `AIscreenR` provides a communication interface between researchers and large language models (LLMs). Researchers instruct the LLM to assess the eligibility of a study by using a prompt that mirrors the selection criteria. It is most commonly used to reduce the immense manual workload of evidence synthesis, particularly by serving as an efficient "second reviewer" that can accurately identify and remove irrelevant studies ([Vembye et al., 2025](#references)).
 
-`AIscreenR`'s performance was validated in 2025, using as a benchmark the screening decisions from 22 high-quality systematic reviews with different levels of complexity [@vembye2025]. `AIscreenR` showed that the LLM performed on par with, and in some cases even better than, human reviewers in title and abstract screening [@vembye2025]. The tool demonstrated high accuracy and reliability, especially when a "human-in-the-loop" strategy was employed.
+`AIscreenR`'s performance was validated in 2025, using as a benchmark the screening decisions from 22 high-quality systematic reviews with different levels of complexity ([Vembye et al., 2025](#references)). `AIscreenR` showed that the LLM performed on par with, and in some cases even better than, human reviewers in title and abstract screening. The tool demonstrated high accuracy and reliability, especially when a "human-in-the-loop" strategy was employed ([Vembye et al., 2025](#references)).
 
 # Objective
 
-To evaluate the performance of `AIscreenR` in screening references at the title and abstract level, using a health technology assessment on herpes zoster vaccination as the gold-standard comparative benchmark.\
+To evaluate the performance of `AIscreenR` in screening references at the title and abstract level, using a health technology assessment on herpes zoster vaccination as the gold-standard comparative benchmark.
 
 # Methods
 
-This proof-of-concept evaluation is conducted to better understand the performance of `AIscreenR` in title and abstract selection within evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as the screener for relevant vaccine research to be mapped into a living evidence map (acronym: LEVAK). The methodological framework adheres to recent guidance presented by Cochrane [@Gartlehner2026].
+This proof-of-concept evaluation is conducted to better understand the performance of `AIscreenR` in title and abstract selection within evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as the screener for relevant vaccine research to be mapped into a living evidence map (acronym: LEVAK). The methodological framework adheres to recent guidance presented by Cochrane ([Gartlehner et al., 2026](#references)).
 
-As detailed in the full HZV report [@HZV_FHI2026], an experienced librarian searched in electronic databases by an experienced librarian. Pairs of researchers manually and independently screened the studies and resolved disagreements on inclusion via consensus. The final list of included and excluded studies was provided by the HZV project leader (Eli Heen) in a RIS file. The following sections of the document outline the data cleaning and preparation, as well as the `AIscreenR` pipeline used to execute the screening.
+As detailed in the full HZV report ([Heen et al., 2026](#references)), an experienced librarian searched in electronic databases by an experienced librarian. Pairs of researchers manually and independently screened the studies and resolved disagreements on inclusion via consensus. The final list of included and excluded studies was provided by the HZV project leader (Eli Heen) in a RIS file. The following sections of the document outline the data cleaning and preparation, as well as the `AIscreenR` pipeline used to execute the screening.
 
-We constructed a confusion matrix to display the performance of `AIscreenR` compared to the final screening decisions from the HZV report [@HZV_FHI2026]. In evidence synthesis, the confusion matrix help us in [@ghosh2022a]:
+We constructed a confusion matrix to display the performance of `AIscreenR` compared to the final screening decisions from the HZV report ([Heen et al., 2026](#references)). In evidence synthesis, the confusion matrix help us in ([Ghosh et al., 2022](#references)):
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -451,7 +451,7 @@ Now that the data are clean with unique values of either included and excluded b
 
 ## Analyzing the results
 
-`AIscreenR` (and other AI tools) is seen as a diagnostic tool, detecting relevant references for the review question and excluding irrelevant ones. There are two primary entries: the binary inclusion/exclusion decisions made by the HZV team (human reviewers) and those made by `AIscreenR`. This comparison results in a 2x2 table, which we refer to as a 'Confusion Matrix' [@ghosh2022a].
+`AIscreenR` (and other AI tools) is seen as a diagnostic tool, detecting relevant references for the review question and excluding irrelevant ones. There are two primary entries: the binary inclusion/exclusion decisions made by the HZV team (human reviewers) and those made by `AIscreenR`. This comparison results in a 2x2 table, which we refer to as a 'Confusion Matrix' ([Ghosh et al., 2022](#references)).
 
 ### Confusion matrix
 
@@ -740,7 +740,7 @@ The fine-tuned prompt reduced the FNs rate by 60%.
 
 ## False Negative analysis using GPT-5-mini
 
-We evaluate the comparative performance of OpenAI’s recent model, GPT-5-mini, which is optimized for high-volume requests and offers greater speed than GPT-4o-mini. According to OpenAI’s technical documentation [@openai_models_docs], GPT-5-mini excels in efficiency, featuring a 400K token context window, which is a significant increase over the 128K window found in GPT-4o-mini. Newer models will be tested in future updates of this work.
+We evaluate the comparative performance of OpenAI’s recent model, GPT-5-mini, which is optimized for high-volume requests and offers greater speed than GPT-4o-mini. According to OpenAI’s technical documentation ([OpenAI, 2026](#references)), GPT-5-mini excels in efficiency, featuring a 400K token context window, which is a significant increase over the 128K window found in GPT-4o-mini. Newer models will be tested in future updates of this work.
 
 To validate the performance of GPT-5-mini in controlling false negatives (FNs), we re-ran the original prompt on the identified FN cases and switched the model variable to GPT-5-mini, and compared the results.
 
