@@ -1080,14 +1080,13 @@ The evaluation of the **HZV screening using gpt-5-mini** is shown in
 Table 6: Confusion matrix AIscreenR vs HZV team - optimised prompt using
 gpt-5-mini
 
-<div class="cell-output cell-output-stdout">
+<div class="cell-output-display">
 
-    | | AIscreenR | |
-    |:---|---:|---:|
-    | Human reviewers | Included | Excluded |
-    | Included | 107 | 16 |
-    | Excluded | 1972 | 9337 |
-    | Total | 2079 | 9353 |
+| Human reviewers | AIscreenR: Included | AIscreenR: Excluded |
+|:----------------|--------------------:|--------------------:|
+| Included        |                 107 |                  16 |
+| Excluded        |                1972 |                9337 |
+| Total           |                2079 |                9353 |
 
 </div>
 
