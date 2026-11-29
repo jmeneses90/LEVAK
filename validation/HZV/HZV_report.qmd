@@ -880,16 +880,12 @@ View(HZV_confusion2_final)
 The evaluation of the **HZV screening 2 using** **gpt-4o-mini** (n = 11,445 references from the searches) is shown in @tbl-confusion-matrix2_gpt4omini.
 
 ```{r}
+```{r}
 #| label: tbl-confusion-matrix2_gpt4omini
 #| tbl-cap: "Confusion matrix AIscreenR vs HZV team - optimised prompt using gpt-4o-mini"
 #| echo: false
 #| warning: false
 #| message: false
-
-library(dplyr)
-library(gt)
-library(knitr)
-library(writexl)
 
 # 1. Prepare ordered matrix table
 confusion2_ordered <- HZV_confusion2_final %>%
@@ -900,7 +896,7 @@ confusion2_ordered <- HZV_confusion2_final %>%
 # 2. Saving the Excel file for this table
 write_xlsx(HZV_confusion2_final, "validation/HZV/outputs/HZV_confusion2_final.xlsx")
 
-# 3. Display table (gt object in HTML; Markdown table with AIscreenR header row in GFM)
+# 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
 if (knitr::is_html_output()) {
   confusion2_ordered %>%
     gt(rowname_col = "Human") %>%
@@ -921,29 +917,23 @@ if (knitr::is_html_output()) {
     ) %>%
     opt_stylize(color = "blue", style = 1)
 } else {
-  totals_row <- confusion2_ordered %>%
-    summarise(
-      Human = "Total",
-      Included = sum(Included, na.rm = TRUE),
-      Excluded = sum(Excluded, na.rm = TRUE)
+  confusion2_with_total <- confusion2_ordered %>%
+    mutate(Human = as.character(Human)) %>%
+    bind_rows(
+      summarise(
+        .,
+        Human = "Total",
+        Included = sum(Included, na.rm = TRUE),
+        Excluded = sum(Excluded, na.rm = TRUE)
+      )
+    ) %>%
+    rename(
+      "Human reviewers" = Human,
+      "AIscreenR: Included" = Included,
+      "AIscreenR: Excluded" = Excluded
     )
 
-  rows_tbl <- bind_rows(
-    confusion2_ordered %>% mutate(Human = as.character(Human)),
-    totals_row
-  )
-
-  # Build GFM table with an extra header row showing AIscreenR above Included / Excluded
-  header_top <- "| | AIscreenR | |"
-  header_sep <- "|:---|---:|---:|"
-  header_sub <- "| Human reviewers | Included | Excluded |"
-  body_lines <- paste0(
-    "| ", rows_tbl$Human,
-    " | ", rows_tbl$Included,
-    " | ", rows_tbl$Excluded, " |"
-  )
-
-  cat(paste(c(header_top, header_sep, header_sub, body_lines), collapse = "\n"))
+  knitr::kable(confusion2_with_total, format = "pipe", align = c("l", "r", "r"))
 }
 ```
 
@@ -1183,8 +1173,8 @@ We first split the entire set of references (11, 445 references) into manageable
 chunks <- split (HZV_references,
     ceiling(seq_len(nrow(HZV_references))/200))
 
-length(chunks)        # nr of chunks
-nrow(chunks[[1]])     # must be 200
+length(chunks)       # nr of chunks
+nrow(chunks[[1]])    # must be 200
 ```
 
 **Step 2. Creating a folder to store chunks**

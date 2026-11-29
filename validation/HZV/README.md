@@ -964,14 +964,13 @@ class="quarto-xref">Table 4</a>.
 Table 4: Confusion matrix AIscreenR vs HZV team - optimised prompt using
 gpt-4o-mini
 
-<div class="cell-output cell-output-stdout">
+<div class="cell-output-display">
 
-    | | AIscreenR | |
-    |:---|---:|---:|
-    | Human reviewers | Included | Excluded |
-    | Included | 96 | 27 |
-    | Excluded | 1271 | 10038 |
-    | Total | 1367 | 10065 |
+| Human reviewers | AIscreenR: Included | AIscreenR: Excluded |
+|:----------------|--------------------:|--------------------:|
+| Included        |                  96 |                  27 |
+| Excluded        |                1271 |               10038 |
+| Total           |                1367 |               10065 |
 
 </div>
 
