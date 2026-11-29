@@ -300,7 +300,7 @@ sum(is.na(HZV_references$abstract)) # check missing abstracts = 0
 
 Abstracts are missing for 1,616 references, representing 14% of the 11,445 total entries in the EndNote library.
 
-# **HZV screening 1**
+# HZV screening 1
 
 This is our first, exploratory screening.
 
@@ -777,7 +777,7 @@ saveRDS(HZV_FN_gpt5_screening, "validation/HZV/outputs/HZV_FN_gpt5_screening.rds
 
 GPT-5-mini included 33 FN references (69% FN reduction rate), relative to the 29 references included by GPT-4o-mini (60% FN reduction rate). This represents a 9% screening performance gain.
 
-# **HZV screening 2**
+# HZV screening 2
 
 The optimised prompt ('HZV_prompt2'), which improved screening performance during False Negative Analysis, can now be used to re-run the entire screening process. This iteration is expected to enhance the overall recall of `AIscreenR` by reducing the False Negatives.
 
@@ -1143,7 +1143,7 @@ saveRDS(HZV_5gpt_analysis, "validation/HZV/outputs/HZV_5gpt_analysis.rds")
 
 : Key performance metrics in screening of AIscreenR vs HZV team: HZV screening using gpt-5-mini.
 
-# **Conclusion**
+# Conclusion
 
 The comparison of GPT-4o mini and GPT-5 mini using the fine-tuned prompt in both models revealed higher recall for GPT-5 mini (87%) compared with GPT-4o mini (78%), whereas specificity was slightly higher for GPT-4o mini (89%) than for GPT-5 mini (83%). This also translated into greater workload savings with GPT-4o mini (89% vs. 82% with GPT-5 mini).
 
