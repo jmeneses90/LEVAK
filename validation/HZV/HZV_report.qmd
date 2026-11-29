@@ -417,6 +417,10 @@ writexl::write_xlsx(HZV_screening_rawtable, "validation/HZV/outputs/HZV_screenin
 #| echo: false
 #| warning: false
 
+library(dplyr)
+library(gt)
+library(knitr)
+
 # 1. We assign the gt object to the variable name
 HZV_screening_rawtable_gt <- HZV_screening_rawtable %>%
   gt() %>%
@@ -438,12 +442,23 @@ HZV_screening_rawtable_gt <- HZV_screening_rawtable %>%
   ) %>%
   opt_stylize(color = "blue", style = 1)
 
-# 2. Display the table in the report
-HZV_screening_rawtable_gt
-
-# 3. Save the table to your outputs folder
+# 2. Save the table to your outputs folder
 # Make sure to include the file extension (.png, .pdf, or .html)
 gtsave(HZV_screening_rawtable_gt, "validation/HZV/outputs/HZV_screening_rawtable.png")
+
+# 3. Display the table (clean Markdown pipe table in GFM; gt object in HTML)
+if (knitr::is_html_output()) {
+  HZV_screening_rawtable_gt
+} else {
+  HZV_screening_rawtable %>%
+    mutate(Percentage = sprintf("%.1f%%", Percentage * 100)) %>%
+    rename(
+      "Decision" = Decision,
+      "Frequency (n)" = n,
+      "Percentage (%)" = Percentage
+    ) %>%
+    kable(format = "pipe", align = c("l", "r", "r"))
+}
 ```
 
 Now that the data are clean with unique values of either included and excluded by `AIscreenR`, we can proceed to the analysis.
