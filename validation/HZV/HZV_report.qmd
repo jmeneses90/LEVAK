@@ -414,7 +414,7 @@ writexl::write_xlsx(HZV_screening_rawtable, "validation/HZV/outputs/HZV_screenin
 ```{r}
 #| label: tbl-HZV-screening-rawtable
 #| tbl-cap: "AIscreenR screening results"
-#| message: true
+#| message: false
 #| echo: false
 #| warning: false
 
@@ -508,32 +508,56 @@ The evaluation of the HZV screening process (n = 11,445 references from the sear
 #| tbl-cap: "Confusion matrix AIscreenR vs HZV team"
 #| echo: false
 #| warning: false
+#| message: false
 
-HZV_confusion_final %>%
+# 1. Prepare ordered matrix table
+confusion_ordered <- HZV_confusion_final %>%
   mutate(Human = factor(Human, levels = c("Included", "Excluded"))) %>%
-  arrange(Human) %>%  # This puts "Included" row first
-  select(Human, Included, Excluded)%>%  # Reorder columns to put "Included" first
-  gt(rowname_col = "Human") %>%
-  tab_header(
-    title = "Confusion matrix AIscreenR vs HZV team",
-    subtitle = "Performance analysis in study selection"
-  ) %>%
-  tab_stubhead(label = "Human reviewers") %>%
-  tab_spanner(
-    label = "AIscreenR",
-    columns = everything()
-  ) %>%
-  
-  # Add the "Total" row
-  grand_summary_rows(
-    columns = everything(), # use all columns
-    fns = list(Total = ~sum(., na.rm = TRUE)), #sum function
-    fmt = list(~fmt_number(., decimals = 0))
-  ) %>%
-  opt_stylize(color = "blue", style = 1)
+  arrange(Human) %>% # This puts "Included" row first
+  select(Human, Included, Excluded) # Reorder columns to put "Included" first
 
-# Saving the Excel file for this table.
-writexl::write_xlsx(HZV_confusion_final, "validation/HZV/outputs/HZV_confusion_final.xlsx")
+# 2. Saving the Excel file for this table
+write_xlsx(HZV_confusion_final, "validation/HZV/outputs/HZV_confusion_final.xlsx")
+
+# 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
+if (knitr::is_html_output()) {
+  confusion_ordered %>%
+    gt(rowname_col = "Human") %>%
+    tab_header(
+      title = "Confusion matrix AIscreenR vs HZV team",
+      subtitle = "Performance analysis in study selection"
+    ) %>%
+    tab_stubhead(label = "Human reviewers") %>%
+    tab_spanner(
+      label = "AIscreenR",
+      columns = everything()
+    ) %>%
+    # Add the "Total" row
+    grand_summary_rows(
+      columns = everything(), # use all columns
+      fns = list(Total = ~sum(., na.rm = TRUE)), # sum function
+      fmt = list(~fmt_number(., decimals = 0))
+    ) %>%
+    opt_stylize(color = "blue", style = 1)
+} else {
+  confusion_with_total <- confusion_ordered %>%
+    mutate(Human = as.character(Human)) %>%
+    bind_rows(
+      summarise(
+        .,
+        Human = "Total",
+        Included = sum(Included, na.rm = TRUE),
+        Excluded = sum(Excluded, na.rm = TRUE)
+      )
+    ) %>%
+    rename(
+      "Human reviewers" = Human,
+      "AIscreenR: Included" = Included,
+      "AIscreenR: Excluded" = Excluded
+    )
+
+  kable(confusion_with_total, format = "pipe", align = c("l", "r", "r"))
+}
 ```
 
 Interpreting the results (`AIscreenR` using gpt-4o-mini):
