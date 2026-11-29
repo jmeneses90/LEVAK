@@ -572,7 +572,7 @@ Interpreting the results (`AIscreenR` using gpt-4o-mini):
 
 ### Key performance metrics
 
-Based on the key performance metrics in the confusion matrix, we can now estimate the accuracy and the recall. The `screen_analyzer` function in `AIscreenR` calculates the performance metrics @tbl-HZV-performance.
+Based on the key performance metrics in the confusion matrix, we can now estimate the accuracy and the recall. The `screen_analyzer` function in `AIscreenR` calculates the performance metrics.
 
 ```{r}
 #| echo: true
@@ -900,7 +900,7 @@ confusion2_ordered <- HZV_confusion2_final %>%
 # 2. Saving the Excel file for this table
 write_xlsx(HZV_confusion2_final, "validation/HZV/outputs/HZV_confusion2_final.xlsx")
 
-# 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
+# 3. Display table (gt object in HTML; Markdown table with AIscreenR header row in GFM)
 if (knitr::is_html_output()) {
   confusion2_ordered %>%
     gt(rowname_col = "Human") %>%
@@ -921,23 +921,29 @@ if (knitr::is_html_output()) {
     ) %>%
     opt_stylize(color = "blue", style = 1)
 } else {
-  confusion2_with_total <- confusion2_ordered %>%
-    mutate(Human = as.character(Human)) %>%
-    bind_rows(
-      summarise(
-        .,
-        Human = "Total",
-        Included = sum(Included, na.rm = TRUE),
-        Excluded = sum(Excluded, na.rm = TRUE)
-      )
-    ) %>%
-    rename(
-      "Human reviewers" = Human,
-      "AIscreenR: Included" = Included,
-      "AIscreenR: Excluded" = Excluded
+  totals_row <- confusion2_ordered %>%
+    summarise(
+      Human = "Total",
+      Included = sum(Included, na.rm = TRUE),
+      Excluded = sum(Excluded, na.rm = TRUE)
     )
 
-  kable(confusion2_with_total, format = "pipe", align = c("l", "r", "r"))
+  rows_tbl <- bind_rows(
+    confusion2_ordered %>% mutate(Human = as.character(Human)),
+    totals_row
+  )
+
+  # Build GFM table with an extra header row showing AIscreenR above Included / Excluded
+  header_top <- "| | AIscreenR | |"
+  header_sep <- "|:---|---:|---:|"
+  header_sub <- "| Human reviewers | Included | Excluded |"
+  body_lines <- paste0(
+    "| ", rows_tbl$Human,
+    " | ", rows_tbl$Included,
+    " | ", rows_tbl$Excluded, " |"
+  )
+
+  cat(paste(c(header_top, header_sep, header_sub, body_lines), collapse = "\n"))
 }
 ```
 
@@ -1059,32 +1065,63 @@ The evaluation of the **HZV screening using gpt-5-mini** is shown in @tbl-HZV_co
 #| label: tbl-HZV_confusion2_gpt5
 #| tbl-cap: "Confusion matrix AIscreenR vs HZV team - optimised prompt using gpt-5-mini"
 #| echo: false
+#| warning: false
+#| message: false
 
-HZV_confusion2_gpt5_final %>%
+# 1. Prepare ordered matrix table
+confusion2_gpt5_ordered <- HZV_confusion2_gpt5_final %>%
   mutate(Human = factor(Human, levels = c("Included", "Excluded"))) %>%
-  arrange(Human) %>%  # This puts "Included" row first
-  select(Human, Included, Excluded)%>%  # Reorder columns to put "Included" first
-  gt(rowname_col = "Human") %>%
-  tab_header(
-    title = "Confusion matrix AIscreenR vs HZV team - optimised prompt using gpt-5-mini",
-    subtitle = "Performance analysis in study selection"
-  ) %>%
-  tab_stubhead(label = "Human reviewers") %>%
-  tab_spanner(
-    label = "AIscreenR",
-    columns = everything()
-  ) %>%
-  
-  # Add the "Total" row
-  grand_summary_rows(
-    columns = everything(), # use all columns
-    fns = list(Total = ~sum(., na.rm = TRUE)), #sum function
-    fmt = list(~fmt_number(., decimals = 0))
-  ) %>%
-  opt_stylize(color = "blue", style = 1)
+  arrange(Human) %>% # This puts "Included" row first
+  select(Human, Included, Excluded) # Reorder columns to put "Included" first
 
-# Saving the Excel file for this table.
-writexl::write_xlsx(HZV_confusion2_gpt5_final, "validation/HZV/outputs/HZV_confusion2_gpt5_final.xlsx")
+# 2. Saving the Excel file for this table
+write_xlsx(HZV_confusion2_gpt5_final, "validation/HZV/outputs/HZV_confusion2_gpt5_final.xlsx")
+
+# 3. Display table (gt object in HTML; Markdown table with AIscreenR header row in GFM)
+if (knitr::is_html_output()) {
+  confusion2_gpt5_ordered %>%
+    gt(rowname_col = "Human") %>%
+    tab_header(
+      title = "Confusion matrix AIscreenR vs HZV team - optimised prompt using gpt-5-mini",
+      subtitle = "Performance analysis in study selection"
+    ) %>%
+    tab_stubhead(label = "Human reviewers") %>%
+    tab_spanner(
+      label = "AIscreenR",
+      columns = everything()
+    ) %>%
+    # Add the "Total" row
+    grand_summary_rows(
+      columns = everything(), # use all columns
+      fns = list(Total = ~sum(., na.rm = TRUE)), # sum function
+      fmt = list(~fmt_number(., decimals = 0))
+    ) %>%
+    opt_stylize(color = "blue", style = 1)
+} else {
+  totals_row <- confusion2_gpt5_ordered %>%
+    summarise(
+      Human = "Total",
+      Included = sum(Included, na.rm = TRUE),
+      Excluded = sum(Excluded, na.rm = TRUE)
+    )
+
+  rows_tbl <- bind_rows(
+    confusion2_gpt5_ordered %>% mutate(Human = as.character(Human)),
+    totals_row
+  )
+
+  # Build GFM table with an extra header row showing AIscreenR above Included / Excluded
+  header_top <- "| | AIscreenR | |"
+  header_sep <- "|:---|---:|---:|"
+  header_sub <- "| Human reviewers | Included | Excluded |"
+  body_lines <- paste0(
+    "| ", rows_tbl$Human,
+    " | ", rows_tbl$Included,
+    " | ", rows_tbl$Excluded, " |"
+  )
+
+  cat(paste(c(header_top, header_sep, header_sub, body_lines), collapse = "\n"))
+}
 ```
 
 Interpreting the results of **HZV screening using gpt-5-mini**:
