@@ -485,7 +485,7 @@ HZV_confusion <- table(
 
 ```{r}
 #| echo: true
-#| output: false 
+#| output: false
 
 # Converting the raw data of the confusion matrix to a data frame (mandatory step in dplyr)
 HZV_confusion_df <- as.data.frame(HZV_confusion)
@@ -572,20 +572,10 @@ Interpreting the results (`AIscreenR` using gpt-4o-mini):
 
 ### Key performance metrics
 
-Based on the key performance metrics in the confusion matrix, we can now estimate the accuracy and the recall.
-
-#### Recall (Sensitivity)
-
-Recall represents the proportion of truly relevant references that were correctly identified and included by `AIscreenR`. This is critical metric as it measures the `AIscreenR`'s ability to find "all the needles in the haystack." A high recall ensures that no relevant studies are missed during the screening process.
-
-#### Accuracy
-
-Accuracy is the proportion of all decisions made by `AIscreenR` (both inclusions and exclusions) that were correct. While informative, accuracy can sometimes be misleading in systematic reviews if the number of irrelevant papers vastly outweighs the relevant ones (class imbalance).
-
-The `screen_analyzer` function in `AIscreenR` calculates both recall and accuracy @tbl-HZV-performance.
+Based on the key performance metrics in the confusion matrix, we can now estimate the accuracy and the recall. The `screen_analyzer` function in `AIscreenR` calculates the performance metrics @tbl-HZV-performance.
 
 ```{r}
-#| echo: false
+#| echo: true
 #| results: false
 
 # Run the analyzer function to estimate the metrics
@@ -597,36 +587,13 @@ saveRDS(HZV_analysis, "validation/HZV/outputs/HZV_analysis.rds")
 writexl::write_xlsx(HZV_analysis, "validation/HZV/outputs/HZV_analysis.xlsx")
 ```
 
-```{r}
-#| label: tbl-HZV-performance
-#| tbl-cap: "Performance metrics of AIscreenR results"
-#| message: false
-#| echo: false
-#| warning: false
+#### Recall (Sensitivity)
 
-# Create the table
-HZV_analysis %>%
-  select(model, recall, specificity) %>%
-  gt() %>%
-  tab_header(
-    title = "Performance metrics of AIscreenR results",
-    subtitle = "Comparative performance of AIscreenR in screening references at the title and abstract level on herpes zoster vaccination as the gold-standard comparative benchmark"
-  ) %>%
-  cols_label(
-    model = "gpt-4o-mini",
-    recall = "Recall (Sensitivity)",
-    specificity = "Specificity"
-  ) %>%
-  fmt_percent(
-    columns = c(recall, specificity),
-    decimals = 1
-  ) %>%
-  tab_options(
-    table.width = pct(80),
-    heading.background.color = "#2c3e50"
-  ) %>%
-  opt_stylize(color = "gray", style = 6)
-```
+Recall represents the proportion of truly relevant references that were correctly identified and included by `AIscreenR`. This is critical metric as it measures the `AIscreenR`'s ability to find "all the needles in the haystack." A high recall ensures that no relevant studies are missed during the screening process.
+
+#### Accuracy
+
+Accuracy is the proportion of all decisions made by `AIscreenR` (both inclusions and exclusions) that were correct. While informative, accuracy can sometimes be misleading in systematic reviews if the number of irrelevant papers vastly outweighs the relevant ones (class imbalance).
 
 #### Specificity
 
@@ -645,10 +612,9 @@ Workload savings quantifies the efficiency gain provided by `AIscreenR`, express
 | Specificity | 89.9% | The ability of `AIscreenR` to correctly identify and discard irrelevant studies. A 90% specificity is excellent for significantly narrowing down a large library. |
 | Workload savings | 89.4% | The "Efficiency Gain." It measures the percentage of the total library that the HZV team was able to skip screening entirely thanks to `AIscreenR.` |
 
-: Key performance metrics in screening of AIScreenR vs HZV team {#tbl-keymetrics}
+: Key performance metrics in screening of AIscreenR vs HZV team {#tbl-keymetrics}
 
-NOTE: The LEVAK team will soon add the results of the screening performance analysis from the screen_analyzer function in `AIscreenR`. 
-
+**Note**: The LEVAK team will soon add the results of the screening performance analysis from the screen_analyzer function in `AIscreenR`. 
 
 # Conclusions (HZV screening 1)
 
@@ -917,32 +883,62 @@ The evaluation of the **HZV screening 2 using** **gpt-4o-mini** (n = 11,445 refe
 #| label: tbl-confusion-matrix2_gpt4omini
 #| tbl-cap: "Confusion matrix AIscreenR vs HZV team - optimised prompt using gpt-4o-mini"
 #| echo: false
+#| warning: false
+#| message: false
 
-HZV_confusion2_final %>%
+library(dplyr)
+library(gt)
+library(knitr)
+library(writexl)
+
+# 1. Prepare ordered matrix table
+confusion2_ordered <- HZV_confusion2_final %>%
   mutate(Human = factor(Human, levels = c("Included", "Excluded"))) %>%
-  arrange(Human) %>%  # This puts "Included" row first
-  select(Human, Included, Excluded)%>%  # Reorder columns to put "Included" first
-  gt(rowname_col = "Human") %>%
-  tab_header(
-    title = "Confusion matrix AIscreenR vs HZV team - optimised prompt",
-    subtitle = "Performance analysis in study selection"
-  ) %>%
-  tab_stubhead(label = "Human reviewers") %>%
-  tab_spanner(
-    label = "AIscreenR",
-    columns = everything()
-  ) %>%
-  
-  # Add the "Total" row
-  grand_summary_rows(
-    columns = everything(), # use all columns
-    fns = list(Total = ~sum(., na.rm = TRUE)), #sum function
-    fmt = list(~fmt_number(., decimals = 0))
-  ) %>%
-  opt_stylize(color = "blue", style = 1)
+  arrange(Human) %>% # This puts "Included" row first
+  select(Human, Included, Excluded) # Reorder columns to put "Included" first
 
-# Saving the Excel file for this table.
-writexl::write_xlsx(HZV_confusion2_final, "validation/HZV/outputs/HZV_confusion2_final.xlsx")
+# 2. Saving the Excel file for this table
+write_xlsx(HZV_confusion2_final, "validation/HZV/outputs/HZV_confusion2_final.xlsx")
+
+# 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
+if (knitr::is_html_output()) {
+  confusion2_ordered %>%
+    gt(rowname_col = "Human") %>%
+    tab_header(
+      title = "Confusion matrix AIscreenR vs HZV team - optimised prompt",
+      subtitle = "Performance analysis in study selection"
+    ) %>%
+    tab_stubhead(label = "Human reviewers") %>%
+    tab_spanner(
+      label = "AIscreenR",
+      columns = everything()
+    ) %>%
+    # Add the "Total" row
+    grand_summary_rows(
+      columns = everything(), # use all columns
+      fns = list(Total = ~sum(., na.rm = TRUE)), # sum function
+      fmt = list(~fmt_number(., decimals = 0))
+    ) %>%
+    opt_stylize(color = "blue", style = 1)
+} else {
+  confusion2_with_total <- confusion2_ordered %>%
+    mutate(Human = as.character(Human)) %>%
+    bind_rows(
+      summarise(
+        .,
+        Human = "Total",
+        Included = sum(Included, na.rm = TRUE),
+        Excluded = sum(Excluded, na.rm = TRUE)
+      )
+    ) %>%
+    rename(
+      "Human reviewers" = Human,
+      "AIscreenR: Included" = Included,
+      "AIscreenR: Excluded" = Excluded
+    )
+
+  kable(confusion2_with_total, format = "pipe", align = c("l", "r", "r"))
+}
 ```
 
 Interpreting the results of **HZV screening 2 using gpt4-o-mini**:
