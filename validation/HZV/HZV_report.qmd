@@ -1246,3 +1246,5 @@ Being updated.
 # view(HZV_analysis_it2)
 # saveRDS(HZV_analysis_it2, "validation/HZV/outputs/HZV_analysis_it2.rds")
 ```
+
+# References
