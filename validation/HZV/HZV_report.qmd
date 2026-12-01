@@ -55,11 +55,11 @@ To evaluate the performance of `AIscreenR` in screening references at the title 
 
 # Methods
 
-This proof-of-concept evaluation is conducted to better understand the performance of `AIscreenR` in title and abstract selection within evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as the screener for relevant vaccine research to be mapped into a living evidence map (acronym: LEVAK). The methodological framework adheres to recent guidance presented by Cochrane ([Gartlehner et al., 2026](#references)).
+This proof-of-concept evaluation is conducted to better understand the performance of `AIscreenR` in title and abstract selection within evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as the screener for relevant vaccine research to be mapped into a living evidence map (LEVAK). The methodological framework adheres to recent guidance presented by Cochrane ([Gartlehner et al., 2026](#references)).
 
 As detailed in the full HZV report ([Heen et al., 2026](#references)), an experienced librarian searched in electronic databases by an experienced librarian. Pairs of researchers manually and independently screened the studies and resolved disagreements on inclusion via consensus. The final list of included and excluded studies was provided by the HZV project leader (Eli Heen) in a RIS file. The following sections of the document outline the data cleaning and preparation, as well as the `AIscreenR` pipeline used to execute the screening.
 
-We constructed a confusion matrix to display the performance of `AIscreenR` compared to the final screening decisions from the HZV report ([Heen et al., 2026](#references)). In evidence synthesis, the confusion matrix help us in ([Ghosh et al., 2022](#references)):
+We prepared a confusion matrix to display the performance of `AIscreenR` compared to the final screening decisions from the HZV report ([Heen et al., 2026](#references)). This confusion matrix helps us in ([Ghosh et al., 2022](#references)):
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -69,7 +69,7 @@ We constructed a confusion matrix to display the performance of `AIscreenR` comp
 
 - Fine-tuning: Evaluating how the LLMs respond to different prompting approaches.
 
-The confusion matrix visualizes the following metrics:
+The confusion matrix visualizes the following performance metrics:
 
   • True Positives (TP): The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
 
@@ -79,7 +79,7 @@ The confusion matrix visualizes the following metrics:
 
   • False Negatives (FN): References incorrectly excluded by `AIscreenR` (Type II errors).
 
-True negatives (TN) are important for reducing workload, as they represent the number of references that a review team can avoid screening by using AIscreenR. In contrast, false negatives (FN) represent the relevant references that would have been missed without human verification.
+True negatives (TN) are important for reducing workload, as they represent the number of references that a review team can avoid screening by using `AIscreenR`. In contrast, false negatives (FN) represent the relevant references that would have been missed without human verification.
 
 Based on the confusion matrix, we then calculated the following metrics:
 
@@ -89,17 +89,13 @@ Based on the confusion matrix, we then calculated the following metrics:
 
 ## Data requirements
 
-For the `AIscreenR` screening functions to operate successfully, the dataset must contain at least three specific variables: a unique identifier for each record (e.g., `studyid`), the article `title`, and the `abstract`.
-
-It is also highly recommended to include a `human_code` variable containing previous screening decisions (0 for excluded, 1 for included) in order to validate the AI’s performance.
+For the `AIscreenR` screening functions to operate successfully, the dataset must contain at least three specific variables: a unique identifier for each record (e.g., `studyid`), the article `title`, and the `abstract`. A variable `human_code` containing previous human screening decisions (0 for excluded, 1 for included) is needed to validate the `AIscreenR`’s performance.
 
 ## Data quality
 
 Before the screening phase, users must ensure data quality by filtering out records with missing abstracts and resolving any character encoding issues that could interfere with the API's token processing in `AIscreenR`.
 
-In many academic workflows, the search results will most likely be saved in an EndNote library before being brought into R. To facilitate the import, users should export their EndNote library as an XML or RIS file, as these formats are the most stable for preserving the relationship between titles and abstracts.
-
-Once exported, the `synthesisr::read_refs()` function can parse these files directly, maintaining the metadata structure required for the screening process. This function belongs to the [`synthesisr`](https://cran.r-project.org/web/packages/synthesisr/vignettes/synthesisr_vignette.html) package, which is a specialized tool for importing, exporting, and manipulating bibliographic data in R.
+The search results are saved in an EndNote library, and exported as a RIS file before being brought into R. The `synthesisr::read_refs()` function can parse the RIS file, maintaining the metadata structure (titles and abstracts) required for the screening process. This function belongs to the [`synthesisr`](https://github.com/mjwestgate/synthesisr) package, which enables importing, exporting, and manipulating bibliographic data in R.
 
 ## HZV use case
 
@@ -107,19 +103,21 @@ On 30 January 2026, the research librarian (Marita Heintz) provided the literatu
 
 To reconstruct the dataset for validation, Jose Meneses manually coded these references in EndNote to establish the following classifications:
 
-- **Title and Abstract Screening (TA)**
+- **Title and abstract screening (TA)**
 
   - Included references (`Included_TA`)
 
   - Excluded references (`Excluded_TA`)
 
-- **Full-Text Screening (FT)**
+- **Full-text screening (FT)**
 
   - Included references (`Included_FT`)
 
   - Excluded references (`Excluded_FT`)
 
-After manually coding the `Included_TA` references in EndNote, we reconstructed the `Excluded_TA` set by subtracting the `Included_TA` references from the complete library of references. To replicate this in EndNote, follow these steps:
+After manually coding the `Included_TA` references in EndNote, we reconstructed the `Excluded_TA` set by subtracting the `Included_TA` references from the complete library of references. 
+
+To replicate this in EndNote, follow these steps:
 
 1.  Navigate to **Groups** \> **Create From Groups**.
 
@@ -137,7 +135,7 @@ The `human_code` variable allows us to validate `AIscreenR` 's performance, as i
 
 We manually created a new field in EndNote to assign human assessments to each reference. This `human_code` variable must be 0 for `Excluded_TA` and 1 for `Included_TA`. To add this variable to each reference in our RIS file, we must first create the custom field in EndNote using the following steps:
 
-#### Step 1: Create the Field in Your References
+#### Step 1: Create the field in your references
 
 To make a tag "global," you must first ensure the field exists within your database records.
 
@@ -147,7 +145,7 @@ To make a tag "global," you must first ensure the field exists within your datab
 
 3.  Click **OK**. All your references will now have this new field available.
 
-#### Step 2: Bulk Fill the Field
+#### Step 2: Bulk fill the field
 
 If you want this field (tag) to appear across all existing references without typing them one by one:
 
@@ -163,7 +161,7 @@ If you want this field (tag) to appear across all existing references without ty
 
 6.  Repeat these steps for the `Excluded_TA`.
 
-#### Step 3: Configure the RIS Export Format
+#### Step 3: Configure the RIS export format
 
 EndNote does not export custom fields by default. You must instruct it to associate your new field with a RIS tag (such as `U1`).
 
@@ -185,7 +183,7 @@ Ensure that when you clicked **File \> Export** in EndNote, you actually select 
 
 ### Adjustment to references (optional)
 
-We restricted the database to the variables required by `AIscreenR`: ID, title, abstract, and `human_code`. The `human_code` variable is essential only when human screening results are available, as it enables a direct comparison between `AIScreenR`'s performance and the decisions made by human reviewers.
+We restricted the database to the variables required by `AIscreenR`: ID, title, abstract, and `human_code`. The `human_code` variable is needed only when human screening results are available.
 
 ## AIscreenR workflow
 
@@ -248,9 +246,9 @@ get_api_key() # To check the API Key was saved successfully.
 
 ### Importing the dataset
 
-To import references for `AIscreenR`, you typically utilize the `synthesisr` or `revtools` packages to convert standard bibliographic files—such as .ris, .bib, or .txt—into an R-compatible data frame. The process begins by reading the raw file into R, which generates a table where each row represents a unique study [@vembye2025].
+To import references for `AIscreenR`, we used the `synthesisr` or `revtools` packages to convert standard bibliographic files (e.g., .ris, .bib, or .txt) into an R-compatible data frame. The process begins by reading the raw file into R, which generates a table where each row represents a unique study [@vembye2025].
 
-We import the references that will be screened by `AIscreenR`.
+First, we import the references that will be screened by `AIscreenR`.
 
 ```{r}
 #| echo: true
@@ -260,7 +258,7 @@ We import the references that will be screened by `AIscreenR`.
 #| results: false
 
 HZV_references<-read_excel("validation/HZV/data/HZV_References.xlsx")
-# references read. This is the main file from the search results and coded with the screenign decision from the content experts.
+# This is the main file from the search results and coded with the screening decision from the  human reviewers (content experts).
 
 # In case you want to restrict the dataframe only to the variables required by AIscreenR: 
 # HZV_references <- HZV_references %>% 
@@ -272,23 +270,33 @@ saveRDS(HZV_references, "validation/HZV/data/HZV_references.rds")
 
 ### Missing titles check
 
-Missing titles: Use the following code to ensure no references are missing a title.
+Use the following code to ensure no references are missing a title.
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 sum(is.na(HZV_references$title)) # 0 - All the references have a title (No titles missing).
 ```
 
 ### Missing abstract check
 
-The abstract is the primary source of information used by the LLM to determine whether a study meets the inclusion criteria. `AIscreenR`, independent of the specific GPT model employed, tends to exclude references by default when information is insufficient (e.g., when the abstract is missing). Therefore, relevant studies without abstracts may result in False Negatives (key evidence is omitted from the synthesis).
-
-Furthermore, the validation metrics for `AIscreenR` assume the LLM has access to the same data as a human reviewer. Empty abstract fields artificially lower the performance scores, leading to biased conclusions regarding the tool's validation.
+The abstract is the primary source of information used by the LLM to determine whether a study meets the inclusion criteria. `AIscreenR`, independent of the specific GPT model employed, tends to exclude references by default when information is insufficient (e.g., when the abstract is missing). Therefore, relevant studies without abstracts may result in False Negatives (i.e., relevant evidence is overlooked), leading to biased conclusions regarding the tool's validation.
 
 The abstracts in the database show "No information" instead of "NA". Use this code to standardize the missing values to "NA":
 
 ```{r}
-# Verify the "No information" items.
-sum(HZV_references$abstract == "No information", na.rm = TRUE) # 1616 abstracts are missing
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
+# Verify the "No information" items (missing abstracts).
+# sum(HZV_references$abstract == "No information", na.rm = TRUE) # 1616 abstracts are missing
 
 # Convert "No information" to a real "NA".
 # HZV_references$abstract[HZV_references$abstract == "No information"] <- NA
@@ -306,15 +314,19 @@ Abstracts are missing for 1,616 references, representing 14% of the 11,445 total
 
 This is our first, exploratory screening.
 
-**Date**: 25/February/2026. Screening run at NIPH in Oslo, Norway.
+**Date**: 25/February/2026. Screening run by Jose Meneses from a local computer at NIPH in Oslo, Norway.
 
 ### Prompt (HZV screening 1)
 
-The prompt is the set of instructions that the LLM follows to determine the relevance of each study. It must mirror the selection criteria, defining the key inclusion and exclusion criteria as clearly as possible. To ensure high accuracy, the prompt should be detailed and thorough.
-
-You can draft the prompt in either R or Word before integrating it into the pipeline.
+The prompt is the set of instructions that the LLM follows to determine the relevance of each study. It must mirror the selection criteria and screening practices, defining the key inclusion and exclusion criteria as clearly as possible. To ensure high accuracy, the prompt should be detailed and thorough.
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # HZV_prompt1 <- "Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. 
 # # Task: Evaluate whether a study meets the following specific inclusion criteria. 
 # # Population: Adults aged fifty years or older. Include participants regardless of previous vaccination history, history of herpes zoster, or presence of comorbidities (e.g., cardiovascular disease, Alzheimer’s). 
@@ -330,6 +342,9 @@ You can draft the prompt in either R or Word before integrating it into the pipe
 ```
 
 ### Screening command
+
+This is the screening command that integrates the dataset, the prompt, and the LLM model to execute the screening process. 
+Further details are presented in the `AIscreenR` package documentation ([Vembye et al., 2025](#references)).
 
 ```{r}
 #| echo: TRUE
@@ -363,8 +378,11 @@ Print the results of the screening done by `AIscreenR`. Check the following vari
 - **decision_binary:** the binary gpt decision, that is 1 for inclusion and 0 for exclusion.
 
 ```{r}
-#| echo: true
-#| results: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 HZV_screening <- readRDS("validation/HZV/outputs/HZV_screening.rds") # load the screening results
 
@@ -384,8 +402,11 @@ saveRDS(HZV_screening, "validation/HZV/outputs/HZV_screening.rds")
 We found that *four* references were marked as 'NA' by the software. We checked these manually and reclassified them as excluded (0) as they are not deemed relevant to the study.
 
 ```{r}
-#| echo: true
-#| results: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 #Assign 0 to the references with NA (n=4)
 HZV_screening$answer_data$decision_binary[is.na(HZV_screening$answer_data$decision_binary)]<-0
@@ -473,8 +494,11 @@ To prepare the key metrics for the confusion matrix, we retrieve the raw data (t
 1.  Retrieve and prepare the raw data.
 
 ```{r}
-#| echo: true
-#| output: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Preparing the raw data for the metrics:
 HZV_confusion <- table(
@@ -486,8 +510,11 @@ HZV_confusion <- table(
 2.  Organize the data in a data frame.
 
 ```{r}
-#| echo: true
-#| output: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Converting the raw data of the confusion matrix to a data frame (mandatory step in dplyr)
 HZV_confusion_df <- as.data.frame(HZV_confusion)
@@ -577,8 +604,8 @@ Interpreting the results (`AIscreenR` using gpt-4o-mini):
 Based on the key performance metrics in the confusion matrix, we can now estimate the accuracy and the recall. The `screen_analyzer` function in `AIscreenR` calculates the performance metrics.
 
 ```{r}
-#| echo: true
-#| results: false
+#| echo: TRUE
+#| results: FALSE
 
 # Run the analyzer function to estimate the metrics
 HZV_analysis<-screen_analyzer(HZV_screening, human_decision = human_code, key_result = FALSE)
@@ -639,10 +666,11 @@ A refined prompt should, in theory, improve `AIscreenR`’s recall by providing 
 The unit of analysis at this stage consists of all False Negatives identified in the screening confusion matrix. We must create a dedicated variable containing these FNs to systematically inspect the exclusion reasons provided by `AIscreenR` @tbl-confusion-matrix.
 
 ```{r}
-#| echo: true
-#| output: false
-#| message: false
-#| warning: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Create the groups in the confusion matrix: TP, TN, FN, FP
 HZV_screening_excel <- read_excel("validation/HZV/outputs/HZV_screening_excel.xlsx")
@@ -679,6 +707,12 @@ Analysis of the exclusion reasons revealed that `AIscreenR` incorrectly excluded
 After implementing these changes in the prompt, the optimised prompt is now saved as a new variable in our R environment, as follows:
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 HZV_prompt2<-"Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. 
 Task: Evaluate whether a study meets the following specific inclusion criteria. 
 Population: Adults of any age (18 years and older), with a specific focus on including middle-aged, older adults, and the elderly (e.g., 60–70 years, 80+ years, and beyond). Include individuals regardless of:  
@@ -698,12 +732,14 @@ writeLines(HZV_prompt2, "validation/HZV/prompts/HZV_prompt2") #saving the prompt
 
 **Running the screening using the optimised prompt**
 
-**Date**: 27/February/2026. Screening run at NIPH in Oslo, Norway.
+**Date**: 27/February/2026. Screening run by Jose Meneses at NIPH in Oslo, Norway.
 
 ```{r}
-#| echo: true
-#| output: false
-#| message: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Screening command
 # HZV_FN_screening <- tabscreen_gpt(  
@@ -726,10 +762,11 @@ writeLines(HZV_prompt2, "validation/HZV/prompts/HZV_prompt2") #saving the prompt
 To evaluate the impact of the optimised prompt, we measured the reduction in False Negatives (FNs). This is calculated by subtracting the new FNs (optimised) from the FNs in the initial screening. This equals the prompt's effectiveness in capturing previously missed relevant references, thereby improving recall.
 
 ```{r}
-#| echo: true
-#| output: false
-#| message: false
-#| warning: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # HZV_FN_screening$answer_data%>%  #view the results
 #   count(decision_binary) 
@@ -750,9 +787,11 @@ We evaluate the comparative performance of OpenAI’s recent model, GPT-5-mini, 
 To validate the performance of GPT-5-mini in controlling false negatives (FNs), we re-ran the original prompt on the identified FN cases and switched the model variable to GPT-5-mini, and compared the results.
 
 ```{r}
-#| echo: true
-#| output: false
-#| message: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 #HZV_FN_gpt5_screening <- tabscreen_gpt(  
  #data = HZV_FN,
@@ -791,11 +830,11 @@ Running the screening using the optimised prompt:
 **Date**: 27/February/2026. Screening run at NIPH in Oslo, Norway.
 
 ```{r}
-#| echo: true
-#| output: false
-#| message: false
-#| warning: false
-#| results: hide
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 #HZV_screening2 <- tabscreen_gpt(
   #data = HZV_references,     #The same set of references.
@@ -812,11 +851,11 @@ Running the screening using the optimised prompt:
 In **HZV screening 2 using gpt-4o-mini**, `AIscreenR` included 1,368 and excluded 10,077 references.
 
 ```{r}
-#| echo: true
-#| output: false
-#| message: false
-#| warning: false
-#| results: hide
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 HZV_screening2 <- readRDS("validation/HZV/outputs/HZV_screening2.rds")
 
@@ -845,8 +884,11 @@ writexl::write_xlsx(HZV_screening2$answer_data, "validation/HZV/outputs/HZV_scre
 1.  Preparing the raw data for the confusion matrix.
 
 ```{r}
-#| echo: true
-#| output: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Preparing the raw data for the metrics:
 HZV_confusion2 <- table(
@@ -861,8 +903,11 @@ HZV_confusion2 <- table(
 2.  Organizing the data in a data frame.
 
 ```{r}
-#| echo: true
-#| output: false 
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Converting the raw data of the confusion matrix to a data frame (mandatory step in dplyr)
 HZV_confusion2_df <- as.data.frame(HZV_confusion2)
@@ -954,8 +999,11 @@ Interpreting the results of **HZV screening 2 using gpt4-o-mini**:
 We estimate the accuracy and the recall of the optimised screening @tbl-keymetricstuned.
 
 ```{r}
-#| echo: false
-#| output: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 HZV_analysis2<- screen_analyzer(HZV_screening2, human_decision = human_code, key_result = FALSE)
 
@@ -978,6 +1026,12 @@ writexl::write_xlsx(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.xlsx")
 Running the screening using the optimised prompt:
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # HZV_screening_5gpt <- tabscreen_gpt(
 #   data = HZV_references,
 #   prompt = HZV_prompt2,
@@ -993,8 +1047,11 @@ Running the screening using the optimised prompt:
 Inspecting the screening results:
 
 ```{r}
-#| echo: true
-#| results: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 HZV_screening_5gpt <- readRDS("validation/HZV/outputs/HZV_screening_5gpt.rds")
 # Preview of the screening results data.
@@ -1022,8 +1079,12 @@ In **HZV screening using gpt-5-mini**, `AIscreenR` excluded 9,366 references and
 1.  Preparing the raw data for the confusion matrix.
 
 ```{r}
-#| echo: true
-#| output: false 
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # Preparing the raw data for the metrics:
 HZV_confusion2_gpt5 <- table( Human = HZV_screening_5gpt$answer_data$human_code, AI = HZV_screening_5gpt$answer_data$decision_binary)
 print(HZV_confusion2_gpt5)
@@ -1033,8 +1094,11 @@ colnames(HZV_confusion2_gpt5)
 2.  Organizing the data in a data frame.
 
 ```{r}
-#| echo: true
-#| output: false 
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Converting the raw data of the confusion matrix to a data frame (mandatory step in dplyr)
 HZV_confusion2_gpt5 <- as.data.frame(HZV_confusion2_gpt5)
@@ -1125,8 +1189,11 @@ Interpreting the results of **HZV screening using gpt-5-mini**:
 We estimate the accuracy and the recall of the fine-tuned screening using `screen_analyzer` function in `AIscreenR`
 
 ```{r}
-#| echo: false
-#| results: false
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
 
 # Run the analyzer function to estimate the metrics
 HZV_5gpt_analysis<-screen_analyzer(HZV_screening_5gpt, human_decision = human_code, key_result = FALSE)
@@ -1166,6 +1233,12 @@ This assessment was conducted by Jose Meneses on October 15, 2026.
 We first split the entire set of references (11, 445 references) into manageable chunks to optimize processing and efficiency.
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 chunks <- split (HZV_references,
     ceiling(seq_len(nrow(HZV_references))/200))
 
@@ -1176,6 +1249,12 @@ nrow(chunks[[1]])    # must be 200
 **Step 2. Creating a folder to store chunks**
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # # # creating the folder (directory)
 # dir.create("screening_chunks", showWarnings = FALSE)
 ```
@@ -1185,6 +1264,12 @@ nrow(chunks[[1]])    # must be 200
 This loop processes all the chunks in sequence, with *i* being the chunk number. The function `sprintf("chunk_%03d.rds", i)` names the files (screened chunks) using a three-digit zero-padded format (e.g., `i = 1` will be `chunk_001.rds`, and `i = 12` will be `chunk_012.rds`).
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # # setting up the loop
 # for (i in seq_along(chunks)) {
 #     f <- file.path("screening_chunks", sprintf("chunk_%03d.rds", i))  # naming the files
@@ -1200,6 +1285,12 @@ This loop processes all the chunks in sequence, with *i* being the chunk number.
 - Part B is a function that runs if an error occurs (for example, the text/html error). It prints a message stating which chunk failed and what the error was (`conditionMessage(e)`), and returns `NULL` (nothing). The result, whether it is a real result or `NULL`, is saved in `res`.
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 #   res <- tryCatch(
 #     tabscreen_gpt(
 #       data = chunks[[i]],
@@ -1218,6 +1309,12 @@ This loop processes all the chunks in sequence, with *i* being the chunk number.
 **Step 5. Saving the screened chunks**
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 #   if (!is.null(res)) saveRDS(res, f)
 # }
 ```
@@ -1225,6 +1322,12 @@ This loop processes all the chunks in sequence, with *i* being the chunk number.
 **Step 6. Combining the screened chunks and saving the outputs**
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # # checking the structure of the chunks
 # str(readRDS(files[1]), max.level = 1) 
 
@@ -1241,6 +1344,12 @@ This loop processes all the chunks in sequence, with *i* being the chunk number.
 **Step 7. Checking the completeness of the screening**
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 HZV_screening_5gpt_2 <- read_excel("validation/HZV/outputs/HZV_screening_5gpt_2.xlsx") 
 
 dplyr::n_distinct(HZV_screening_5gpt_2$studyid) == nrow(HZV_references) # should be TRUE
@@ -1250,6 +1359,12 @@ setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid) # to see which studies 
 The following code allows up determine the chunks that were not screened:
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 done <- list.files("screening_chunks") # retrieves a list of the screened/complete chunks
 all_expected <- sprintf("chunk_%03d.rds", seq_along(chunks)) # creates a list of all chunks that should exist and formats them following the three-digit zero-padded format (to ensure consistency).
 setdiff(all_expected, done) # calculates the difference
@@ -1260,6 +1375,12 @@ Result = 200 references from the chunk nr. 38 were not screened.
 Running the screening command with the missing chunk of references
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 missing_ids_gpt5_2 <- setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid)
 
 HZV_missing_gpt5_2 <- dplyr::filter(HZV_references, ID %in% missing_ids_gpt5_2)
@@ -1285,6 +1406,12 @@ saveRDS(res_missing_gpt5_2, "validation/HZV/outputs/res_missing_gpt5_2.rds")
 xxx
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 HZV_screening_5gpt_2 <- dplyr::bind_rows(
   HZV_screening_5gpt_2,
   res_missing_gpt5_2$answer_data
@@ -1297,6 +1424,12 @@ class(HZV_screening_5gpt_2)
 Being updated.
 
 ```{r}
+#| echo: TRUE
+#| results: FALSE
+#| message: FALSE
+#| warning: FALSE
+#| output: FALSE
+
 # HZV_analysis_it2 <-screen_analyzer(HZV_screening_5gpt_2, human_decision = human_code, key_result = FALSE)
 
 # view(HZV_analysis_it2)
