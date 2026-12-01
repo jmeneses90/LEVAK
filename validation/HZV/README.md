@@ -138,9 +138,8 @@ This proof-of-concept evaluation is conducted to better understand the
 performance of `AIscreenR` in title and abstract selection within
 evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as
 the screener for relevant vaccine research to be mapped into a living
-evidence map (acronym: LEVAK). The methodological framework adheres to
-recent guidance presented by Cochrane ([Gartlehner et al.,
-2026](#references)).
+evidence map (LEVAK). The methodological framework adheres to recent
+guidance presented by Cochrane ([Gartlehner et al., 2026](#references)).
 
 As detailed in the full HZV report ([Heen et al., 2026](#references)),
 an experienced librarian searched in electronic databases by an
@@ -151,10 +150,10 @@ by the HZV project leader (Eli Heen) in a RIS file. The following
 sections of the document outline the data cleaning and preparation, as
 well as the `AIscreenR` pipeline used to execute the screening.
 
-We constructed a confusion matrix to display the performance of
-`AIscreenR` compared to the final screening decisions from the HZV
-report ([Heen et al., 2026](#references)). In evidence synthesis, the
-confusion matrix help us in ([Ghosh et al., 2022](#references)):
+We prepared a confusion matrix to display the performance of `AIscreenR`
+compared to the final screening decisions from the HZV report ([Heen et
+al., 2026](#references)). This confusion matrix helps us in ([Ghosh et
+al., 2022](#references)):
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -167,7 +166,7 @@ confusion matrix help us in ([Ghosh et al., 2022](#references)):
 - Fine-tuning: Evaluating how the LLMs respond to different prompting
   approaches.
 
-The confusion matrix visualizes the following metrics:
+The confusion matrix visualizes the following performance metrics:
 
 • True Positives (TP): The number of references correctly included by
 `AIscreenR` (i.e., references also included by the HZV team).
@@ -184,7 +183,7 @@ by the HZV team.
 
 True negatives (TN) are important for reducing workload, as they
 represent the number of references that a review team can avoid
-screening by using AIscreenR. In contrast, false negatives (FN)
+screening by using `AIscreenR`. In contrast, false negatives (FN)
 represent the relevant references that would have been missed without
 human verification.
 
@@ -206,11 +205,9 @@ low, researchers will have to manually screen too many irrelevant papers
 For the `AIscreenR` screening functions to operate successfully, the
 dataset must contain at least three specific variables: a unique
 identifier for each record (e.g., `studyid`), the article `title`, and
-the `abstract`.
-
-It is also highly recommended to include a `human_code` variable
-containing previous screening decisions (0 for excluded, 1 for included)
-in order to validate the AI’s performance.
+the `abstract`. A variable `human_code` containing previous human
+screening decisions (0 for excluded, 1 for included) is needed to
+validate the `AIscreenR`’s performance.
 
 ## Data quality
 
@@ -219,18 +216,13 @@ out records with missing abstracts and resolving any character encoding
 issues that could interfere with the API’s token processing in
 `AIscreenR`.
 
-In many academic workflows, the search results will most likely be saved
-in an EndNote library before being brought into R. To facilitate the
-import, users should export their EndNote library as an XML or RIS file,
-as these formats are the most stable for preserving the relationship
-between titles and abstracts.
-
-Once exported, the `synthesisr::read_refs()` function can parse these
-files directly, maintaining the metadata structure required for the
-screening process. This function belongs to the
-[`synthesisr`](https://cran.r-project.org/web/packages/synthesisr/vignettes/synthesisr_vignette.html)
-package, which is a specialized tool for importing, exporting, and
-manipulating bibliographic data in R.
+The search results are saved in an EndNote library, and exported as a
+RIS file before being brought into R. The `synthesisr::read_refs()`
+function can parse the RIS file, maintaining the metadata structure
+(titles and abstracts) required for the screening process. This function
+belongs to the [`synthesisr`](https://github.com/mjwestgate/synthesisr)
+package, which enables importing, exporting, and manipulating
+bibliographic data in R.
 
 ## HZV use case
 
@@ -244,13 +236,13 @@ the full-text stage.
 To reconstruct the dataset for validation, Jose Meneses manually coded
 these references in EndNote to establish the following classifications:
 
-- **Title and Abstract Screening (TA)**
+- **Title and abstract screening (TA)**
 
   - Included references (`Included_TA`)
 
   - Excluded references (`Excluded_TA`)
 
-- **Full-Text Screening (FT)**
+- **Full-text screening (FT)**
 
   - Included references (`Included_FT`)
 
@@ -258,8 +250,9 @@ these references in EndNote to establish the following classifications:
 
 After manually coding the `Included_TA` references in EndNote, we
 reconstructed the `Excluded_TA` set by subtracting the `Included_TA`
-references from the complete library of references. To replicate this in
-EndNote, follow these steps:
+references from the complete library of references.
+
+To replicate this in EndNote, follow these steps:
 
 1.  Navigate to **Groups** \> **Create From Groups**.
 
@@ -284,7 +277,7 @@ to each reference. This `human_code` variable must be 0 for
 reference in our RIS file, we must first create the custom field in
 EndNote using the following steps:
 
-#### Step 1: Create the Field in Your References
+#### Step 1: Create the field in your references
 
 To make a tag “global,” you must first ensure the field exists within
 your database records.
@@ -298,7 +291,7 @@ your database records.
 3.  Click **OK**. All your references will now have this new field
     available.
 
-#### Step 2: Bulk Fill the Field
+#### Step 2: Bulk fill the field
 
 If you want this field (tag) to appear across all existing references
 without typing them one by one:
@@ -317,7 +310,7 @@ without typing them one by one:
 
 6.  Repeat these steps for the `Excluded_TA`.
 
-#### Step 3: Configure the RIS Export Format
+#### Step 3: Configure the RIS export format
 
 EndNote does not export custom fields by default. You must instruct it
 to associate your new field with a RIS tag (such as `U1`).
@@ -347,10 +340,8 @@ file.
 ### Adjustment to references (optional)
 
 We restricted the database to the variables required by `AIscreenR`: ID,
-title, abstract, and `human_code`. The `human_code` variable is
-essential only when human screening results are available, as it enables
-a direct comparison between `AIScreenR`’s performance and the decisions
-made by human reviewers.
+title, abstract, and `human_code`. The `human_code` variable is needed
+only when human screening results are available.
 
 ## AIscreenR workflow
 
@@ -405,17 +396,17 @@ get_api_key() # To check the API Key was saved successfully.
 
 ### Importing the dataset
 
-To import references for `AIscreenR`, you typically utilize the
-`synthesisr` or `revtools` packages to convert standard bibliographic
-files—such as .ris, .bib, or .txt—into an R-compatible data frame. The
-process begins by reading the raw file into R, which generates a table
-where each row represents a unique study (Vembye et al. 2025).
+To import references for `AIscreenR`, we used the `synthesisr` or
+`revtools` packages to convert standard bibliographic files (e.g., .ris,
+.bib, or .txt) into an R-compatible data frame. The process begins by
+reading the raw file into R, which generates a table where each row
+represents a unique study (Vembye et al. 2025).
 
-We import the references that will be screened by `AIscreenR`.
+First, we import the references that will be screened by `AIscreenR`.
 
 ``` r
 HZV_references<-read_excel("validation/HZV/data/HZV_References.xlsx")
-# references read. This is the main file from the search results and coded with the screenign decision from the content experts.
+# This is the main file from the search results and coded with the screening decision from the  human reviewers (content experts).
 
 # In case you want to restrict the dataframe only to the variables required by AIscreenR: 
 # HZV_references <- HZV_references %>% 
@@ -427,10 +418,11 @@ saveRDS(HZV_references, "validation/HZV/data/HZV_references.rds")
 
 ### Missing titles check
 
-Missing titles: Use the following code to ensure no references are
-missing a title.
+Use the following code to ensure no references are missing a title.
 
-    [1] 0
+``` r
+sum(is.na(HZV_references$title)) # 0 - All the references have a title (No titles missing).
+```
 
 ### Missing abstract check
 
@@ -439,17 +431,19 @@ determine whether a study meets the inclusion criteria. `AIscreenR`,
 independent of the specific GPT model employed, tends to exclude
 references by default when information is insufficient (e.g., when the
 abstract is missing). Therefore, relevant studies without abstracts may
-result in False Negatives (key evidence is omitted from the synthesis).
-
-Furthermore, the validation metrics for `AIscreenR` assume the LLM has
-access to the same data as a human reviewer. Empty abstract fields
-artificially lower the performance scores, leading to biased conclusions
-regarding the tool’s validation.
+result in False Negatives (i.e., relevant evidence is overlooked),
+leading to biased conclusions regarding the tool’s validation.
 
 The abstracts in the database show “No information” instead of “NA”. Use
 this code to standardize the missing values to “NA”:
 
-    [1] 1616
+``` r
+# Verify the "No information" items (missing abstracts).
+# sum(HZV_references$abstract == "No information", na.rm = TRUE) # 1616 abstracts are missing
+
+# Convert "No information" to a real "NA".
+# HZV_references$abstract[HZV_references$abstract == "No information"] <- NA
+```
 
 We can check the number of missing abstracts now:
 
@@ -462,20 +456,38 @@ Abstracts are missing for 1,616 references, representing 14% of the
 
 This is our first, exploratory screening.
 
-**Date**: 25/February/2026. Screening run at NIPH in Oslo, Norway.
+**Date**: 25/February/2026. Screening run by Jose Meneses from a local
+computer at NIPH in Oslo, Norway.
 
 ### Prompt (HZV screening 1)
 
 The prompt is the set of instructions that the LLM follows to determine
-the relevance of each study. It must mirror the selection criteria,
-defining the key inclusion and exclusion criteria as clearly as
-possible. To ensure high accuracy, the prompt should be detailed and
-thorough.
+the relevance of each study. It must mirror the selection criteria and
+screening practices, defining the key inclusion and exclusion criteria
+as clearly as possible. To ensure high accuracy, the prompt should be
+detailed and thorough.
 
-You can draft the prompt in either R or Word before integrating it into
-the pipeline.
+``` r
+# HZV_prompt1 <- "Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. 
+# # Task: Evaluate whether a study meets the following specific inclusion criteria. 
+# # Population: Adults aged fifty years or older. Include participants regardless of previous vaccination history, history of herpes zoster, or presence of comorbidities (e.g., cardiovascular disease, Alzheimer’s). 
+# # Intervention: Recombinant Zoster Vaccine (RZV) (e.g., Shingrix, HZ/su) or Zoster Vaccine Live (ZVL) (e.g., Zostavax). 
+# # Comparison/Control: Placebo, no vaccine, or an alternative vaccine (including head-to-head comparisons between RZV and ZVL). 
+# # Study Design: Included: RCTs, non-randomized studies, observational studies (prospective/retrospective cohort, registry-based, quasi-experimental, case-control, nested case-control), and post-marketing safety evaluations. 
+# # Secondary Research: Include systematic reviews, meta-analyses, and literature reviews. 
+# # Excluded: Case studies and case series. 
+# # Evaluation Rule: Does the study meet all the inclusion criteria? Only include the study if every criterion is satisfied."
+
+# saving the prompt in the corresponding folder
+# writeLines(HZV_prompt1, "validation/HZV/prompts/HZV_prompt1")
+```
 
 ### Screening command
+
+This is the screening command that integrates the dataset, the prompt,
+and the LLM model to execute the screening process. Further details are
+presented in the `AIscreenR` package documentation ([Vembye et al.,
+2025](#references)).
 
 ``` r
 #HZV_screening <- tabscreen_gpt(
@@ -782,9 +794,28 @@ studies on varicella/chickenpox vaccines.
 After implementing these changes in the prompt, the optimised prompt is
 now saved as a new variable in our R environment, as follows:
 
+``` r
+HZV_prompt2<-"Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. 
+Task: Evaluate whether a study meets the following specific inclusion criteria. 
+Population: Adults of any age (18 years and older), with a specific focus on including middle-aged, older adults, and the elderly (e.g., 60–70 years, 80+ years, and beyond). Include individuals regardless of:  
+Vaccination History: Including those with or without a previous history of vaccination (e.g., varicella/chickenpox). 
+Medical History: Including those with or without prior episodes of herpes zoster. 
+Health Status: Including participants with or without existing comorbidities or chronic conditions. This encompasses healthy populations as well as participants with conditions such as cardiovascular disease, organ or stem cell transplantation, Alzheimer’s disease, or other immunocompromising factors. 
+Intervention: Studies evaluating the effectiveness and safety of either the Recombinant Zoster Vaccine (RZV; e.g., Shingrix, HZ/su), the Zoster Vaccine Live (ZVL; e.g., Zostavax), or unspecified zoster vaccines, such as those evaluated in national vaccination programs. 
+Comparison/Control: Placebo, no vaccine, or alternative vaccines (including head-to-head comparisons between RZV and ZVL). 
+Study Design: Randomized controlled trials (RCTs), non-randomized studies, and observational studies (prospective/retrospective cohort, population-based, registry-based, quasi-experimental, case-control, and nested case-control). Systematic reviews, meta-analyses, and post-marketing safety evaluations are also eligible. 
+Exclude the following: Commentaries, narrative reviews, case studies, and case series. 
+Evaluation Rule: Does the study meet all the inclusion criteria? Only include the study if every criterion is satisfied.
+If you are uncertain about the inclusion of a study or if the study shows signs that the full text might meet the inclusion criteria,
+choose INCLUDE to minimize the risk of missing relevant studies."
+
+writeLines(HZV_prompt2, "validation/HZV/prompts/HZV_prompt2") #saving the prompt in the corresponding folder
+```
+
 **Running the screening using the optimised prompt**
 
-**Date**: 27/February/2026. Screening run at NIPH in Oslo, Norway.
+**Date**: 27/February/2026. Screening run by Jose Meneses at NIPH in
+Oslo, Norway.
 
 ``` r
 # Screening command
@@ -998,6 +1029,14 @@ Interpreting the results of **HZV screening 2 using gpt4-o-mini**:
 We estimate the accuracy and the recall of the optimised screening
 <a href="#tbl-keymetricstuned" class="quarto-xref">Table 5</a>.
 
+``` r
+HZV_analysis2<- screen_analyzer(HZV_screening2, human_decision = human_code, key_result = FALSE)
+
+# Saving the analysis of the screening results
+saveRDS(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.rds")
+writexl::write_xlsx(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.xlsx")
+```
+
 <div id="tbl-keymetricstuned">
 
 Table 5: Key performance metrics in screening of AIscreenR vs HZV team:
@@ -1015,6 +1054,19 @@ HZV screening 2 using gpt4-o-mini
 ## Full screening using gpt-5-mini
 
 Running the screening using the optimised prompt:
+
+``` r
+# HZV_screening_5gpt <- tabscreen_gpt(
+#   data = HZV_references,
+#   prompt = HZV_prompt2,
+#   studyid = ID,
+#   title = title,
+#   abstract = abstract,
+#   model = "gpt-5-mini",
+#   reps = 1,
+#   decision_description = TRUE
+# )
+```
 
 Inspecting the screening results:
 
@@ -1114,6 +1166,15 @@ Interpreting the results of **HZV screening using gpt-5-mini**:
 We estimate the accuracy and the recall of the fine-tuned screening
 using `screen_analyzer` function in `AIscreenR`
 
+``` r
+# Run the analyzer function to estimate the metrics
+HZV_5gpt_analysis<-screen_analyzer(HZV_screening_5gpt, human_decision = human_code, key_result = FALSE)
+HZV_5gpt_analysis
+
+# Saving the analysis of the screening results
+saveRDS(HZV_5gpt_analysis, "validation/HZV/outputs/HZV_5gpt_analysis.rds")
+```
+
 | Performance metric | Value | Interpretation |
 |----|----|----|
 | Recall (Sensitivity) | 87% | `AIscreenR` correctly identifies 87% of actually included references. |
@@ -1161,11 +1222,20 @@ This assessment was conducted by Jose Meneses on October 15, 2026.
 We first split the entire set of references (11, 445 references) into
 manageable chunks to optimize processing and efficiency.
 
-    [1] 58
+``` r
+chunks <- split (HZV_references,
+    ceiling(seq_len(nrow(HZV_references))/200))
 
-    [1] 200
+length(chunks)       # nr of chunks
+nrow(chunks[[1]])    # must be 200
+```
 
 **Step 2. Creating a folder to store chunks**
+
+``` r
+# # # creating the folder (directory)
+# dir.create("screening_chunks", showWarnings = FALSE)
+```
 
 **Step 3. Setting up the loop**
 
@@ -1173,6 +1243,13 @@ This loop processes all the chunks in sequence, with *i* being the chunk
 number. The function `sprintf("chunk_%03d.rds", i)` names the files
 (screened chunks) using a three-digit zero-padded format (e.g., `i = 1`
 will be `chunk_001.rds`, and `i = 12` will be `chunk_012.rds`).
+
+``` r
+# # setting up the loop
+# for (i in seq_along(chunks)) {
+#     f <- file.path("screening_chunks", sprintf("chunk_%03d.rds", i))  # naming the files
+#   if (file.exists(f)) next       # skips completed iterations
+```
 
 **Step 4. Screening pipeline**
 
@@ -1189,67 +1266,110 @@ instead of stopping all of R”.
   (nothing). The result, whether it is a real result or `NULL`, is saved
   in `res`.
 
+``` r
+#   res <- tryCatch(
+#     tabscreen_gpt(
+#       data = chunks[[i]],
+#       prompt = HZV_prompt2,
+#       studyid = ID,
+#       title = title,
+#       abstract = abstract,
+#       model = "gpt-5-mini",
+#       reps = 1,
+#       decision_description = TRUE
+#     ),
+#     error = function(e) { message("Bolk ", i, " feilet: ", conditionMessage(e)); NULL }
+#   )
+```
+
 **Step 5. Saving the screened chunks**
+
+``` r
+#   if (!is.null(res)) saveRDS(res, f)
+# }
+```
 
 **Step 6. Combining the screened chunks and saving the outputs**
 
+``` r
+# # checking the structure of the chunks
+# str(readRDS(files[1]), max.level = 1) 
+
+# # putting the 'answer_data' together
+# HZV_screening_5gpt_2 <- purrr::map(files, \(f) readRDS(f)$answer_data) |>
+#   purrr::list_rbind()
+
+# nrow(HZV_screening_5gpt_2) #checking the number of rows in the data
+# dplyr::n_distinct(HZV_screening_5gpt_2$studyid) == nrow(HZV_references) # should be TRUE
+# saveRDS(HZV_screening_5gpt_2, "validation/HZV/outputs/HZV_screening_5gpt_2.rds") # saving the screening results
+# writexl::write_xlsx(HZV_screening_5gpt_2, "validation/HZV/outputs/HZV_screening_5gpt_2.xlsx") 
+```
+
 **Step 7. Checking the completeness of the screening**
 
-    [1] FALSE
+``` r
+HZV_screening_5gpt_2 <- read_excel("validation/HZV/outputs/HZV_screening_5gpt_2.xlsx") 
 
-      [1] "7400" "7401" "7402" "7403" "7404" "7405" "7406" "7407" "7408" "7409"
-     [11] "7410" "7411" "7412" "7413" "7414" "7415" "7416" "7417" "7418" "7419"
-     [21] "7420" "7421" "7422" "7423" "7424" "7425" "7426" "7427" "7428" "7429"
-     [31] "7430" "7431" "7432" "7433" "7434" "7435" "7436" "7437" "7438" "7439"
-     [41] "7440" "7441" "7442" "7443" "7444" "7445" "7446" "7447" "7448" "7449"
-     [51] "7450" "7451" "7452" "7453" "7454" "7455" "7456" "7457" "7458" "7459"
-     [61] "7460" "7461" "7462" "7463" "7464" "7465" "7466" "7467" "7468" "7469"
-     [71] "7470" "7471" "7472" "7473" "7474" "7475" "7476" "7477" "7478" "7479"
-     [81] "7480" "7481" "7482" "7483" "7484" "7485" "7486" "7487" "7488" "7489"
-     [91] "7490" "7491" "7492" "7493" "7494" "7495" "7496" "7497" "7498" "7499"
-    [101] "7500" "7501" "7502" "7503" "7504" "7505" "7506" "7507" "7508" "7509"
-    [111] "7510" "7511" "7512" "7513" "7514" "7515" "7516" "7517" "7518" "7519"
-    [121] "7520" "7521" "7522" "7523" "7524" "7525" "7526" "7527" "7528" "7529"
-    [131] "7530" "7531" "7532" "7533" "7534" "7535" "7536" "7537" "7538" "7539"
-    [141] "7540" "7541" "7542" "7543" "7544" "7545" "7546" "7547" "7548" "7549"
-    [151] "7550" "7551" "7552" "7553" "7554" "7555" "7556" "7557" "7558" "7559"
-    [161] "7560" "7561" "7562" "7563" "7564" "7565" "7566" "7567" "7568" "7569"
-    [171] "7570" "7571" "7572" "7573" "7574" "7575" "7576" "7577" "7578" "7579"
-    [181] "7580" "7581" "7582" "7583" "7584" "7585" "7586" "7587" "7588" "7589"
-    [191] "7590" "7591" "7592" "7593" "7594" "7595" "7596" "7597" "7598" "7599"
+dplyr::n_distinct(HZV_screening_5gpt_2$studyid) == nrow(HZV_references) # should be TRUE
+setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid) # to see which studies were not screened
+```
 
 The following code allows up determine the chunks that were not
 screened:
 
-     [1] "chunk_001.rds" "chunk_002.rds" "chunk_003.rds" "chunk_004.rds"
-     [5] "chunk_005.rds" "chunk_006.rds" "chunk_007.rds" "chunk_008.rds"
-     [9] "chunk_009.rds" "chunk_010.rds" "chunk_011.rds" "chunk_012.rds"
-    [13] "chunk_013.rds" "chunk_014.rds" "chunk_015.rds" "chunk_016.rds"
-    [17] "chunk_017.rds" "chunk_018.rds" "chunk_019.rds" "chunk_020.rds"
-    [21] "chunk_021.rds" "chunk_022.rds" "chunk_023.rds" "chunk_024.rds"
-    [25] "chunk_025.rds" "chunk_026.rds" "chunk_027.rds" "chunk_028.rds"
-    [29] "chunk_029.rds" "chunk_030.rds" "chunk_031.rds" "chunk_032.rds"
-    [33] "chunk_033.rds" "chunk_034.rds" "chunk_035.rds" "chunk_036.rds"
-    [37] "chunk_037.rds" "chunk_038.rds" "chunk_039.rds" "chunk_040.rds"
-    [41] "chunk_041.rds" "chunk_042.rds" "chunk_043.rds" "chunk_044.rds"
-    [45] "chunk_045.rds" "chunk_046.rds" "chunk_047.rds" "chunk_048.rds"
-    [49] "chunk_049.rds" "chunk_050.rds" "chunk_051.rds" "chunk_052.rds"
-    [53] "chunk_053.rds" "chunk_054.rds" "chunk_055.rds" "chunk_056.rds"
-    [57] "chunk_057.rds" "chunk_058.rds"
+``` r
+done <- list.files("screening_chunks") # retrieves a list of the screened/complete chunks
+all_expected <- sprintf("chunk_%03d.rds", seq_along(chunks)) # creates a list of all chunks that should exist and formats them following the three-digit zero-padded format (to ensure consistency).
+setdiff(all_expected, done) # calculates the difference
+```
 
 Result = 200 references from the chunk nr. 38 were not screened.
 
 Running the screening command with the missing chunk of references
 
-    [1] 200
+``` r
+missing_ids_gpt5_2 <- setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid)
 
-    [1] "gpt"  "list"
+HZV_missing_gpt5_2 <- dplyr::filter(HZV_references, ID %in% missing_ids_gpt5_2)
+nrow(HZV_missing_gpt5_2) # checking 
+
+# res_missing_gpt5_2 <- tabscreen_gpt(
+#   data = HZV_missing_gpt5_2,
+#   prompt = HZV_prompt2,
+#   studyid = ID,
+#   title = title,
+#   abstract = abstract,
+#   model = "gpt-5-mini",
+#   reps = 1,
+#   decision_description = TRUE
+# )
+
+res_missing_gpt5_2 <- readRDS("validation/HZV/outputs/res_missing_gpt5_2.rds")
+
+class(res_missing_gpt5_2)
+saveRDS(res_missing_gpt5_2, "validation/HZV/outputs/res_missing_gpt5_2.rds")
+```
 
 xxx
 
-    [1] "tbl_df"     "tbl"        "data.frame"
+``` r
+HZV_screening_5gpt_2 <- dplyr::bind_rows(
+  HZV_screening_5gpt_2,
+  res_missing_gpt5_2$answer_data
+)
+
+saveRDS(HZV_screening_5gpt_2, "validation/HZV/outputs/HZV_screening_5gpt_2.rds")
+class(HZV_screening_5gpt_2) 
+```
 
 Being updated.
+
+``` r
+# HZV_analysis_it2 <-screen_analyzer(HZV_screening_5gpt_2, human_decision = human_code, key_result = FALSE)
+
+# view(HZV_analysis_it2)
+# saveRDS(HZV_analysis_it2, "validation/HZV/outputs/HZV_analysis_it2.rds")
+```
 
 # References
 
