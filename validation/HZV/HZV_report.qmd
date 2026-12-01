@@ -71,13 +71,13 @@ We constructed a confusion matrix to display the performance of `AIscreenR` comp
 
 The confusion matrix visualizes the following metrics:
 
-• True Positives (TP): The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
+  • True Positives (TP): The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
 
-• True Negatives (TN): The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
+  • True Negatives (TN): The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
 
-• False Positives (FP): References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
+  • False Positives (FP): References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
 
-• False Negatives (FN): References incorrectly excluded by `AIscreenR` (Type II errors).
+  • False Negatives (FN): References incorrectly excluded by `AIscreenR` (Type II errors).
 
 True negatives (TN) are important for reducing workload, as they represent the number of references that a review team can avoid screening by using AIscreenR. In contrast, false negatives (FN) represent the relevant references that would have been missed without human verification.
 
