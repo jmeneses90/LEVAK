@@ -845,12 +845,9 @@ this search.
 # write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
 ```
 
-# Study design classification
+# 📊 Study design classification
 
-# 📊 Model Validation Results
 
-Here you can find the validation results for each classification model,
-against the human researchers’ classification.
 
 ## Gemini-3.6-flash
 
@@ -920,3 +917,23 @@ against the human researchers’ classification.
 | **systematic rev.** | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | **55** | 0 | 0 |
 | **umbrella rev.** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **3** | 0 |
 | **unknown** | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 4 | 2 | 0 | **0** |
+
+**Concluding remarks**
+
+`Gemini` (Gemini-3.6-flash) achieved an overall accuracy of 87% compared with the the LEVAK teams' manual classifications. 23 references (13%) misclassified.
+
+Performance was highest for systematic reviews (F1 = 0.97), case-control studies (F1 = 0.95), randomized controlled trials (RCTs; F1 = 0.90), and cohort studies (F1 = 0.88). Conversely, residual categories ("other," F1 = 0.50; "unknown," F1 = 0.00) and categories with very few records (non-randomized studies, cross-sectional studies, and evidence maps) were poorly or unreliably classified.
+
+The primary limitation of this analysis is the small and imbalanced sample size across study designs. Therefore, we  will prepare a larger, more balanced sample for the upcoming analyses for this step in LEVAK.
+
+`Case-control` studies achieve perfect recall (1.00), no true case-control studies were missed. This is a positive result given how common this design is in vaccine research (e.g., test negative designs for vaccine effectiveness). Perfect recall is also observed for `health economic` studies and `umbrella reviews`.
+
+`Systematic reviews` are the best-classified major category, with a precision of 0.96 and a recall of 0.98. Of note, `systematic reviews` are overrepresented in this dataset and typically state their design explicitly in the title or abstract, making them relatively straightforward for an LLM to identify.
+
+`Cohort studies` are the second-largest class, with a recall of 0.90 and a precision of 0.85. The roughly six false positives make cohort studies the main "attractor" class in LEVAK, absorbing records from other categories (likely cross-sectional, non-randomized, "other," and "unknown"). This is expected, as *"cohort"* often serves as a default label for observational designs involving follow-up or retrospective data. We are currently inspecting these six misclassifications.
+
+`RCTs` achieve a recall of 0.96 and a precision of 0.85. This indicates that `Gemini` will rarely miss a true `RCT` in LEVAK, though roughly four `non-RCTs` were mislabeled as `RCTs`. It is known that LLMs tend to over-assign the `RCT` label when abstracts use trial-like phrasing (e.g., "participants were allocated") without explicitly confirming randomization.
+
+The `Unknown` category is challenging. This category was never correctly predicted and accounted for 9 of the 23 discrepancies (~40%). Conceptually, this category differs from specific study designs. LEVAK operates only at title and abstract level, so missing and incomplete information is common. The LEVAK team used `Unknown` when missing or ambiguous information prevented classification. Because LLMs tend to commit to a best guess rather than abstain, these records were assigned to specific designs instead.
+
+Sparse categories: `Non-randomized studies` had a precision of 0.33 and a recall of 0.50, though this is inconclusive given the small count ($n = 2$). Similarly, estimates for `cross-sectional` studies (F1 = 0.67, $n = 1$) and `evidence maps` ($n = 0$) cannot be reliably interpreted. For `evidence maps`, which had no reference cases, zero scores reflect either a small number of false positives or default zero metrics for an empty class.
