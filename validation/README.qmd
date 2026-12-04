@@ -790,7 +790,7 @@ Here you can find the validation results for each classification model, against 
 
 ---
 
-### 🔀 Confusion Matrix
+### 🔀 Confusion matrix
 
 *(Rows = Actual True Category, Columns = Predicted Category)*
 

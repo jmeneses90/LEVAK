@@ -54,7 +54,7 @@ Jose F. Meneses-Echavez
       Inspection](#mag-unique-categories-inspection)
     - [📈 Detailed Classification
       Report](#chart_with_upwards_trend-detailed-classification-report)
-    - [🔀 Confusion Matrix](#twisted_rightwards_arrows-confusion-matrix)
+    - [🔀 Confusion matrix](#twisted_rightwards_arrows-confusion-matrix)
 
 ## Background
 
@@ -903,7 +903,7 @@ against the human researchers’ classification.
 
 ------------------------------------------------------------------------
 
-### 🔀 Confusion Matrix
+### 🔀 Confusion matrix
 
 *(Rows = Actual True Category, Columns = Predicted Category)*
 
