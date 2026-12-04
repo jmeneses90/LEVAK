@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-11-18
+2026-12-04
 
 - [Background](#background)
 - [Objective](#objective)
@@ -45,6 +45,16 @@ Jose F. Meneses-Echavez
   - [Attitudes toward vaccination & vaccine coverage: primary studies on
     effect of
     interventions](#attitudes-toward-vaccination--vaccine-coverage-primary-studies-on-effect-of-interventions)
+- [Study design classification](#study-design-classification)
+- [📊 Model Validation Results](#bar_chart-model-validation-results)
+  - [Gemini-3.6-flash](#gemini-36-flash)
+    - [🏆 Overall Binary
+      Performance](#trophy-overall-binary-performance)
+    - [🔍 Unique Categories
+      Inspection](#mag-unique-categories-inspection)
+    - [📈 Detailed Classification
+      Report](#chart_with_upwards_trend-detailed-classification-report)
+    - [🔀 Confusion Matrix](#twisted_rightwards_arrows-confusion-matrix)
 
 ## Background
 
@@ -835,62 +845,70 @@ this search.
 # write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
 ```
 
+# Study design classification
 
 # 📊 Model Validation Results
 
-Here you can find the validation results for each classification model, against the human researchers' classification.
+Here you can find the validation results for each classification model,
+against the human researchers’ classification.
 
 ## Gemini-3.6-flash
 
 ### 🏆 Overall Binary Performance
 
-| Metric | Value |
-| :--- | :--- |
-| **Total Rows** | 174 |
-| **Correct** | 151 |
-| **Incorrect** | 23 |
+| Metric               | Value      |
+|:---------------------|:-----------|
+| **Total Rows**       | 174        |
+| **Correct**          | 151        |
+| **Incorrect**        | 23         |
 | **Overall Accuracy** | **86.78%** |
 
----
+------------------------------------------------------------------------
 
 ### 🔍 Unique Categories Inspection
 
-*   **Researchers Categories [10]:** `case-control`, `cohort`, `cross-sectional`, `health economic studies`, `non-randomized`, `other`, `rct`, `systematic review`, `umbrella reviews`, `unknown`
-*   **Tested Model Categories [10]:** `case-control`, `cohort`, `cross-sectional`, `evidence map`, `health economic studies`, `non-randomized`, `other`, `rct`, `systematic review`, `umbrella reviews`
+- **Researchers Categories \[10\]:** `case-control`, `cohort`,
+  `cross-sectional`, `health economic studies`, `non-randomized`,
+  `other`, `rct`, `systematic review`, `umbrella reviews`, `unknown`
+- **Tested Model Categories \[10\]:** `case-control`, `cohort`,
+  `cross-sectional`, `evidence map`, `health economic studies`,
+  `non-randomized`, `other`, `rct`, `systematic review`,
+  `umbrella reviews`
 
-> ⚠️ Categories found in prediction but not in ground truth: `{'evidence map'}`  
+> ⚠️ Categories found in prediction but not in ground truth:
+> `{'evidence map'}`\
 > ℹ️ Researcher categories never predicted by the model: `{'unknown'}`
 
----
+------------------------------------------------------------------------
 
 ### 📈 Detailed Classification Report
 
-| Category | Precision | Recall | F1-Score | Support |
-| :--- | :---: | :---: | :---: | :---: |
-| **case-control** | 0.91 | 1.00 | 0.95 | 20 |
-| **cohort** | 0.85 | 0.90 | 0.88 | 39 |
-| **cross-sectional** | 0.50 | 1.00 | 0.67 | 1 |
-| **evidence map** | 0.00 | 0.00 | 0.00 | 0 |
-| **health economic studies** | 0.80 | 1.00 | 0.89 | 8 |
-| **non-randomized** | 0.33 | 0.50 | 0.40 | 2 |
-| **other** | 0.62 | 0.42 | 0.50 | 12 |
-| **rct** | 0.85 | 0.96 | 0.90 | 24 |
-| **systematic review** | 0.96 | 0.98 | 0.97 | 56 |
-| **umbrella reviews** | 1.00 | 1.00 | 1.00 | 3 |
-| **unknown** | 0.00 | 0.00 | 0.00 | 9 |
-| | | | | |
-| **Accuracy** | | | **0.87** | **174** |
-| **Macro Avg** | 0.62 | 0.70 | 0.65 | 174 |
-| **Weighted Avg** | 0.83 | 0.87 | 0.84 | 174 |
+| Category                    | Precision | Recall | F1-Score | Support |
+|:----------------------------|:---------:|:------:|:--------:|:-------:|
+| **case-control**            |   0.91    |  1.00  |   0.95   |   20    |
+| **cohort**                  |   0.85    |  0.90  |   0.88   |   39    |
+| **cross-sectional**         |   0.50    |  1.00  |   0.67   |    1    |
+| **evidence map**            |   0.00    |  0.00  |   0.00   |    0    |
+| **health economic studies** |   0.80    |  1.00  |   0.89   |    8    |
+| **non-randomized**          |   0.33    |  0.50  |   0.40   |    2    |
+| **other**                   |   0.62    |  0.42  |   0.50   |   12    |
+| **rct**                     |   0.85    |  0.96  |   0.90   |   24    |
+| **systematic review**       |   0.96    |  0.98  |   0.97   |   56    |
+| **umbrella reviews**        |   1.00    |  1.00  |   1.00   |    3    |
+| **unknown**                 |   0.00    |  0.00  |   0.00   |    9    |
+|                             |           |        |          |         |
+| **Accuracy**                |           |        | **0.87** | **174** |
+| **Macro Avg**               |   0.62    |  0.70  |   0.65   |   174   |
+| **Weighted Avg**            |   0.83    |  0.87  |   0.84   |   174   |
 
----
+------------------------------------------------------------------------
 
 ### 🔀 Confusion Matrix
 
 *(Rows = Actual True Category, Columns = Predicted Category)*
 
-| Actual \ Predicted | case-control | cohort | cross-sectional | evidence map | health econ. | non-randomized | other | rct | systematic rev. | umbrella rev. | unknown |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Actual  Predicted | case-control | cohort | cross-sectional | evidence map | health econ. | non-randomized | other | rct | systematic rev. | umbrella rev. | unknown |
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | **case-control** | **20** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **cohort** | 1 | **35** | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
 | **cross-sectional** | 0 | 0 | **1** | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
