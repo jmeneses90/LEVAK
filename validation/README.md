@@ -845,16 +845,22 @@ this search.
 # write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
 ```
 
-# Study design classification
+# 📊 Study design classification
 
-# 📊 Model Validation Results
+This step of the validation framework presents LEVAK's classification of study designs for records included by `AIscreenR`. As shown in the steps above, `AIscreenR` filters in studies that meet the selection criteria, and in this step we use a large language model (`Gemini-3.6-flash`) to classify study designs before displaying them in the final version of LEVAK.
 
-Here you can find the validation results for each classification model,
-against the human researchers’ classification.
+The validation dataset consists of a random sample of 174 studies selected by Jose Meneses across search results from the different diseases and categories in LEVAK.
+Two researchers in the LEVAK team (Brita Winje and Jose Meneses) independently coded the study designs across all 174 studies and resolved discrepancies by consensus. Rafael Nozal Canadas wrote the Python script and ran the analysis.
 
-## Gemini-3.6-flash
+Below is a description of the workflow—including the dataset and script—followed by the performance results of the LLM compared with the researchers' classifications:
 
-### 🏆 Overall Binary Performance
+
+
+## Results
+These are the validation results for each classification,
+against the LEVAK team’s classifications.
+
+### 🏆 Overall binary performance
 
 | Metric               | Value      |
 |:---------------------|:-----------|
