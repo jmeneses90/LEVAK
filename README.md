@@ -13,6 +13,23 @@ We'd appreciate hearing from you! For feedback and queries, please contact: Jose
   - [LEVAK-workflow](#levak-workflow)
 - [References](#references)
 
+
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+
+
 ## LEVAK at a glance
 
 This repository presents the development of a living evidence map for the Adult Immunisation in Norway, referred to as `LEVAK`. This will be a continually updated, interactive evidence map for the three vaccines in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
