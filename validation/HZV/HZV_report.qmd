@@ -13,19 +13,15 @@ bibliography: references.bib
 editor: visual
 ---
 
-**Prepared by**: Jose F. Meneses-Echávez. 
-**Collaborators**: Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland 
-**Department**: Department of Infectious Disease Control and Vaccines, Norwegian Institute of Public Health, Oslo, Norway 
-**Contact**: jose.meneses\@fhi.no 
-**Date**: 07.05.2026
+**Prepared by**: Jose F. Meneses-Echávez. **Collaborators**: Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland **Department**: Department of Infectious Disease Control and Vaccines, Norwegian Institute of Public Health, Oslo, Norway **Contact**: jose.meneses\@fhi.no **Date**: 07.05.2026
 
 # Key summary
 
 This proof of concept evaluates the performance of an AI-assisted workflow for literature selection within the living evidence map for the Adult Vaccination Program in Norway, referred to as LEVAK (in Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an interactive living evidence hub covering the three vaccines included in the national program: COVID-19, influenza, and pneumococcal vaccines. LEVAK will also monitor research on public attitudes toward vaccination and interventions for increasing vaccination coverage.
 
-We evaluated the performance of the R package `AIscreenR` for title and abstract screening, using a health technology assessment (HTA) of herpes zoster vaccination (HZV) as a benchmark ([Heen et al., 2026](#references)). Pairs of researchers at the Department of Infectious Disease Control and Vaccines at the Norwegian Institute of Public Health conducted the original manual screening of titles and abstracts. Their screening decisions serve as the reference standard. 
+We evaluated the performance of the R package `AIscreenR` for title and abstract screening, using a health technology assessment (HTA) of herpes zoster vaccination (HZV) as a benchmark ([Heen et al., 2026](#references)). Pairs of researchers at the Department of Infectious Disease Control and Vaccines at the Norwegian Institute of Public Health conducted the original manual screening of titles and abstracts. Their screening decisions serve as the reference standard.
 
-The unit of analysis for this validation consisted of 11,445 references retrieved by the HZV team from the databases included in the HTA ([Heen et al., 2026](#references)). We prepared the reference library and developed prompts based on the selection criteria used in the HTA. To evaluate the performance of `AIscreenR`, we present a confusion matrix and report performance metrics, including recall and specificity. 
+The unit of analysis for this validation consisted of 11,445 references retrieved by the HZV team from the databases included in the HTA ([Heen et al., 2026](#references)). We prepared the reference library and developed prompts based on the selection criteria used in the HTA. To evaluate the performance of `AIscreenR`, we present a confusion matrix and report performance metrics, including recall and specificity.
 
 The screening results presented in this report are the product of an iterative process. We first used GPT-4o-mini with a draft of the prompt for an exploratory screening (HZV Screening 1). The prompt was optimized after the analysis of the false negatives. Given the performance gains achieved, we then deployed the optimized prompt in both GPT-4o-mini and GPT-5-mini to compare their performance. The best screening performance was obtained using GPT-5-mini with the optimized prompt, as follows:
 
@@ -39,7 +35,7 @@ The LLMs tend to be over-inclusive, which allows researchers to safely double-ch
 
 **Conclusion**
 
-`AIscreenR` should currently be utilized to prioritize the references to be screened and to safely identify those that can be excluded. The tool should not be used to replace manual screening by human reviewers entirely. Prompt optimization is crucial. The recall and specificity values align with the recommendations of ([Vembye et al., 2025](#references)) for a trustworthy an valid use of `AIscreenR` in evidence synthesis. Further validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research. Further details on the performance of `AIscreenR` in the screening of vaccine research within LEVAK are presented in the [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) section of this repository. 
+`AIscreenR` should currently be utilized to prioritize the references to be screened and to safely identify those that can be excluded. The tool should not be used to replace manual screening by human reviewers entirely. Prompt optimization is crucial. The recall and specificity values align with the recommendations of ([Vembye et al., 2025](#references)) for a trustworthy an valid use of `AIscreenR` in evidence synthesis. Further validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research. Further details on the performance of `AIscreenR` in the screening of vaccine research within LEVAK are presented in the [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) section of this repository.
 
 # Background
 
@@ -71,13 +67,13 @@ We prepared a confusion matrix to display the performance of `AIscreenR` compare
 
 The confusion matrix visualizes the following performance metrics:
 
-  • True Positives (TP): The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
+• True Positives (TP): The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
 
-  • True Negatives (TN): The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
+• True Negatives (TN): The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
 
-  • False Positives (FP): References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
+• False Positives (FP): References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
 
-  • False Negatives (FN): References incorrectly excluded by `AIscreenR` (Type II errors).
+• False Negatives (FN): References incorrectly excluded by `AIscreenR` (Type II errors).
 
 True negatives (TN) are important for reducing workload, as they represent the number of references that a review team can avoid screening by using `AIscreenR`. In contrast, false negatives (FN) represent the relevant references that would have been missed without human verification.
 
@@ -115,7 +111,7 @@ To reconstruct the dataset for validation, Jose Meneses manually coded these ref
 
   - Excluded references (`Excluded_FT`)
 
-After manually coding the `Included_TA` references in EndNote, we reconstructed the `Excluded_TA` set by subtracting the `Included_TA` references from the complete library of references. 
+After manually coding the `Included_TA` references in EndNote, we reconstructed the `Excluded_TA` set by subtracting the `Included_TA` references from the complete library of references.
 
 To replicate this in EndNote, follow these steps:
 
@@ -343,8 +339,7 @@ The prompt is the set of instructions that the LLM follows to determine the rele
 
 ### Screening command
 
-This is the screening command that integrates the dataset, the prompt, and the LLM model to execute the screening process. 
-Further details are presented in the `AIscreenR` package documentation ([Vembye et al., 2025](#references)).
+This is the screening command that integrates the dataset, the prompt, and the LLM model to execute the screening process. Further details are presented in the `AIscreenR` package documentation ([Vembye et al., 2025](#references)).
 
 ```{r}
 #| echo: TRUE
@@ -641,9 +636,9 @@ Workload savings quantifies the efficiency gain provided by `AIscreenR`, express
 | Specificity | 89.9% | The ability of `AIscreenR` to correctly identify and discard irrelevant studies. A 90% specificity is excellent for significantly narrowing down a large library. |
 | Workload savings | 89.4% | The "Efficiency Gain." It measures the percentage of the total library that the HZV team was able to skip screening entirely thanks to `AIscreenR.` |
 
-: Key performance metrics in screening of AIscreenR vs HZV team {#tbl-keymetrics}
+: Key performance metrics in screening of AIscreenR vs HZV team
 
-**Note**: The LEVAK team will soon add the results of the screening performance analysis from the screen_analyzer function in `AIscreenR`. 
+**Note**: The LEVAK team will soon add the results of the screening performance analysis from the screen_analyzer function in `AIscreenR`.
 
 # Conclusions (HZV screening 1)
 
@@ -826,8 +821,7 @@ The impact of the optimised prompt will be evaluated using both gpt-4o-mini and 
 
 ## HZV screening 2 using gpt-4o-mini
 
-Running the screening using the optimised prompt:
-**Date**: 27/February/2026. Screening run at NIPH in Oslo, Norway.
+Running the screening using the optimised prompt: **Date**: 27/February/2026. Screening run at NIPH in Oslo, Norway.
 
 ```{r}
 #| echo: TRUE
@@ -927,7 +921,6 @@ View(HZV_confusion2_final)
 The evaluation of the **HZV screening 2 using** **gpt-4o-mini** (n = 11,445 references from the searches) is shown in @tbl-confusion-matrix2_gpt4omini.
 
 ```{r}
-```{r}
 #| label: tbl-confusion-matrix2_gpt4omini
 #| tbl-cap: "Confusion matrix AIscreenR vs HZV team - optimised prompt using gpt-4o-mini"
 #| echo: false
@@ -1019,7 +1012,7 @@ writexl::write_xlsx(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.xlsx")
 | Specificity | 89% | `AIscreenR` correctly identifies 89% of actually excluded references. |
 | Workload savings | 89% | The HZV team would have skipped the manual screening of 10,038 references (89%) by using `AIscreenR`. |
 
-: Key performance metrics in screening of AIscreenR vs HZV team: HZV screening 2 using gpt4-o-mini {#tbl-keymetricstuned}
+: Key performance metrics in screening of AIscreenR vs HZV team: HZV screening 2 using gpt4-o-mini
 
 ## Full screening using gpt-5-mini
 
@@ -1214,7 +1207,7 @@ saveRDS(HZV_5gpt_analysis, "validation/HZV/outputs/HZV_5gpt_analysis.rds")
 
 # Conclusion
 
-The comparison of GPT-4o mini and GPT-5 mini using the fine-tuned prompt in both models revealed higher recall for GPT-5 mini (87%) compared with GPT-4o mini (78%), whereas specificity was slightly higher for GPT-4o mini (89%) than for GPT-5 mini (83%). This also translated into greater workload savings with GPT-4o mini (89% vs. 82% with GPT-5 mini).
+The comparison of GPT-4o mini and GPT-5 mini using the fine-tuned prompt in both models revealed higher recall for GPT-5 mini (87%) compared with GPT-4o mini (78%)get , whereas specificity was slightly higher for GPT-4o mini (89%) than for GPT-5 mini (83%). This also translated into greater workload savings with GPT-4o mini (89% vs. 82% with GPT-5 mini).
 
 This proof of concept suggests that LLMs can be safely used to prioritize relevant studies during title and abstract screening of HZV vaccine research. We will use GPT-5 mini in our literature selection pipelines as part of the Living Evidence Map of Vaccine Research (LEVAK). The same pipeline presented in this document will be used for subsequent validations in the diseases included in LEVAK: influenza, COVID-19, and pneumococcal disease.
 
@@ -1436,4 +1429,4 @@ Being updated.
 # saveRDS(HZV_analysis_it2, "validation/HZV/outputs/HZV_analysis_it2.rds")
 ```
 
-# References
+# References {#references}
