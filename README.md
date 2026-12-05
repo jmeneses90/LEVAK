@@ -4,11 +4,12 @@
 LEVAK is a living evidence map on vaccine research developed by the Department of Infectious Disease Control and Vaccines at the Norwegian Institute of Public Health. This site outlines the methods underpinning LEVAK and provides insights into the validation framework.
 
 > [!IMPORTANT]
-> This entire repository is being updated 😉 Thank you.
+> This repository is being updated 😉 Thank you for visiting us.
 We'd appreciate hearing from you! For feedback and queries, please contact Jose F. Meneses-Echavez at jose.meneses@fhi.no.
 
 ## Table of contents
 - [LEVAK at a glance](#levak-at-a-glance)
+- [How to navigate LEVAK's repository?](#how-to-navigate-levaks-repository)
 - [Objectives and scope](#objectives-and-scope)
 - [Registration](#registration)
 - [Methods](#methods)
@@ -39,20 +40,28 @@ This repository presents the development of a living evidence map for the Adult 
 
 LEVAK is co-developed with content experts who bring experience in vaccine research and evidence-driven policymaking. They collaborate with evidence synthesists and librarians to prioritize research questions and develop search strategies. The searches are peer-reviewed before being executed in MEDLINE and Embase for primary studies and supplemented with searches for systematic reviews in Epistemonikos and the Cochrane Database of Systematic Reviews.
 
-Study selection in LEVAK is assisted by [AIscreenR](https://mikkelvembye.github.io/AIScreenR/). We have obtained optimal performance comparing `AIscreenR` with content experts (human reviewers) in a proof-of-concept study (**insert link**) and disease-specific validations for all evidence categories in LEVAK. Visit the LEVAK's validation site for further details (**insert link**), including prompts, codes and analyses.
+Study selection in LEVAK is assisted by [AIscreenR](https://mikkelvembye.github.io/AIScreenR/). We have obtained optimal performance comparing `AIscreenR` with content experts (human reviewers) in a [proof-of-concept study](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV) and disease-specific validations for all evidence categories in LEVAK. Visit the LEVAK's [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) site for further details, including prompts, codes and analyses.
 
 The resulting evidence hubs are digitized and presented via an interactive dashboard developed in `Python`. A user-experience analysis is planned to enhance the usability and scalability of LEVAK. Details regarding communication and retirement plans are also presented in our protocol.
 
-## Registration
-Preliminary versions of the LEVAK protocol are available in the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. This GitHub repository helps us keep the code and metadata accessible and updated. This repository presents two main sections:
+## How to navigate LEVAK's repository?
 
-1. First, we recommend you navigate the **HZV** (**insert link**) proof-of-concept. This is a detailed step-by-step descrpition of the LEVAK's validation framework. The validation of some evidence categories are ongoing; these are updated continuously.
+> [!NOTE]
+> The repository sections are being updated 🤓. New information is to be uploaded in the next weeks [Date: Dec 5, 2026].
 
-2. **validation** (**insert link**) , which describes the validations of all the different evidence categories in LEVAK, the data, scripts, and results.
+This repository presents two main sections:
 
-3. The **living_updates** (**insert link**) hubs will show all the data in the corresponding updates of all the evidence categories. Visitors will find searches, prompts, databases, scripts, and results.
+1. First, we recommend you navigate the [proof-of-concept study](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV). This is a detailed step-by-step descrpition of the LEVAK's validation framework. The validation of some evidence categories are ongoing; these are updated continuously.
+
+2. [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation), which describes the validations of all the different evidence categories in LEVAK, the data, scripts, and results.
+
+3. The [living_updates](https://github.com/jmeneses90/LEVAK/tree/main/living_updates) hubs will show all the data in the corresponding updates of all the evidence categories. Visitors will find searches, prompts, databases, scripts, and results.
 
 We plan to present another folder to present the briefs and reports derived from the updates. This will be updated after consolidation of LEVAK's own website.
+
+## Registration
+Preliminary versions of the LEVAK protocol are available in the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. This GitHub repository helps us keep the code and metadata accessible and updated. 
+
 
 **Reporting standards**
 The LEVAK methodological framework, validations, and reporting will adhere to the most recent guiding documents (ensured through living reviews of methodological standards), including the Responsible Use of AI in Evidence Synthesis [(RAISE)](https://osf.io/fwaud/overview), the Cochrane Handbook [^1], and pertinent PRISMA statements [^2].
@@ -97,19 +106,21 @@ The studies included by `AIscreenR` are then archived in the digital dashboard. 
 
 ## LEVAK status
 
-Completed activities ✅
+**Completed activities** ✅
 - [x] Prepared and prioritized all **research questions** in collaboration with content experts in the different evidence categories ❓
 - [x] A first draft of the research protocol is publicly available at the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. No major changes will be introduced.
 - [x] Prospective validation of the screening process for the `effect & safety` category for the three vaccines. Visit the [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) hub for further details.
 
-Ongoing activities ⌛
-- [ ] Protocol submission (expected: during December 2026) ✍️
+**Ongoing activities** ⌛
+- [ ] Protocol submission (expected: December 2026) ✍️
 - [ ] Statistical analysis and manual screening with colleagues for the evidence hubs on `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
-- [ ] Text example 📝
+- [ ] Validation of the `Burden of disease and risk groups` category for all the three vaccines. We are screening systematic reviews on `pneumoccocal` vaccination.
+- [ ] Repository maintenance 📝
 
-Upcoming ⏩
+**Upcoming** ⏩
 - [ ] Website launch [Dec 2026/Jan 2027]
-- [ ] Living updates for the `effect & safety` category for the three vaccines [Jan/Feb 2027]
+- [ ] Literature searches of the `Burden of disease and risk groups` category for `influenza` and `covid-19`.
+- [ ] Living updates for the `effect & safety` category for the three vaccines [Jan/Feb 2027]. The remaining categories will be updated afterwards.
 - [ ] Communication, user testing at NIPH and externally. Further user experience analysis along with interviews will be conducted [Jan-Jun 2027].
 
 ## Acknowledgments ✨
