@@ -1,11 +1,11 @@
 # Living Evidence Map of the Adult Immunisation Program in Norway (LEVAK)
 
-**Welcome to LEVAK!**
-LEVAK is a living evidence map on vaccine research developed by the Department of Infectious Disease Control and Vaccines at the Norwegian Institute of Public Health. This site outlines the methods underpinning LEVAK and provides insights into the validation framework.
+**Welcome to LEVAK!** 🤗 
+Thank you for your interest in our ongoing work!
 
 > [!IMPORTANT]
-> This repository is being updated 😉 Thank you for visiting us.
-We'd appreciate hearing from you! For feedback and queries, please contact Jose F. Meneses-Echavez at jose.meneses@fhi.no.
+> This repository is **being updated** 😉 Thank you for visiting us.
+We'd appreciate hearing from you! For **feedback** and queries, please contact `Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
 
 ## Table of contents
 - [LEVAK at a glance](#levak-at-a-glance)
@@ -16,23 +16,9 @@ We'd appreciate hearing from you! For feedback and queries, please contact Jose 
   - [LEVAK-workflow](#levak-workflow)
 - [LEVAK status](#levak-status)
 - [Acknowledgements](#acknowledgments-)
-- [Feedback](#feedback)
 - [References](#references)
 
-> [!NOTE]
-> Useful information that users should know, even when skimming content.
-
-> [!TIP]
-> Helpful advice for doing things better or more easily.
-
-> [!IMPORTANT]
-> Key information users need to know to achieve their goal.
-
-> [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
-
-> [!CAUTION]
-> Advises about risks or negative outcomes of certain actions.
+LEVAK is a living evidence map on vaccine research developed by the Department of Infectious Disease Control and Vaccines at the Norwegian Institute of Public Health. This site outlines the methods underpinning LEVAK and provides insights into the validation framework.
 
 ## LEVAK at a glance
 
@@ -124,9 +110,6 @@ The studies included by `AIscreenR` are then archived in the digital dashboard. 
 
 ## Acknowledgments ✨
 We warmly thank Mikkel Vembye and Thomas Olsen for their support with `AIscreenR`, our colleagues at NIPH for their insights in prioritizing the research questions and screening manually for the validations, and specially to the research librarian Ingvild Kirkehei for her invaluable work with the searches. And thank you, for visiting this site and your interest in LEVAK.
-
-## Feedback
-We'd appreciate hearing from you! For feedback and queries, please contact: Jose F.Meneses-Echavez at jose.meneses@fhi.no
 
 ---
 ### References
