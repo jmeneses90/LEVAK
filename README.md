@@ -3,7 +3,9 @@
 **Welcome to LEVAK!**
 LEVAK is a living evidence map on vaccine research developed by the Department of Infectious Disease Control and Vaccines at the Norwegian Institute of Public Health. This site outlines the methods underpinning LEVAK and provides insights into the validation framework.
 
-We'd appreciate hearing from you! For feedback and queries, please contact: Jose F.Meneses-Echavez: jose.meneses@fhi.no
+> [!IMPORTANT]
+> This entire repository is being updated 😉 Thank you.
+We'd appreciate hearing from you! For feedback and queries, please contact Jose F. Meneses-Echavez at jose.meneses@fhi.no.
 
 ## Table of contents
 - [Abstract](#abstract)
@@ -74,9 +76,6 @@ Before formal deployment for each vaccine in the VVP, our team develops specific
 
 <img src="images\Figure_1_workflow.png" alt="LEVAK Framework" width="650"/>
 
-**Discussion**
-
-Thank you for visiting LEVAK’s repository!
 
 
 ## LEVAK status
@@ -96,8 +95,9 @@ Upcoming
 - [ ] Living updates for the `effect & safety` category for the three vaccines [Jan/Feb 2027]
 - [ ] Communication, user testing at NIPH and externally. Further user experience analysis along with interviews will be conducted [Jan-Jun 2027].
 
-**Disclaimer**: This text is being updated 😉
-For further details, contact: Jose Meneses; jose.meneses@fhi.no
+**Discussion**
+
+[Insert key findings, implications, limitations and strengths]
 
 ## Acknowledgments ✨
 We warmly thank Mikkel Vembye and Thomas Olsen for their support with `AIscreenR`, our colleagues at NIPH for their insights in prioritizing the research questions and screening manually for the validations, and specially to the research librarian Ingvild Kirkehei for her invaluable work with the searches. And thank you, for visiting this site and your interest in LEVAK.
