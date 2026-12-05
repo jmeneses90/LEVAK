@@ -10,8 +10,8 @@ We'd appreciate hearing from you! For feedback and queries, please contact Jose 
 ## Table of contents
 - [LEVAK at a glance](#levak-at-a-glance)
 - [How to navigate LEVAK's repository?](#how-to-navigate-levaks-repository)
-- [Objectives and scope](#objectives-and-scope)
 - [Registration](#registration)
+- [Objectives and scope](#objectives-and-scope)
 - [Methods](#methods)
   - [LEVAK-workflow](#levak-workflow)
 - [LEVAK status](#levak-status)
@@ -47,26 +47,25 @@ The resulting evidence hubs are digitized and presented via an interactive dashb
 ## How to navigate LEVAK's repository?
 
 > [!NOTE]
-> The repository sections are being updated 🤓. New information is to be uploaded in the next weeks [Date: Dec 5, 2026].
+> The repository sections are **being updated** 🤓. New content will be uploaded over the next few weeks [Date: Dec 5, 2026].
 
 This repository presents two main sections:
 
-1. First, we recommend you navigate the [proof-of-concept study](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV). This is a detailed step-by-step descrpition of the LEVAK's validation framework. The validation of some evidence categories are ongoing; these are updated continuously.
+1️⃣ First, we recommend you navigate the [proof-of-concept study](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV). This is a detailed step-by-step descrpition of the LEVAK's validation framework. The validation of some evidence categories are ongoing; these are updated continuously.
 
-2. [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation), which describes the validations of all the different evidence categories in LEVAK, the data, scripts, and results.
+2️⃣ [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation), which describes the validations of all the different evidence categories in LEVAK, the data, scripts, and results.
 
-3. The [living_updates](https://github.com/jmeneses90/LEVAK/tree/main/living_updates) hubs will show all the data in the corresponding updates of all the evidence categories. Visitors will find searches, prompts, databases, scripts, and results.
+3️⃣ The [living_updates](https://github.com/jmeneses90/LEVAK/tree/main/living_updates) hubs will show all the data in the corresponding updates of all the evidence categories. Visitors will find searches, prompts, databases, scripts, and results.
 
-We plan to present another folder to present the briefs and reports derived from the updates. This will be updated after consolidation of LEVAK's own website.
+We plan to present another folder 🗂️ to present the briefs and reports derived from the updates. This will be updated after consolidation of LEVAK's own website.
 
-## Registration
+## Registration 🪪
 Preliminary versions of the LEVAK protocol are available in the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. This GitHub repository helps us keep the code and metadata accessible and updated. 
 
-
-**Reporting standards**
+**Reporting standards** 🗎
 The LEVAK methodological framework, validations, and reporting will adhere to the most recent guiding documents (ensured through living reviews of methodological standards), including the Responsible Use of AI in Evidence Synthesis [(RAISE)](https://osf.io/fwaud/overview), the Cochrane Handbook [^1], and pertinent PRISMA statements [^2].
 
-## Objectives and scope
+## Objectives and scope 🎯
 The overarching aim of LEVAK is to provide users with a timely and living overview of the peer-reviewed evidence for the prioritized vaccines and topics. The Norwegian Institute of Public Health will use LEVAK to inform recommendations for the Adult Immunisation Program.
 
 LEVAK will also facilitate collaboration between the institute and other interest-holders (e.g., The Norwegian Ministry of Health and Care Services, The Norwegian Directorate of Health, Regional Health Authorities, municipalities, and academia). These collaborations may also extend to international organizations.
