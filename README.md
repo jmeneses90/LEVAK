@@ -8,13 +8,15 @@ LEVAK is a living evidence map on vaccine research developed by the Department o
 We'd appreciate hearing from you! For feedback and queries, please contact Jose F. Meneses-Echavez at jose.meneses@fhi.no.
 
 ## Table of contents
-- [Abstract](#abstract)
+- [LEVAK at a glance](#levak-at-a-glance)
 - [Objectives and scope](#objectives-and-scope)
 - [Registration](#registration)
 - [Methods](#methods)
   - [LEVAK-workflow](#levak-workflow)
+- [LEVAK status](#levak-status)
+- [Acknowledgements](#acknowledgments-)
+- [Feedback](#feedback)
 - [References](#references)
-
 
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
@@ -31,12 +33,11 @@ We'd appreciate hearing from you! For feedback and queries, please contact Jose 
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
 
-
 ## LEVAK at a glance
 
 This repository presents the development of a living evidence map for the Adult Immunisation in Norway, referred to as `LEVAK`. This will be a continually updated, interactive evidence map for the three vaccines in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
 
-**Methods**: LEVAK is co-developed with content experts who bring experience in vaccine research and evidence-driven policymaking. They collaborate with evidence synthesists and librarians to prioritize research questions and develop search strategies. The searches are peer-reviewed before being executed in MEDLINE and Embase for primary studies and supplemented with searches for systematic reviews in Epistemonikos and the Cochrane Database of Systematic Reviews.
+LEVAK is co-developed with content experts who bring experience in vaccine research and evidence-driven policymaking. They collaborate with evidence synthesists and librarians to prioritize research questions and develop search strategies. The searches are peer-reviewed before being executed in MEDLINE and Embase for primary studies and supplemented with searches for systematic reviews in Epistemonikos and the Cochrane Database of Systematic Reviews.
 
 Study selection in LEVAK is assisted by [AIscreenR](https://mikkelvembye.github.io/AIScreenR/). We have obtained optimal performance comparing `AIscreenR` with content experts (human reviewers) in a proof-of-concept study (**insert link**) and disease-specific validations for all evidence categories in LEVAK. Visit the LEVAK's validation site for further details (**insert link**), including prompts, codes and analyses.
 
@@ -65,18 +66,34 @@ LEVAK will also facilitate collaboration between the institute and other interes
 
 ### LEVAK workflow
 
-The living approach in LEVAK begins with the prioritization of research questions in collaboration with content experts for the different categories:
+<img src="images\Figure_1_workflow.png" alt="LEVAK Framework" width="650"/>
+
+**What will you find in LEVAK?**: These are the topics covered by LEVAK:
 
 1. Three vaccines in the Adult Immunisation Program in Norway: `COVID-19`, `influenza`, and `pneumococcal` vaccines.
 2. Research on `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
 
-A research librarian develops and runs database searches, which are peer-reviewed by a second librarian. The librarian shares drafts of the search strategies with content experts and the LEVAK team for feedback. The resulting deduplicated file is used for study selection in the AI-supported screening tool, [AIscreenR](https://mikkelvembye.github.io/AIScreenR/).
+The boxes in the figure will correspond to the categories in LEVAK. Users will see them in the final tool as clickable folders.
 
-Before formal deployment for each vaccine in the VVP, our team develops specific prompts together with the content experts to validate the performance of `AIscreenR` for study selection. The studies included by `AIscreenR` are then archived in the digital dashboard. Finally, feedback and insights will be iteratively gathered from end-users to ensure the LEVAK dashboard remains relevant and user-friendly.
+<img src="images\Figure_2_structure.png" alt="LEVAK Framework" width="650"/>
 
-<img src="images\Figure_1_workflow.png" alt="LEVAK Framework" width="650"/>
+For details about the definitions of these categories, visit the [LEVAK protocol](https://osf.io/pmut5/overview).
 
+**Research prioritization**: The living approach in LEVAK begins with the prioritization of research questions in collaboration with content experts. First, the LEVAK team identified recently published systematic reviews on similar topics to draft research questions using the PICO (Population, Intervention, Comparison, Outcome) framework. These drafts were then refined during in-person meetings with the content experts, taking into account existing vaccine recommendations and risk groups already defined within the Norwegian VVP.
 
+**Literature searchers**: Information specialist (Ingvild Kirkehei) conducted systematic literature searches in `MEDLINE` and `Embase` for primary studies and supplemented these with searches for systematic reviews in `Epistemonikos` and the `Cochrane Database of Systematic Reviews`. The search strategies, limitations, and search terms were discussed with the other LEVAK team members, who have also reviewed test searches where necessary. The content experts who contributed to the prioritization of research questions provided feedback to further refine the searches.
+
+The searches incorporate index terms and free-text words (in the title and abstract) and were restricted to defined publication periods. All searches were peer-reviewed by another librarian at NIPH. An overview of the searches is provided in the [LEVAK protocol](https://osf.io/pmut5/overview) [Searches conducted during Nov-Dec 2026 are being uploaded]. We will publish all the search strategies in this LEVAK repository.
+
+**Selection criteria**: This is an overview of the inclusion criteria in LEVAK. Visit our [LEVAK protocol](https://osf.io/pmut5/overview) for further details.
+
+<img src="images\Figure_3_PICO.png" alt="LEVAK Framework" width="650"/>
+
+**Study selection**: The resulting deduplicated file is used for study selection in the AI-supported screening tool, [AIscreenR](https://mikkelvembye.github.io/AIScreenR/). Before formal deployment for each evidence category in LEVAK, our team develops specific prompts together with the content experts to validate the performance of `AIscreenR` for study selection.
+
+The [proof-of-concept study](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV) describes how `AIscreenR` is being used within LEVAK. Furthermore, visit our [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) hub for further details about how we are validating `AIscreenR` in or workflow.
+
+The studies included by `AIscreenR` are then archived in the digital dashboard. Finally, feedback and insights will be iteratively gathered from end-users to ensure the LEVAK dashboard remains relevant and user-friendly. Technical details about the libraries and settings deployed in the final interactive dashboard are presented in the [LEVAK protocol](https://osf.io/pmut5/overview).
 
 ## LEVAK status
 
@@ -90,14 +107,10 @@ Ongoing activities ⌛
 - [ ] Statistical analysis and manual screening with colleagues for the evidence hubs on `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
 - [ ] Text example 📝
 
-Upcoming 
+Upcoming ⏩
 - [ ] Website launch [Dec 2026/Jan 2027]
 - [ ] Living updates for the `effect & safety` category for the three vaccines [Jan/Feb 2027]
 - [ ] Communication, user testing at NIPH and externally. Further user experience analysis along with interviews will be conducted [Jan-Jun 2027].
-
-**Discussion**
-
-[Insert key findings, implications, limitations and strengths]
 
 ## Acknowledgments ✨
 We warmly thank Mikkel Vembye and Thomas Olsen for their support with `AIscreenR`, our colleagues at NIPH for their insights in prioritizing the research questions and screening manually for the validations, and specially to the research librarian Ingvild Kirkehei for her invaluable work with the searches. And thank you, for visiting this site and your interest in LEVAK.
