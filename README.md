@@ -59,13 +59,15 @@ Before formal deployment for each vaccine in the VVP, our team develops specific
 
 **Discussion**
 
-We present findings from a proof-of-concept evaluation of AIscreenR in our workflow. When benchmarked against a recently published health-technology assessment on herpes zoster vaccines, AIscreenR demonstrated high recall and specificity (both above 80%), alongside substantial workload savings. This is further strengthened by independent, peer-reviewed literature searches and adherence to methodological and reporting standards.
+Thank you for visiting LEVAK’s repository!
 
-Validation, transparency, and accountability are critical in LEVAK. To date [December 2026], the LEVAK team has:
-Prepared all research questions in collaboration with content experts in the different evidence categories.
-  - 
+[x] Prepared all research questions in collaboration with content experts in the different evidence categories.
 
-LEVAK will offer users an interactive overview of available peer-reviewed studies as well as research trends and gaps in prioritized research areas. Of note, LEVAK screens studies at the title and abstract level, without full-text assessments, quality appraisal, and data synthesis. We envision LEVAK serving as a valuable resource beyond Norway, enabling the broader international community to easily navigate near real-time living evidence.
+Ongoing activities:
+
+[ ] Prospective validation of the screening process for `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
+
+[ ] Text example.
 
 This text is being updated. For further details, contact: Jose Meneses; jose.meneses@fhi.no 
 
@@ -75,13 +77,8 @@ We warmly thank Mikkel Vembye and Thomas Olsen for their support with `AIscreenR
 ## Feedback
 We'd appreciate hearing from you! For feedback and queries, please contact: Jose F.Meneses-Echavez: jose.meneses@fhi.no
 
-
 ---
 ### References
 [^1]: Higgins JPT TJ, Chandler J, Cumpston M, Li T, Page MJ, et al, editor(s). Cochrane Handbook for Systematic Reviews of Interventions version 6.5 (updated August 2024). Cochrane; 2024 [Available from: www.cochrane.org/handbook].
 
 [^2]: Akl EA, Khabsa J, Iannizzi C, Piechotta V, Kahale LA, Barker JM, et al. Extension of the PRISMA 2020 statement for living systematic reviews (PRISMA-LSR): checklist and explanation. BMJ. 2024;387:e079183.
-
-
-
-
