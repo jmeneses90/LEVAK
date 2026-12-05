@@ -61,24 +61,32 @@ Before formal deployment for each vaccine in the VVP, our team develops specific
 
 Thank you for visiting LEVAK’s repository!
 
-[x] Prepared all research questions in collaboration with content experts in the different evidence categories.
 
-Ongoing activities:
+## LEVAK status
 
-https://emojipedia.org/sparkles [ ] Text example.
+Completed activities ✅
+- [x] Prepared and prioritized all **research questions** in collaboration with content experts in the different evidence categories ❓
+- [x] A first draft of the research protocol is publicly available at the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. No major changes will be introduced.
+- [x] Prospective validation of the screening process for the `effect & safety` category for the three vaccines. Visit the [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) hub for further details.
 
-Text example 📝
+Ongoing activities ⌛
+- [ ] Protocol submission (expected: during December 2026) ✍️
+- [ ] Statistical analysis and manual screening with colleagues for the evidence hubs on `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
+- [ ] Text example 📝
 
-[ ] Prospective validation of the screening process for `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
+Upcoming 
+- [ ] Website launch [Dec 2026/Jan 2027]
+- [ ] Living updates for the `effect & safety` category for the three vaccines [Jan/Feb 2027]
+- [ ] Communication, user testing at NIPH and externally. Further user experience analysis along with interviews will be conducted [Jan-Jun 2027].
 
+**Disclaimer**: This text is being updated 😉
+For further details, contact: Jose Meneses; jose.meneses@fhi.no
 
-**Disclaimer**: This text is being updated. For further details, contact: Jose Meneses; jose.meneses@fhi.no 
-
-## Acknowledgments
+## Acknowledgments ✨
 We warmly thank Mikkel Vembye and Thomas Olsen for their support with `AIscreenR`, our colleagues at NIPH for their insights in prioritizing the research questions and screening manually for the validations, and specially to the research librarian Ingvild Kirkehei for her invaluable work with the searches. And thank you, for visiting this site and your interest in LEVAK.
 
 ## Feedback
-We'd appreciate hearing from you! For feedback and queries, please contact: Jose F.Meneses-Echavez: jose.meneses@fhi.no
+We'd appreciate hearing from you! For feedback and queries, please contact: Jose F.Meneses-Echavez at jose.meneses@fhi.no
 
 ---
 ### References
