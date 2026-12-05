@@ -65,11 +65,14 @@ Thank you for visiting LEVAK’s repository!
 
 Ongoing activities:
 
+https://emojipedia.org/sparkles [ ] Text example.
+
+Text example 📝
+
 [ ] Prospective validation of the screening process for `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
 
-[ ] Text example.
 
-This text is being updated. For further details, contact: Jose Meneses; jose.meneses@fhi.no 
+**Disclaimer**: This text is being updated. For further details, contact: Jose Meneses; jose.meneses@fhi.no 
 
 ## Acknowledgments
 We warmly thank Mikkel Vembye and Thomas Olsen for their support with `AIscreenR`, our colleagues at NIPH for their insights in prioritizing the research questions and screening manually for the validations, and specially to the research librarian Ingvild Kirkehei for her invaluable work with the searches. And thank you, for visiting this site and your interest in LEVAK.
