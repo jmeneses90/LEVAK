@@ -31,7 +31,7 @@ Previous text: (@HZV_FHI2026) - ([Heen et al., 2026](#references)).
 
 Vembye (@vembye2025) - otro ejemplo (@Gartlehner2026).
 
-insertandolo ([@ghosh2022a])
+insertandolo [Ghosh 2022](#references)
 
 ------------------------------------------------------------------------
 
