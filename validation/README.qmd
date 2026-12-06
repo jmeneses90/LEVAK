@@ -184,108 +184,18 @@ inf_valid1_analysis <- screen_analyzer(inf_valid1_screening, human_decision = hu
 # inf_valid1_analysis_excel <- write.xlsx(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_valid1_analysis_excel.xlsx")
 ```
 
-**Reporting the screening results**
 
-The `screen_analyzer` function outputs a dataframe (one row with 25 columns, unreadable as a table). We need to pivot the dataframe to long format (one row per measure), group the measures into sections, and format the numbers.
-
-**Step 1**. Create a lookup table that shows the section and display name (how each metric is called in the report). Note that `var` is the object name from `screen_analyzer`. 
-
-```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE, results='hide'}
-lookup <- tribble(
-  ~section,                  ~var,                 ~name,
-  "Setup",                   "model",              "Model",
-  "Setup",                   "reps",               "Number of repetitions",
-  "References",              "n_refs",             "Number of references",
-  "References",              "n_screened",         "Number screened",
-  "References",              "n_missing",          "Number missing",
-  "Confusion matrix",        "human_in_gpt_in",    "Human includes, GPT includes (TP)",
-  "Confusion matrix",        "human_ex_gpt_in",    "Human excludes, GPT includes (FP)",
-  "Confusion matrix",        "human_in_gpt_ex",    "Human includes, GPT excludes (FN)",
-  "Confusion matrix",        "human_ex_gpt_ex",    "Human excludes, GPT excludes (TN)",
-  "Performance measures",    "accuracy",           "Accuracy",
-  "Performance measures",    "p_agreement",        "Proportion agreement",
-  "Performance measures",    "recall",             "Recall (sensitivity)",
-  "Performance measures",    "specificity",        "Specificity",
-  "Performance measures",    "precision",          "Precision",
-  "Performance measures",    "npv",                "NPV",
-  "Performance measures",    "bacc",               "Balanced accuracy",
-  "Performance measures",    "F2",                 "F2",
-  "Performance measures",    "mcc",                "Matthews Correlation Coefficient",
-)
-```
-
-**Step 2**: Pivot the results to long format.
-Everything is converted to text first, because the column must hold both numbers and text (GPT model).
-
-```{r}
-long <- inf_valid1_analysis |>
-  mutate(across(everything(), as.character)) |>
-  pivot_longer(everything(), names_to = "var", values_to = "value")
-```
-
-**Step 3** Join and format the numbers.
-Integers are shown without decimals, and measures between 0 and 1 are shown with three decimals.
-
-```{r}
-integers <- c("promptid", "reps", "n_refs", "n_screened", "n_missing",
-              "human_in_gpt_in", "human_ex_gpt_in",
-              "human_in_gpt_ex", "human_ex_gpt_ex")
-text_vars <- c("model")
-
-table_data <- lookup |>
-  left_join(long, by = "var") |>
-  mutate(
-    value = case_when(
-      var %in% text_vars ~ value,
-      var %in% integers  ~ as.character(as.integer(as.numeric(value))),
-      var == "top_p"     ~ as.character(as.numeric(value)),
-      TRUE               ~ sprintf("%.3f", as.numeric(value))
-    )
-  )
-```
-
-**Step 4** Build the table with `knitr::kable()`  
-
-```{r}
-#| label: tbl-valid
-#| tbl-cap: "**Performance metrics of the AIscreenR: Influenza vaccines/effects & safety - validation 1**"
-#| echo: false
-#| message: false
-#| warning: false
-
-table_data |>
-  group_by(section) |>
-  mutate(section = if_else(row_number() == 1, section, "")) |>
-  ungroup() |>
-  select(Section = section, Measure = name, Value = value) |>
-  knitr::kable(align = "llr")
-```
-
-*Note: FN = false negative, FP = false positive, NPV = negative predictive value, TN = true negative, TP = true positive*
-
-
-
-
-
-**Previous text**:
-
-- `AIscreenR` included 81 studies and excluded 119 studies.
-
-- `AIscreenR` had zero false negatives, which means that it excluded no relevant study. The **recall (sensitivity)** is **1**, which means that it correctly identified all of the studies that were included by human coders.
-
-- `AIscreenR` included 43 studies (21%) that human coders had excluded (**false positives**).
-
-- The **specificity** of `AIscreenR` is **73%**, which means that it correctly excluded 73% of the studies that were excluded by human coders. `AIscreenR` included 43 studies that human coders had excluded.
-
-- The NPV of 1 suggested that `AIscreenR` correctly excluded all the irrelevant studies (those excluded by human coders).
-
-- The overall agreement between human coders and `AIscreenR` was 78%, indicating a disagreement of 21%.
-
-- The **precision**, the ability to include only references that should be included, was 47%.
+| Performance metric | Value | Interpretation |
+|---------------------|---------------------|------------------------------|
+| Recall (Sensitivity) | 100% | `AIscreenR` captured all 38 references considered relevant by the human reviewers. No relevant study was missed (0 False Negatives). |
+| Precision | 46.9% | Of the 81 references included by `AIscreenR`, 38 were also included by the human reviewers. The other 43 (False Positives) would still require manual review. |
+| Specificity | 73.5% | `AIscreenR` correctly discarded 119 of the 162 references that the human reviewers excluded. |
+| NPV | 100% | `AIscreenR` correctly excluded all the irrelevant studies (those excluded by human coders). |
+| F2 score | 81.5% | The high value reflects the perfect recall, together with a moderate precision.
 
 #### False positives analysis
 
-The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by `AIscreenR` but excluded by human coders.
+The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by `AIscreenR` but excluded by content experts.
 
 ```{r, include= TRUE, echo=FALSE, message=FALSE, warning=FALSE, results='hide'}
 ## creating the screening results file in Excel
@@ -302,13 +212,13 @@ The LEVAK team is interested in understanding the reasons behind the false posit
 # write.xlsx(FP_infvalid1,"outputs/FP_infvalid1.xlsx") # saving the file
 ```
 
-We will analyze the false positives to identify any common characteristics or patterns that may have led to their inclusion by `AIscreenR`. This analysis will help us understand the limitations of `AIscreenR` and provide insights for improving its performance in future screenings.
+**Note**: We will analyze the false positives to identify any common characteristics or patterns that may have led to their inclusion by `AIscreenR`. This analysis will help us understand the limitations of `AIscreenR` and provide insights for improving its performance in future screenings.
 
 The LEVAK team used the insights from this false negative analysis to refine the prompt and put it to the test in a second round of screening.
 
 ### Second evaluation
 
-The content experts (human_coders) independently read the remaining 234 references from 2026. We used the same methodological approach as described for the first evaluation above.
+The content experts (human_coders) independently read the remaining `234 references` from 2026. We used the same methodological approach as described for the first evaluation above.
 
 We first selec the remaining 234 references from 2026:
 
@@ -316,9 +226,15 @@ We first selec the remaining 234 references from 2026:
 # references_inf_valid_2 <- read_ris_to_dataframe("data/Influensa_2d_2026_234_validering.txt")
 ```
 
-Renaming U4 to 'human_code':
-
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+## Renaming U4 to 'human_code':
+
 # references_inf_valid_2 <- references_inf_valid_2 %>% 
 #   rename(human_code = U4)
 
@@ -328,11 +244,17 @@ Renaming U4 to 'human_code':
 # colnames(references_inf_valid_2) # check the column names to ensure they are correctly renamed.
 ```
 
-## Running the screening process
+**Screening command** 
 
 To preserve validity, we used the same prompt:
 
-```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE, results='hide'}
+```{r}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # influensa_valid_2_screening <-  tabscreen_gpt(
 #   data = references_inf_valid_2,
 #   prompt = prompt_influensa_valid_1,
@@ -351,7 +273,13 @@ To preserve validity, we used the same prompt:
 # write.xlsx(influensa_valid_2_screening,"influensa_valid_2_screening_results.xlsx")
 ```
 
-```{r, include= TRUE, echo=FALSE, message=FALSE, warning=FALSE, results='hide'}
+```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # ## Reading the screening results from the second evaluation:
 # influensa_valid2_screening <- readRDS("outputs\\influensa_valid_2_screening.rds")
 
@@ -359,11 +287,17 @@ To preserve validity, we used the same prompt:
 # influensa_valid2_results_excel <- write.xlsx(influensa_valid2_screening,"outputs/influensa_valid2_results_excel.xlsx")
 ```
 
-## Analysis
+**Analysis**
 
-### Performance metrics: analyzing the screening results
+**Performance metrics**
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 #  Analysis - screen_analyzer 
 # influensa_valid2_analysis <- screen_analyzer(influensa_valid2_screening, human_decision = human_code, key_result = FALSE ) 
 # glimpse(influensa_valid2_analysis)
@@ -372,10 +306,15 @@ To preserve validity, we used the same prompt:
 ```
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 ## creating the screening results file in Excel 
 # influensa_valid2_screening_results_excel <- read_excel("outputs/influensa_valid2_results_excel.xlsx")
 # colnames(influensa_valid2_screening_results_excel)
-
 
 # ## puling out the false positives (FP) from the screening results 
 # FP_infvalid2 <- influensa_valid2_screening_results_excel%>% 
@@ -383,16 +322,21 @@ To preserve validity, we used the same prompt:
 #   answer_data.decision_binary == 1)
 
 # view(FP_infvalid2) # checking the file
-# write.xlsx(FP_infvalid2,"outputs/FP_infvalid2.xlsx") # saving the file {r}
+# write.xlsx(FP_infvalid2,"outputs/FP_infvalid2.xlsx") # saving the file
 ```
 
-REVISAR LOS 4 human_in_gpt_ex
 
-REVISAR LOS ROW DATA PORQUE NO APARECEN EXCLUIDOS POR AMBOS
+**Note** explore the 4 `FN`s (human_in_gpt_ex)
 
-**ANALYSIS PREVIO**
+**Previous analysis**
 
-```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE, results='hide'}
+```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # # Step 1. Count the number of included and excluded studies based on the AI screening results
 # influensa_valid_2_screening$answer_data%>%  
 #   count(decision_binary)
@@ -406,51 +350,15 @@ REVISAR LOS ROW DATA PORQUE NO APARECEN EXCLUIDOS POR AMBOS
 
 `AIscreenR` included 77 studies and excluded 157 studies based on the screening process.
 
-### Confusion matrix
+**Key results, second validation**
 
-```{r, include= TRUE, echo=FALSE, message=FALSE, warning=FALSE}
-# Creating the confusion matrix
-# influensa_valid_2_screening_results <- read.xlsx("influensa_valid_2_screening_results.xlsx")
-# confmatrix_infvalid2 <- influensa_valid_2_screening_results%>%
-#   mutate(result_type = case_when(
-#     human_code == 1 & decision_binary == 1 ~ "True Positive (TP)",
-#     human_code == 0 & decision_binary == 0 ~ "True Negative (TN)",
-#     human_code == 0 & decision_binary == 1 ~ "False Positive (FP)",
-#     human_code == 1 & decision_binary == 0 ~ "False Negative (FN)"
-#   )) 
-# saveRDS(confmatrix_infvalid2, "confmatrix_infvalid2.rds")
-# write.xlsx(confmatrix_infvalid2,"confmatrix_infvalid2.xlsx")
+- `AIscreenR` had four false negatives. Besides, its **recall is 88%**, which means that it correctly identified almost all of the studies that were included by human reviewers (nine out of ten references).
 
-# # Extracting the false positives
-# FP_infvalid2 <- confmatrix_infvalid2%>% 
-#   filter(result_type == "False Positive (FP)")
-# print(paste("Number of false positives:", nrow(FP_infvalid2)))
-
-# # True positives
-# TP_infvalid2 <- confmatrix_infvalid2%>% 
-#   filter(result_type == "True Positive (TP)")
-# print(paste("Number of true positives:", nrow(TP_infvalid2)))
-
-# # True negatives
-# TN_infvalid2 <- confmatrix_infvalid2%>% 
-#   filter(result_type == "True Negative (TN)")
-# print(paste("Number of true negatives:", nrow(TN_infvalid2)))
-
-# # False negatives
-# FN_infvalid2 <- confmatrix_infvalid2%>% 
-#   filter(result_type == "False Negative (FN)")
-# print(paste("Number of false negatives:", nrow(FN_infvalid2)))
-```
-
-### Key results, second validation
-
-- `AIscreenR` had four false negatives. Besides, its **recall (sensitivity) is 88%**, which means that it correctly identified almost all of the studies that were included by human reviewers (nine out of ten references).
-
-- The **specificity of** `AIscreenR` is **76%**, which means that it correctly excluded 76% of the studies that were excluded by human reviewers.
+- The **specificity** `AIscreenR` is **76%**, which means that it correctly excluded 76% of the studies that were excluded by human reviewers.
 
 ### Third evaluation
 
-Immunogenicity is added into the prompt. We test the results comparing against the previous two evaluations above.
+After detailed analysis of the previous screening results, the content experts add *Immunogenicity* into the prompt. We test the results comparing against the previous two evaluations above.
 
 ```{r}
 # prompt_influensa_valid_2 <- "Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. Task: Evaluate the study meets the eligibility criteria below, based strictly on its title and abstract.
@@ -514,7 +422,7 @@ recall 0.95 and specificity 0.80
 # glimpse(screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE))
 ```
 
-\[insert table - Jose\]
+
 
 ```{r}
 # creating the object
@@ -557,34 +465,30 @@ Text
 #   )
 ```
 
-### Performance Metrics Interpretation
+### Performance Metrics
 
-- **Classification Breakdown**:
+- **Confusion matrix**
 
-  - **True Positives (`human_in_gpt_in = 36`)**: Both the content experts and AIscreenR agreed on the inclusion of 36 articles.
+  - True Positives (`human_in_gpt_in = 36`): Both the content experts and AIscreenR agreed on the inclusion of 36 articles.
 
-  - **True Negatives (`human_ex_gpt_ex = 129`)**: Both agreed on the exclusion of 129 articles.
+  - True Negatives (`human_ex_gpt_ex = 129`): Both agreed on the exclusion of 129 articles.
 
-  - **False Negatives (`human_in_gpt_ex = 2`)**: Only 2 relevant articles included by the content experts were missed by AIscreenR.
+  - False Negatives (`human_in_gpt_ex = 2`): Only 2 relevant articles included by the content experts were missed by AIscreenR.
 
-  - **False Positives (`human_ex_gpt_in = 33`)**: AIscreenR included 33 articles that were originally excluded by the content experts.
+  - False Positives (`human_ex_gpt_in = 33`): AIscreenR included 33 articles that were originally excluded by the content experts.
 
-- **Sensitivity / Recall (`0.95`)**: AIscreenR included 95% of all articles included by the content experts.
 
-- **Specificity (`0.80`)**: AIscreenR correctly ruled out 80% of irrelevant references, which suggests a robust filtering barrier against unwanted records.
 
-- **Precision (`0.52`)**: Indicates that roughly half of the articles selected by AIscreenR were deemed relevant by the content experts, reflecting a tendency to cast a wider net to ensure high sensitivity.
+| Performance metric | Value | Interpretation |
+|---------------------|---------------------|------------------------------|
+| Recall (Sensitivity) | 94.7% | `AIscreenR` included 36 of the 38 references considered relevant by the content experts. The remaining 5.3% (the 2 False Negatives) were missed. |
+| Precision | 52.2% | Of the 69 references included by `AIscreenR`, 36 were also included by the content experts. The other 33 (False Positives) would still require manual review. |
+| Specificity | 79.6% | `AIscreenR` correctly discarded 129 of the 162 references that the content experts excluded. |
+| NPV | 98.5% | Of the 131 references excluded by `AIscreenR`, 129 were truly irrelevant. Only 1.5% (the 2 False Negatives) were relevant studies wrongly excluded. |
+| F2 score | 81.4% | A recall-weighted summary of performance. The high value reflects the high recall, together with a moderate precision. |
 
-- **Negative Predictive Value (`0.98`)**: Reflects high reliability when AIscreenR decides to exclude an article, as 98% of references excluded by AIscreenR aligned with the content experts' decisions.
 
-- **Overall Agreement (`p_agreement = 0.82`)**: Highlights a strong overall consensus of 82% between AIscreenR and the content experts.
-
-- \*\*\*\*\*\*\*\*\*\*\*
-
-- Los dos falsos negativos son 1) una scoping review [https://dx.doi.org/10.1016/j.vaccine.2026.128341](#0)
-
-y 2) un Research Letter que no tenía abstract (<https://dx.doi.org/10.1001/jama.2026.2173>)
-
+**Note** - The two `FN`s correspond to an scoping review [https://dx.doi.org/10.1016/j.vaccine.2026.128341](#0) and 2) a research letter without abstract (<https://dx.doi.org/10.1001/jama.2026.2173>)
 
 ## Burden of disease and risk groups
 
