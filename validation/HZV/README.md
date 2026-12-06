@@ -163,8 +163,8 @@ final screening decisions from the HZV report ([Heen et al.,
 
 #### Confusion matrix
 
-In **step 1** we prepare a `confusion matrix`, which according to
-([**Ghosh2022a?**](#ref-Ghosh2022a)) helps us in:
+In **step 1** we prepare a `confusion matrix`, which according to Ghosh
+([2022](#ref-ghosh2022a)) helps us in:
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -1343,6 +1343,14 @@ Gartlehner, Gerald, Susan Banda, Max Callaghan, et al. 2026. “Cochrane
 Evaluation of (Semi-)automated Review Methods: Protocol for an Adaptive
 Platform Study Within Reviews.” *Journal of Clinical Epidemiology*,
 ahead of print. <https://doi.org/10.1016/j.jclinepi.2026.112390>.
+
+</div>
+
+<div id="ref-ghosh2022a" class="csl-entry">
+
+Ghosh, Chandril. 2022. *Data Analysis with Machine Learning for
+Psychologists*. Springer International Publishing.
+<https://doi.org/10.1007/978-3-031-14634-3>.
 
 </div>
 
