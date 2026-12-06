@@ -142,8 +142,8 @@ better understand how `AIscreenR` could be deployed to select relevant
 studies in vaccine research. We aim to deploy `AIscreenR` as the
 screener for relevant vaccine research to be mapped into a living
 evidence map (**LEVAK**). The methodological framework adheres to recent
-guidance presented by Cochrane Gartlehner et al.
-([2026](#ref-Gartlehner2026)) .
+guidance presented by Cochrane ([Gartlehner et al.
+2026](#ref-Gartlehner2026)).
 
 As detailed in the full HZV report ([Heen et al., 2026](#references)),
 an experienced librarian searched in electronic databases by an
