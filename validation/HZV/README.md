@@ -53,19 +53,6 @@ We evaluated the performance `AIscreenR` for title and abstract
 screening, using a health technology assessment (HTA) of herpes zoster
 vaccination (HZV) as a benchmark ([Heen et al. 2026](#ref-HZV_FHI2026)).
 
-------------------------------------------------------------------------
-
-Previous text: (Heen et al. ([2026](#ref-HZV_FHI2026))) - ([Heen et al.,
-2026](#references)).
-
-Insertando con arroa y parentesis (Heen et al.
-([2026](#ref-HZV_FHI2026))). Aca ahora es igual, pero sin el parentesis
-Heen et al. ([2026](#ref-HZV_FHI2026))
-
-Con corchetes ([Heen et al. 2026](#ref-HZV_FHI2026))
-
-------------------------------------------------------------------------
-
 Researchers at the Norwegian Institute of Public Health conducted the
 original manual screening of 11,445 titles and abstracts. Their
 screening decisions serve as the reference standard.
@@ -146,18 +133,17 @@ tool demonstrated high accuracy and reliability, especially when a
 We aim to evaluate the performance of `AIscreenR` in screening
 references at the title and abstract level, using a health technology
 assessment on herpes zoster vaccination as the gold-standard comparative
-benchmark. The underlying intention of this evaluation was to better
-understand how `AIscreenR` could be deployed to select relevant studies
-for LEVAK.
+benchmark.
 
 # Methods
 
-This proof-of-concept evaluation is conducted to better understand the
-performance of `AIscreenR` in title and abstract selection within
-evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as
-the screener for relevant vaccine research to be mapped into a living
-evidence map (LEVAK). The methodological framework adheres to recent
-guidance presented by Cochrane ([Gartlehner et al., 2026](#references)).
+Our underlying intention with this proof-of-concept evaluation was to
+better understand how `AIscreenR` could be deployed to select relevant
+studies in vaccine research. We aim to deploy `AIscreenR` as the
+screener for relevant vaccine research to be mapped into a living
+evidence map (**LEVAK**). The methodological framework adheres to recent
+guidance presented by Cochrane Gartlehner et al.
+([2026](#ref-Gartlehner2026)) .
 
 As detailed in the full HZV report ([Heen et al., 2026](#references)),
 an experienced librarian searched in electronic databases by an
@@ -365,10 +351,10 @@ only when human screening results are available.
 
 The following is a step-by-step description of the workflow:
 
-### Package and Data upload
+### Package and data upload
 
-It is practical to centralize all packages and functions used for the
-evaluation and reporting into a dedicated code chunk.
+We centralize all packages and functions used for the evaluation and
+reporting into a dedicated code chunk.
 
 ``` r
 #install.packages("rsconnect")
@@ -1383,6 +1369,15 @@ Being updated.
 # References
 
 <div id="refs" class="references csl-bib-body hanging-indent">
+
+<div id="ref-Gartlehner2026" class="csl-entry">
+
+Gartlehner, Gerald, Susan Banda, Max Callaghan, et al. 2026. “Cochrane
+Evaluation of (Semi-)automated Review Methods: Protocol for an Adaptive
+Platform Study Within Reviews.” *Journal of Clinical Epidemiology*,
+ahead of print. <https://doi.org/10.1016/j.jclinepi.2026.112390>.
+
+</div>
 
 <div id="ref-HZV_FHI2026" class="csl-entry">
 
