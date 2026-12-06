@@ -60,6 +60,8 @@ Previous text: (Heen et al. (2026)) - ([Heen et al.,
 
 Vembye (Vembye et al. (2025)) - otro ejemplo (Gartlehner et al. (2026)).
 
+insertandolo ((Ghosh 2022))
+
 ------------------------------------------------------------------------
 
 Researchers at the Norwegian Institute of Public Health conducted the
@@ -1386,6 +1388,14 @@ Gartlehner, Gerald, Susan Banda, Max Callaghan, et al. 2026. “Cochrane
 Evaluation of (Semi-)automated Review Methods: Protocol for an Adaptive
 Platform Study Within Reviews.” *Journal of Clinical Epidemiology*,
 ahead of print. <https://doi.org/10.1016/j.jclinepi.2026.112390>.
+
+</div>
+
+<div id="ref-ghosh2022a" class="csl-entry">
+
+Ghosh, Chandril. 2022. *Data Analysis with Machine Learning for
+Psychologists*. Springer International Publishing.
+<https://doi.org/10.1007/978-3-031-14634-3>.
 
 </div>
 
