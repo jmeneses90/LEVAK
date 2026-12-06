@@ -165,7 +165,7 @@ final screening decisions from the HZV report ([Heen et al.,
 #### Confusion matrix
 
 In **step 1** we prepare a `confusion matrix`, which according to
-[([**Ghosh2022a?**](#ref-Ghosh2022a))](#references) helps us in:
+([**Ghosh2022a?**](#ref-Ghosh2022a)) helps us in:
 
 - Error Analysis: Identifying misclassification patterns.
 
