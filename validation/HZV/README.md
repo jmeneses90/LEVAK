@@ -145,19 +145,25 @@ evidence map (**LEVAK**). The methodological framework adheres to recent
 guidance presented by Cochrane ([Gartlehner et al.
 2026](#ref-Gartlehner2026)).
 
-As detailed in the full HZV report ([Heen et al., 2026](#references)),
-an experienced librarian searched in electronic databases by an
-experienced librarian. Pairs of researchers manually and independently
-screened the studies and resolved disagreements on inclusion via
-consensus. The final list of included and excluded studies was provided
-by the HZV project leader (Eli Heen) in a RIS file. The following
-sections of the document outline the data cleaning and preparation, as
-well as the `AIscreenR` pipeline used to execute the screening.
+**Searches and data**: As detailed in the full HZV report ([Heen et al.,
+2026](#references)), an experienced librarian searched in electronic
+databases by an experienced librarian. Pairs of researchers manually and
+independently screened the studies and resolved disagreements on
+inclusion via consensus. The final list of included and excluded studies
+was provided by the HZV project leader (Eli Heen) in a RIS file.
 
-We prepared a confusion matrix to display the performance of `AIscreenR`
-compared to the final screening decisions from the HZV report ([Heen et
-al., 2026](#references)). This confusion matrix helps us in ([Ghosh et
-al., 2022](#references)):
+------------------------------------------------------------------------
+
+### Performance metrics
+
+Our approach to evaluate the performance of `AIscreenR` compared to the
+final screening decisions from the HZV report ([Heen et al.,
+2026](#references)) consists of the following two overarching steps:
+
+#### Confusion matrix
+
+In **step 1** we prepare a `confusion matrix`, which helps us in ([Ghosh
+et al., 2022](#references)):
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -170,39 +176,95 @@ al., 2022](#references)):
 - Fine-tuning: Evaluating how the LLMs respond to different prompting
   approaches.
 
-The confusion matrix visualizes the following performance metrics:
+The `confusion matrix` visualizes the following performance metrics:
 
-• True Positives (TP): The number of references correctly included by
-`AIscreenR` (i.e., references also included by the HZV team).
+• **True Positives (TP)**: The number of references correctly included
+by `AIscreenR` (i.e., references also included by the HZV team).
 
-• True Negatives (TN): The number of references correctly excluded by
-`AIscreenR` (i.e., references also excluded by the HZV team).
+• **True Negatives (TN)**: The number of references correctly excluded
+by `AIscreenR` (i.e., references also excluded by the HZV team).
 
-• False Positives (FP): References incorrectly included by `AIscreenR`
-(Type I errors), meaning references included by `AIscreenR` but excluded
-by the HZV team.
+• **False Positives (FP)**: References incorrectly included by
+`AIscreenR` (Type I errors), meaning references included by `AIscreenR`
+but excluded by the HZV team.
 
-• False Negatives (FN): References incorrectly excluded by `AIscreenR`
-(Type II errors).
+• **False Negatives (FN)**: References incorrectly excluded by
+`AIscreenR` (Type II errors).
 
-True negatives (TN) are important for reducing workload, as they
-represent the number of references that a review team can avoid
-screening by using `AIscreenR`. In contrast, false negatives (FN)
-represent the relevant references that would have been missed without
-human verification.
+Note that **TN** are important for reducing workload, as they represent
+the number of references that a review team can avoid screening by using
+`AIscreenR`. In contrast, **FN** represent the relevant references that
+would have been missed without human verification.
 
-Based on the confusion matrix, we then calculated the following metrics:
+In **step 2**, we follow guidance from ([Vembye et al.
+2025](#ref-vembye2025)) and ([Syriani et al.
+2024](#ref-SYRIANI2024101287)) to report the following performance
+metrics:
 
-• **Recall** (Sensitivity, also known as true positive rate): The
-proportion of truly relevant studies correctly included by `AIscreenR`.
-Recall is the most critical metric; a target of \>90% ensures that study
-selection in LEVAK is safe and does not miss critical new evidence.
+#### Inclusion metrics
 
-• **Specificity** (true negative rate): The proportion of truly
-irrelevant studies correctly excluded by `AIscreenR`. High specificity
-help researchers stay focused on relevant studies. If specificity is
-low, researchers will have to manually screen too many irrelevant papers
-(False Positives).
+These standard metrics help us understand `AIscreenR` ’s performance in
+including relevant references.
+
+- **Recall** (*Sensitivity* or *true positive rate*): The proportion of
+  truly relevant studies correctly included by `AIscreenR`. Recall is
+  the most critical metric. It tells us if any articles to be included
+  have been missed.
+
+$Rec = \frac{TP}{TP + FN}$
+
+- **Precision**: The ability of `AIscreenR` to include only studies that
+  should be included (i.e., f the included articles should have indeed
+  been included).
+
+$Prec = \frac{TP}{TP + FP}$
+
+#### Exclusion metrics
+
+Reducing unnecessary effort in reading studies that do not align with
+LEVAK is fundamental. We want to understand `AIscreenR` ’s performance
+in excluding irrelevant studies.
+
+- **Specificity** (or *true negative rate*): The proportion of truly
+  irrelevant studies correctly excluded by `AIscreenR`. High specificity
+  help researchers stay focused on relevant studies. If specificity is
+  low, researchers will have to manually screen too many irrelevant
+  papers (False Positives).
+
+$Spec = \frac{TN}{TN + FP}$
+
+- **Negative predictive value (NPV).** NPV is the proportion of studies
+  excluded by the classifier that were truly irrelevant. It measures how
+  reliably the tool excludes only the articles that should be excluded,
+  and is the counterpart of precision for the negative class. A low NPV
+  means that relevant studies are being lost among the excluded records.
+
+$$ NPV = \frac{TN}{TN + FN} $$
+
+\> \[!TIP\]
+
+\> Successful performance of `AIscreenR` in LEVAK should include as many
+relevant studies as possible (high recall), while keeping users focused
+with as few irrelevant studies as possible (high NPV).
+
+**F2 score.** The F1 score weights *precision* and *recall* equally. In
+contrast, we are more interested in `AIscreenR` not excluding studies
+that should have been included even if some irrelevant studies are
+included (recall must be as high as possible). F2 score is therefore
+chosen as it takes into account this asymmetry by giving recall greater
+weight than precision:
+
+<span id="eq-f2">$$
+F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec}
+ \qquad(1)$$</span>
+
+\> \[!IMPORTANT\]
+
+\> Additional performance metrics can be obtained from `AIscreenR`.
+
+The following sections of the document outline the data cleaning and
+preparation, as well as the `AIscreenR` pipeline used to execute the
+screening.
 
 ## Data requirements
 
@@ -1386,6 +1448,15 @@ Mot Herpes Zoster i Voksenvaksinasjonsprogram: Fullstendig
 Metodevurdering \[Herpes Zoster Vaccine to Elderly in a National
 Immunization Program\]*. Metodevurdering. Folkehelseinstituttet -
 Norwegian Institute of Public Health.
+
+</div>
+
+<div id="ref-SYRIANI2024101287" class="csl-entry">
+
+Syriani, Eugene, Istvan David, and Gauransh Kumar. 2024. “Screening
+Articles for Systematic Reviews with ChatGPT.” *Journal of Computer
+Languages* 80: 101287.
+https://doi.org/<https://doi.org/10.1016/j.cola.2024.101287>.
 
 </div>
 
