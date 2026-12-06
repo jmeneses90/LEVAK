@@ -16,11 +16,10 @@
   - [False Negative Analysis (GPT-4o-mini)
     🧐](#false-negative-analysis-gpt-4o-mini-monocle_face)
   - [Prompt optimization](#prompt-optimization)
-  - [False Negative analysis using
-    GPT-5-mini](#false-negative-analysis-using-gpt-5-mini)
-- [HZV screening 2](#hzv-screening-2)
-  - [HZV screening 2 using
-    `GPT-4o-mini`](#hzv-screening-2-using-gpt-4o-mini)
+  - [False Negative analysis using GPT-5-mini
+    🧐](#false-negative-analysis-using-gpt-5-mini-monocle_face)
+- [HZV screening 2 using
+  GPT-4o-mini](#hzv-screening-2-using-gpt-4o-mini)
   - [Full screening using
     `GPT-5-mini`](#full-screening-using-gpt-5-mini)
 - [Conclusion](#conclusion)
@@ -881,7 +880,7 @@ Briefly, the previous screening had 48 `FN`s, whereas in the optimized
 prompt `AIscreenR` included 29 (`TP`s) references and excluded 19
 references (`FN`s).
 
-## False Negative analysis using GPT-5-mini
+## False Negative analysis using GPT-5-mini 🧐
 
 We evaluate the comparative performance of OpenAI’s recent model,
 `GPT-5-mini`, which is optimized for high-volume requests and offers
@@ -932,20 +931,14 @@ with GPT-5-mini over GPT-4o-mini 👏
 > screening of the entire dataset. The results of this comparison are
 > presented in the next section 👇
 
-# HZV screening 2
+# HZV screening 2 using GPT-4o-mini
 
-The optimised prompt (‘HZV_prompt2’), which improved screening
-performance during False Negative Analysis, can now be used to re-run
-the entire screening process. This iteration is expected to enhance the
-overall recall of `AIscreenR` by reducing the False Negatives.
-
-The impact of the optimised prompt will be evaluated using both
-`GPT-4o-mini` and `GPT-5-mini`.
-
-## HZV screening 2 using `GPT-4o-mini`
-
-Running the screening using the optimised prompt: **Date**:
-27/February/2026. Screening run at NIPH in Oslo, Norway.
+> **Date:** 27 February 2026 \| **Operator:** Jose Meneses \|
+> **Setting** Local workstation (NIPH, Oslo, Norway) \| **Purpose:** The
+> optimized prompt (`HZV_prompt2`), which improved screening performance
+> during `FN` Analysis, is now used to re-run the entire screening
+> process. This iteration is expected to enhance the overall recall of
+> `AIscreenR` by reducing `FN`.
 
 ``` r
 #HZV_screening2 <- tabscreen_gpt(
@@ -960,67 +953,13 @@ Running the screening using the optimised prompt: **Date**:
   #)
 ```
 
-In **HZV screening 2 using gpt-4o-mini**, `AIscreenR` included 1,368 and
-excluded 10,077 references.
+In **HZV screening 2 using GPT-4o-mini**, `AIscreenR` included 1,367 and
+excluded 10,065 references.
 
-``` r
-HZV_screening2 <- readRDS("validation/HZV/outputs/HZV_screening2.rds")
+We prepare the `confusion matrix`:
 
-#Saving the results file
-saveRDS(HZV_screening2, "validation/HZV/outputs/HZV_screening2.rds")
-
-# Preview of the screening results data.
-view(HZV_screening2$answer_data) # inspect the data
-
-# Distribution of LLM-generated screening decisions
-HZV_screening2$answer_data %>%  
-  count(decision_binary)
-
-#Assign 0 to the references with NA (n=6)
-HZV_screening2$answer_data$decision_binary[is.na(HZV_screening2$answer_data$decision_binary)]<-0
-
-#Check
-HZV_screening2$answer_data %>%  
-  count(decision_binary)
-
-writexl::write_xlsx(HZV_screening2$answer_data, "validation/HZV/outputs/HZV_screening2.xlsx") # Export to Excel
-```
-
-### Confusion matrix
-
-1.  Preparing the raw data for the confusion matrix.
-
-``` r
-# Preparing the raw data for the metrics:
-HZV_confusion2 <- table(
-  Human = HZV_screening2$answer_data$human_code,
-  AI = HZV_screening2$answer_data$decision_binary
-)
-# print(HZV_confusion2)
-# view(HZV_confusion2)
-# colnames(HZV_confusion2)
-```
-
-2.  Organizing the data in a data frame.
-
-``` r
-# Converting the raw data of the confusion matrix to a data frame (mandatory step in dplyr)
-HZV_confusion2_df <- as.data.frame(HZV_confusion2)
-colnames(HZV_confusion2_df) <- c("human_code", "decision_binary", "n")
-
-HZV_confusion2_final <- HZV_confusion2_df %>% # using the dataframe (df)
-  mutate(
-    Human = if_else(human_code == 1, "Included", "Excluded"),
-    AIScreenR = if_else(decision_binary == 1, "Included", "Excluded")
-  ) %>%
-    pivot_wider(id_cols = Human,names_from = AIScreenR,values_from = n)
-View(HZV_confusion2_final)
-```
-
-3.  Plotting the confusion matrix
-
-The evaluation of the **HZV screening 2 using** **`GPT-4o-mini`** (n =
-11,445 references from the searches) is shown in
+The evaluation of the **HZV screening 2 using GPT-4o-mini** (n = 11,445
+references from the searches) is shown in
 <a href="#tbl-confusion-matrix2_gpt4omini"
 class="quarto-xref">Table 3</a>.
 
@@ -1041,7 +980,7 @@ Table 3: Confusion matrix AIscreenR vs HZV team - optimiZed prompt using
 
 </div>
 
-Interpreting the results of **HZV screening 2 using `GPT-4o-mini`**:
+Interpreting the results of **HZV screening 2 using GPT-4o-mini**:
 
 - **True Negatives (TN)=** 10,038 references (88%) were correctly
   excluded by both the HZV team and `AIscreenR`. In other words,
@@ -1058,10 +997,8 @@ Interpreting the results of **HZV screening 2 using `GPT-4o-mini`**:
   manual workload (i.e., the 1,271 papers the review team still needs to
   check manually to ensure they are truly irrelevant).
 
-### Key performance metrics
-
-We estimate the accuracy and the recall of the optimised screening
-**?@tbl-keymetricstuned**.
+**Key performance metrics: HZV screening 2 using GPT-4o-mini** are shown
+below:
 
 ``` r
 HZV_analysis2<- screen_analyzer(HZV_screening2, human_decision = human_code, key_result = FALSE)
@@ -1073,10 +1010,11 @@ writexl::write_xlsx(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.xlsx")
 
 | Performance metric | Value | Interpretation |
 |----|----|----|
-| Recall (Sensitivity) | 78% | `AIscreenR` correctly identifies 78% of actually included references. |
-| Accuracy | 89% | Overall, `AIscreenR` correctly classifies 89% of all references. |
-| Specificity | 89% | `AIscreenR` correctly identifies 89% of actually excluded references. |
-| Workload savings | 89% | The HZV team would have skipped the manual screening of 10,038 references (89%) by using `AIscreenR`. |
+| Recall (Sensitivity) | 78.0% | `AIscreenR` captured 96 of the 123 references included by the HZV team. The remaining 22% (the 27 False Negatives) were missed. |
+| Precision | 7.0% | Of the 1,367 references included by `AIscreenR`, only 96 were also included by the HZV team. The other 1,271 (False Positives) would still require manual review. |
+| Specificity | 89% | `AIscreenR` correctly discarded 10,038 of the 11,309 references that the HZV team excluded. |
+| NPV | 99.7% | Of the 10,065 references excluded by `AIscreenR`, 10,038 were truly irrelevant. Only 0.3% (the 27 False Negatives) were relevant studies wrongly excluded. |
+| F2 score | 25.8% | A recall-weighted summary of performance. The low value is driven mainly by the low precision, which F2 penalizes even though recall is given more weight. |
 
 Key performance metrics in screening of AIscreenR vs HZV team: HZV
 screening 2 using `GPT-4o-mini`
