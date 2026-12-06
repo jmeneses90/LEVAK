@@ -165,7 +165,7 @@ final screening decisions from the HZV report ([Heen et al.,
 #### Confusion matrix
 
 In **step 1** we prepare a `confusion matrix`, which according to
-([**Ghosh2022a?**](#ref-Ghosh2022a)) helps us in:
+[([**Ghosh2022a?**](#ref-Ghosh2022a))](#references) helps us in:
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -193,15 +193,16 @@ but excluded by the HZV team.
 • **False Negatives (FN)**: References incorrectly excluded by
 `AIscreenR` (Type II errors).
 
-> \[!NOTE\] **TN** are important for reducing workload, as they
-> represent the number of references that a review team can avoid
-> screening by using `AIscreenR`. In contrast, **FN** represent the
-> relevant references that would have been missed without human
-> verification 🤞
+> [!NOTE]
+>
+> **TN** are important for reducing workload, as they represent the
+> number of references that a review team can avoid screening by using
+> `AIscreenR`. In contrast, **FN** represent the relevant references
+> that would have been missed without human verification 🤞
 
-In **step 2**, we follow guidance from Vembye et al.
-([2025](#ref-vembye2025)) and Syriani et al.
-([2024](#ref-SYRIANI2024101287)) to report the following performance
+In **step 2**, we follow guidance from ([Vembye et al.
+2025](#ref-vembye2025)) and ([Syriani et al.
+2024](#ref-SYRIANI2024101287)) to report the following performance
 metrics:
 
 #### Inclusion metrics
@@ -244,10 +245,11 @@ $$Spec = \frac{TN}{TN + FP}$$
 
 $$ NPV = \frac{TN}{TN + FN} $$
 
-> \[!IMPORTANT\] Successful performance of `AIscreenR` in LEVAK should
-> include as many relevant studies as possible (high recall), while
-> keeping users focused with as few irrelevant studies as possible (high
-> NPV) 👑
+> [!IMPORTANT]
+>
+> Successful performance of `AIscreenR` in LEVAK should include as many
+> relevant studies as possible (high recall), while keeping users
+> focused with as few irrelevant studies as possible (high NPV) 👑
 
 **F2 score.** The F1 score weights *precision* and *recall* equally. In
 contrast, we are more interested in `AIscreenR` not excluding studies
@@ -258,8 +260,9 @@ weight than precision:
 
 $$ F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec} $$
 
-> \[!NOTE\] Additional performance metrics can be obtained from
-> `AIscreenR` 📉
+> [!NOTE]
+>
+> Additional performance metrics can be obtained from `AIscreenR` 📉
 
 The following sections of the document outline the data cleaning and
 preparation, as well as the `AIscreenR` pipeline used to execute the
