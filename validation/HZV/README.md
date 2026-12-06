@@ -99,9 +99,11 @@ negatives together with the team is crucial. Further more generalizable
 validation studies will help us better understand the potential of
 `AIscreenR` in prioritizing vaccine research.
 
-> \[!IMPORTANT\] We are currently analyzing the stability of this
-> screening workflow in the entire dataset \[Date: Dec 06, 2026\]. The
-> results will be posted over the next days 📊
+> [!IMPORTANT]
+>
+> We are currently analyzing the stability of this screening workflow in
+> the entire dataset \[Date: Dec 06, 2026\]. The results will be posted
+> over the next days 📊
 
 # Background
 
