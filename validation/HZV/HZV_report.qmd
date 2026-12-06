@@ -13,13 +13,21 @@ bibliography: references.bib
 editor: visual
 ---
 
-**Prepared by**: Jose F. Meneses-Echávez. **Collaborators**: Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland **Department**: Department of Infectious Disease Control and Vaccines, Norwegian Institute of Public Health, Oslo, Norway **Contact**: jose.meneses\@fhi.no **Date**: 07.05.2026
+> **Prepared by:** Jose F. Meneses-Echavez\
+> **Collaborators:** Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland\
+> **Affiliation:** Department of Infectious Disease Control and Vaccines, Norwegian Institute of Public Health, Oslo, Norway\
+> **Contact:** jose.meneses\@fhi.no\
+> **Date:** 07.05.2026 \[continuously updated\]
 
-# Key summary
+# Summary
 
-This proof of concept evaluates the performance of an AI-assisted workflow for literature selection within the living evidence map for the Adult Vaccination Program in Norway, referred to as LEVAK (in Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an interactive living evidence hub covering the three vaccines included in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
+This proof of concept evaluates the performance of an AI-assisted workflow for literature selection within the living evidence map for the Adult Vaccination Program in Norway, referred to as **LEVAK** (in Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an interactive living evidence hub covering the three vaccines included in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
 
-We evaluated the performance `AIscreenR` for title and abstract screening, using a health technology assessment (HTA) of herpes zoster vaccination (HZV) as a benchmark ([Heen et al., 2026](#references)). Researchers at the Norwegian Institute of Public Health conducted the original manual screening of 11,445 titles and abstracts. Their screening decisions serve as the reference standard.
+We evaluated the performance `AIscreenR` for title and abstract screening, using a health technology assessment (HTA) of herpes zoster vaccination (HZV) as a benchmark (@HZV_FHI2026) - ([Heen et al., 2026](#references)).
+
+Vembye (@vembye2025) - otro ejemplo (@Gartlehner2026).
+
+Researchers at the Norwegian Institute of Public Health conducted the original manual screening of 11,445 titles and abstracts. Their screening decisions serve as the reference standard.
 
 We prepared the reference library and developed prompts based on the selection criteria used in the HTA. We present a confusion matrix and report performance metrics, including accuracy and workload savings.
 
@@ -39,7 +47,7 @@ The LLMs tend to be over-inclusive, which allows us to safely double-check the d
 
 `AIscreenR` performed above recommended standards and did not miss any relevant references that were included by our colleagues. These findings translated into significant workload savings. The tool is promising for effectively and safely prioritizing references during literature selection workflows. Optimizing the prompts by discussing the false negatives together with the team is crucial. Further more generalizable validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research.
 
-> \[!TIP\] We are currently analyzing the stability of this screening workflow in the entire dataset \[Date: Dec 06, 2026\]. The results will be posted over the next days 📊
+> **Note**: We are currently analyzing the stability of this screening workflow in the entire dataset \[Date: Dec 06, 2026\]. The results will be posted over the next days 📊
 
 # Background
 
@@ -51,7 +59,7 @@ The LLMs tend to be over-inclusive, which allows us to safely double-check the d
 
 # Objective
 
-To evaluate the performance of `AIscreenR` in screening references at the title and abstract level, using a health technology assessment on herpes zoster vaccination as the gold-standard comparative benchmark.
+We aim to evaluate the performance of `AIscreenR` in screening references at the title and abstract level, using a health technology assessment on herpes zoster vaccination as the gold-standard comparative benchmark. The underlying intention of this evaluation was to better understand how `AIscreenR` could be deployed to select relevant studies for LEVAK.
 
 # Methods
 
@@ -1201,7 +1209,7 @@ saveRDS(HZV_5gpt_analysis, "validation/HZV/outputs/HZV_5gpt_analysis.rds")
 ```
 
 | Performance metric | Value | Interpretation |
-|---------------------|--------------------|--------------------------------|
+|---------------------|--------------------|-------------------------------|
 | Recall (Sensitivity) | 87% | `AIscreenR` correctly identifies 87% of actually included references. |
 | Accuracy | 83% | Overall, `AIscreenR` correctly classifies 83% of all references. |
 | Specificity | 83% | `AIscreenR` correctly identifies 83% of actually excluded references. |

@@ -1,7 +1,7 @@
 # AIscreenR as a second screener in LEVAK: proof of concept using a health technology assessment of herpes zoster vaccination
 
 
-- [Key summary](#key-summary)
+- [Summary](#summary)
 - [Background](#background)
   - [AIscreenR](#aiscreenr)
 - [Objective](#objective)
@@ -29,27 +29,33 @@
   - [Stability assessment 1](#stability-assessment-1)
 - [References](#references)
 
-**Prepared by**: Jose F. Meneses-Echávez. **Collaborators**: Rafael
-Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei,
-Kjersti Rydland **Department**: Department of Infectious Disease Control
-and Vaccines, Norwegian Institute of Public Health, Oslo, Norway
-**Contact**: jose.meneses@fhi.no **Date**: 07.05.2026
+> **Prepared by:** Jose F. Meneses-Echavez\
+> **Collaborators:** Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna
+> Hayman R, Ingvild Kirkehei, Kjersti Rydland\
+> **Affiliation:** Department of Infectious Disease Control and
+> Vaccines, Norwegian Institute of Public Health, Oslo, Norway\
+> **Contact:** jose.meneses@fhi.no\
+> **Date:** 07.05.2026 \[continuously updated\]
 
-# Key summary
+# Summary
 
 This proof of concept evaluates the performance of an AI-assisted
 workflow for literature selection within the living evidence map for the
-Adult Vaccination Program in Norway, referred to as LEVAK (in Norwegian,
-*Levende Evidenskart for Vaksiner*). LEVAK is intended to be an
-interactive living evidence hub covering the three vaccines included in
-the national program: `COVID-19`, `influenza`, and `pneumococcal`
+Adult Vaccination Program in Norway, referred to as **LEVAK** (in
+Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be
+an interactive living evidence hub covering the three vaccines included
+in the national program: `COVID-19`, `influenza`, and `pneumococcal`
 vaccines alongside research on `public attitudes toward vaccination`,
 `information disorders`, and interventions to
 `increase uptake/coverage`.
 
 We evaluated the performance `AIscreenR` for title and abstract
 screening, using a health technology assessment (HTA) of herpes zoster
-vaccination (HZV) as a benchmark ([Heen et al., 2026](#references)).
+vaccination (HZV) as a benchmark (Heen et al. (2026)) - ([Heen et al.,
+2026](#references)).
+
+Vembye (Vembye et al. (2025)) - otro ejemplo (Gartlehner et al. (2026)).
+
 Researchers at the Norwegian Institute of Public Health conducted the
 original manual screening of 11,445 titles and abstracts. Their
 screening decisions serve as the reference standard.
@@ -96,7 +102,7 @@ negatives together with the team is crucial. Further more generalizable
 validation studies will help us better understand the potential of
 `AIscreenR` in prioritizing vaccine research.
 
-> \[!TIP\] We are currently analyzing the stability of this screening
+> **Note**: We are currently analyzing the stability of this screening
 > workflow in the entire dataset \[Date: Dec 06, 2026\]. The results
 > will be posted over the next days 📊
 
@@ -127,9 +133,12 @@ tool demonstrated high accuracy and reliability, especially when a
 
 # Objective
 
-To evaluate the performance of `AIscreenR` in screening references at
-the title and abstract level, using a health technology assessment on
-herpes zoster vaccination as the gold-standard comparative benchmark.
+We aim to evaluate the performance of `AIscreenR` in screening
+references at the title and abstract level, using a health technology
+assessment on herpes zoster vaccination as the gold-standard comparative
+benchmark. The underlying intention of this evaluation was to better
+understand how `AIscreenR` could be deployed to select relevant studies
+for LEVAK.
 
 # Methods
 
@@ -1364,6 +1373,25 @@ Being updated.
 # References
 
 <div id="refs" class="references csl-bib-body hanging-indent">
+
+<div id="ref-Gartlehner2026" class="csl-entry">
+
+Gartlehner, Gerald, Susan Banda, Max Callaghan, et al. 2026. “Cochrane
+Evaluation of (Semi-)automated Review Methods: Protocol for an Adaptive
+Platform Study Within Reviews.” *Journal of Clinical Epidemiology*,
+ahead of print. <https://doi.org/10.1016/j.jclinepi.2026.112390>.
+
+</div>
+
+<div id="ref-HZV_FHI2026" class="csl-entry">
+
+Heen, Eli, Ingun Heiene Tveteraas, Joakim Øverbø, et al. 2026. *Vaksine
+Mot Herpes Zoster i Voksenvaksinasjonsprogram: Fullstendig
+Metodevurdering \[Herpes Zoster Vaccine to Elderly in a National
+Immunization Program\]*. Metodevurdering. Folkehelseinstituttet -
+Norwegian Institute of Public Health.
+
+</div>
 
 <div id="ref-vembye2025" class="csl-entry">
 
