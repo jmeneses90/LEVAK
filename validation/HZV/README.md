@@ -24,7 +24,7 @@
     ☑️](#hzv-screening-using-gpt-5-mini-ballot_box_with_check)
 - [Conclusions](#conclusions)
 - [Stability assessment of AIscreenR
-  performance](#stability-assessment-of-aiscreenr-performance)
+  ♾️](#stability-assessment-of-aiscreenr-infinity)
   - [Stability assessment 1](#stability-assessment-1)
 - [References](#references)
 
@@ -1117,7 +1117,7 @@ Research (**LEVAK**). The same pipeline presented in this document will
 be used for subsequent validations in the diseases included in LEVAK:
 influenza, COVID-19, and pneumococcal disease.
 
-# Stability assessment of AIscreenR performance
+# Stability assessment of AIscreenR ♾️
 
 ***Why is stability important?*** 📆
 
@@ -1222,17 +1222,20 @@ instead of stopping all of R”.
 #   )
 ```
 
-**Step 5. Saving the screened chunks** 💾 This command saves the
-screened chunk to a file named `chunk_001.rds`, `chunk_002.rds`, etc. If
-the screening failed (i.e., `res` is `NULL`), it does not save anything.
+**Step 5. Saving the screened chunks** 💾
+
+This command saves the screened chunk to a file named `chunk_001.rds`,
+`chunk_002.rds`, etc. If the screening failed (i.e., `res` is `NULL`),
+it does not save anything.
 
 ``` r
 #   if (!is.null(res)) saveRDS(res, f)
 # }
 ```
 
-**Step 6. Combining the screened chunks and saving the outputs** 🫂 We
-now combine the screened chunks into a single dataset. The
+**Step 6. Combining the screened chunks and saving the outputs** 🫂
+
+We now combine the screened chunks into a single dataset. The
 `purrr::map()` function reads each chunk and extracts the `answer_data`
 component, which contains the screening decisions. The
 `purrr::list_rbind()` function then combines all the chunks into a

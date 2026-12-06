@@ -1251,7 +1251,7 @@ The F2 score was slightly higher for `GPT-4o mini` (26%) than for `GPT-5 mini` (
 
 Overall, this proof of concept suggests that `AIscreenR` can be safely used to prioritize relevant studies during title and abstract screening of HZV vaccine research. We will use `GPT-5 mini` in our literature selection pipelines as part of the Living Evidence Map of Vaccine Research (**LEVAK**). The same pipeline presented in this document will be used for subsequent validations in the diseases included in LEVAK: influenza, COVID-19, and pneumococcal disease.
 
-# Stability assessment of AIscreenR performance
+# Stability assessment of AIscreenR ♾️
 
 ***Why is stability important?*** 📆
 
@@ -1349,6 +1349,7 @@ This is the traditional screening command in `AIscreenR`, but wrapped in a `tryC
 ```
 
 **Step 5. Saving the screened chunks**  💾
+
 This command saves the screened chunk to a file named `chunk_001.rds`, `chunk_002.rds`, etc. If the screening failed (i.e., `res` is `NULL`), it does not save anything.
 
 ```{r}
@@ -1363,6 +1364,7 @@ This command saves the screened chunk to a file named `chunk_001.rds`, `chunk_00
 ```
 
 **Step 6. Combining the screened chunks and saving the outputs** 🫂
+
 We now combine the screened chunks into a single dataset. The `purrr::map()` function reads each chunk and extracts the `answer_data` component, which contains the screening decisions. The `purrr::list_rbind()` function then combines all the chunks into a single data frame.
 
 ```{r}
