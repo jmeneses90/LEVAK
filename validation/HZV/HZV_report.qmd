@@ -46,7 +46,8 @@ The LLMs tend to be over-inclusive, which allows us to safely double-check the d
 
 `AIscreenR` performed above recommended standards and did not miss any relevant references that were included by our colleagues. These findings translated into significant workload savings. The tool is promising for effectively and safely prioritizing references during literature selection workflows. Optimizing the prompts by discussing the false negatives together with the team is crucial. Further more generalizable validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research.
 
-> **Note**: We are currently analyzing the stability of this screening workflow in the entire dataset \[Date: Dec 06, 2026\]. The results will be posted over the next days 📊
+> [!IMPORTANT]
+> We are currently analyzing the stability of this screening workflow in the entire dataset \[Date: Dec 06, 2026\]. The results will be posted over the next days 📊
 
 # Background
 
@@ -74,7 +75,7 @@ Our approach to evaluate the performance of `AIscreenR` compared to the final sc
 
 #### Confusion matrix
 
-In **step 1** we prepare a `confusion matrix`, which helps us in ([Ghosh et al., 2022](#references)):
+In **step 1** we prepare a `confusion matrix`, which according to [@Ghosh2022a] helps us in:
 
 - Error Analysis: Identifying misclassification patterns.
 
