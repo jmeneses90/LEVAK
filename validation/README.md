@@ -1,10 +1,9 @@
 # LEVAK validation framework
+Jose F. Meneses-Echavez
+2026-12-06
 
 - [Background](#background)
 - [Objective](#objective)
-- [Uploading the libraries and
-  packages](#uploading-the-libraries-and-packages)
-- [API key](#api-key)
 - [Influenza vaccines](#influenza-vaccines)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety)
@@ -25,16 +24,18 @@
     - [Third evaluation](#third-evaluation)
     - [Performance Metrics
       Interpretation](#performance-metrics-interpretation)
+  - [Burden of disease and risk
+    groups](#burden-of-disease-and-risk-groups)
 - [COVID-19 vaccines](#covid-19-vaccines)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety-1)
   - [Burden of disease and risk
-    groups](#burden-of-disease-and-risk-groups)
+    groups](#burden-of-disease-and-risk-groups-1)
 - [Pneumococcal vaccines](#pneumococcal-vaccines)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety-2)
   - [Burden of disease and risk
-    groups](#burden-of-disease-and-risk-groups-1)
+    groups](#burden-of-disease-and-risk-groups-2)
 - [Attitudes toward vaccination & vaccine
   coverage](#attitudes-toward-vaccination--vaccine-coverage)
   - [Evidence synthesis on both attitudes toward vaccination &
@@ -64,16 +65,9 @@
 
 > [!IMPORTANT]
 >
-> This document is a work in progress and will be continuously updated
-> as the validation framework is refined and improved. The content is
-> subject to change, and readers are encouraged to check for the latest
-> version for the most accurate and up-to-date information.
->
-> For a step-by-step guide on how to use `AIscreenR` for screening
-> references, please refer to the [AIscreenR
-> documentation](https://mikkelvembye.github.io/AIscreenR/index.html)
-> and check our [proof-of-concept
-> evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV).
+> This validation repository is **being updated** 😉. We’d appreciate
+> hearing from you! For **feedback** and queries, please contact
+> `Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
 
 ## Background
 
@@ -83,11 +77,15 @@ the Adult Immunisation in Norway
 [AIscreenR](https://mikkelvembye.github.io/AIscreenR/index.html)
 package.
 
-This document describes step-by-step the validation of `AIscreenR` in
-each study selection (screening) process implemented in LEVAK. The
-reader will find a nuanced, stepwise workflow detailing how references
-are uploaded, how the text file is processed, how the screening process
-is run in `AIscreenR`, and how the results are analyzed and reported.
+For a step-by-step guide on how to use `AIscreenR`, please refer to the
+[AIscreenR
+documentation](https://mikkelvembye.github.io/AIscreenR/index.html) and
+check our [proof-of-concept
+evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV).
+The reader will find a nuanced, stepwise workflow detailing how
+references are uploaded, how the text file is processed, how the
+screening process is run in `AIscreenR`, and how the results are
+analyzed and reported.
 
 The first validation case ([Influenza vaccines](#influenza-vaccines))
 will be used as the example to describe every single step in the
@@ -99,56 +97,18 @@ For further details or queries, please contact: Jose Meneses-Echavez at:
 
 ## Objective
 
-The main aim is to prospectively evaluate the performance of `AIscreenR`
-in screening references at the title and abstract level in the different
-categories and folders presented in the living evidence map for vaccine
-research [LEVAK](https://github.com/jmeneses90/LEVAK), using the
-screening decision of content experts as the gold-standard comparative
-benchmark.
+This **prospective** evaluation aims to assess the performance of
+`AIscreenR` in screening references at the title and abstract level in
+the different categories and folders presented in the living evidence
+map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK).
+Manual screening of content experts is used as the gold-standard
+comparative benchmark.
 
-## Uploading the libraries and packages
-
-Centralizing all packages, libraries and functions used for the
-evaluation and reporting into a dedicated chunk.
-
-``` r
-# Load packages and libraries
-library(rsconnect)
-library(AIscreenR)
-library(writexl)
-library(stringr)
-library(dplyr)
-library(synthesisr)
-library(tibble)
-library(revtools)
-library(flextable)
-library(tinytex)
-library(tidyr)
-library(ggplot2)
-library(gt)
-library(webshot2)
-library(packrat)
-library(rsconnect)
-library(chromote)
-library(readxl)
-library(future)
-library(readr)
-library(openxlsx)
-
-# install the most recent pakcage update
-# devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
-```
-
-## API key
-
-`AIscreenR` uses an API key to connect to a Large Language Model (LLM),
-in this case, the OpenAI API to connect to ChatGPT. After obtaining your
-API key (which is private and confidential), you can save it using the
-following code:
-
-``` r
-# get_api_key()
-```
+> [!IMPORTANT]
+>
+> The first prospective validation case is `influenza` vaccines, which
+> is presented in detail. The other validation cases are presented in a
+> more concise manner to enhance readability.
 
 # Influenza vaccines
 
@@ -665,17 +625,31 @@ Text
 y 2) un Research Letter que no tenía abstract
 (<https://dx.doi.org/10.1001/jama.2026.2173>)
 
+## Burden of disease and risk groups
+
+This validation repository is **being updated** 😉. We’d appreciate
+hearing from you! For feedback and queries, please contact
+`Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
+
 # COVID-19 vaccines
+
+This validation repository is **being updated** 😉. We’d appreciate
+hearing from you! For feedback and queries, please contact
+`Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
 
 ## Vaccine effectiveness and safety
 
-Insert text
+\[Insert text\]
 
 ## Burden of disease and risk groups
 
-Insert text
+\[Insert text\]
 
 # Pneumococcal vaccines
+
+> [!IMPORTANT]
+>
+> This text is being updated 🙏
 
 ## Vaccine effectiveness and safety
 
@@ -724,7 +698,7 @@ Data cleaning
 # ) # 0 ref
 ```
 
-Prompt \_ PNK ES
+Prompt `effect & safety` screening
 
 The prompt is optimized to specify that studies on children under 5 are
 relevant only if they are at high risk due to underlying medical
@@ -791,7 +765,7 @@ Counting inclusion and exclusion from AIscreenR
 
 `AIscreenR` included 61 studies, and excluded 189 studies.
 
-Detailed analysis
+Performance metrics
 
 ``` r
 # screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = TRUE)
@@ -808,12 +782,13 @@ Detailed analysis
 # saveRDS(PNK_ES_screening1_results, "validation/outputs/pnk/pnk_es/PNK_ES_screening1_results.rds") # saving the R object
 ```
 
-Screen_analyzer yields the following results: n references: 250 screened
-Model: gpt-5-mini Recall: 96% Specificity: 85% Precision: 44% Negative
-predictive value: 99% F2: 0.38 false negatives: 1 - called as
-“human_in_gpt_ex” false positives: 34 - called as “human_ex_gpt_in” true
-positives: 27 - called as “human_in_gpt_in” true negatives: 188 - called
-as “human_ex_gpt_ex”
+| Performance metric | Value | Interpretation |
+|----|----|----|
+| Recall (Sensitivity) | 96.4% | `AIscreenR` included 27 of the 28 studies that were included by the content experts. |
+| Precision | 44.3% | Of the 61 studies included by `AIscreenR`, 27 were also included by the content experts. The other 34 (False Positives) would still require manual review. |
+| Specificity | 84.7% | `AIscreenR` correctly discarded 188 of the 222 studies that the content experts excluded. |
+| NPV | 99.5% | Of the 189 studies excluded by `AIscreenR`, 188 were truly irrelevant. Only 0.5% (the 1 False Negative) was a relevant study wrongly excluded. |
+| F2 score | 78.0% | A recall-weighted summary of performance. The high value reflects the very high recall, together with a moderate precision. |
 
 ## Burden of disease and risk groups
 
