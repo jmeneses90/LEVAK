@@ -1,5 +1,10 @@
 # AIscreenR as a second screener in LEVAK: proof of concept using a health technology assessment of herpes zoster vaccination
 
+> **Prepared by:** Jose F. Meneses-Echávez  
+> **Collaborators:** Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland  
+> **Affiliation:** Department of Infectious Disease Control and Vaccines, Norwegian Institute of Public Health, Oslo, Norway  
+> **Contact:** jose.meneses@fhi.no  
+> **Date:** 07.05.2026 [Continuously updated]
 
 - [Key summary](#key-summary)
 - [Background](#background)
@@ -29,11 +34,15 @@
   - [Stability assessment 1](#stability-assessment-1)
 - [References](#references)
 
+<<<<<<< HEAD
 **Prepared by**: Jose F. Meneses-Echávez. **Collaborators**: Rafael
 Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei,
 Kjersti Rydland **Department**: Department of Infectious Disease Control
 and Vaccines, Norwegian Institute of Public Health, Oslo, Norway
 **Contact**: jose.meneses@fhi.no **Date**: 07.05.2026
+=======
+---
+>>>>>>> HZV_readme
 
 # Key summary
 
@@ -42,64 +51,46 @@ workflow for literature selection within the living evidence map for the
 Adult Vaccination Program in Norway, referred to as LEVAK (in Norwegian,
 *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an
 interactive living evidence hub covering the three vaccines included in
-the national program: COVID-19, influenza, and pneumococcal vaccines.
-LEVAK will also monitor research on public attitudes toward vaccination
-and interventions for increasing vaccination coverage.
+the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
 
-We evaluated the performance of the R package `AIscreenR` for title and
-abstract screening, using a health technology assessment (HTA) of herpes
-zoster vaccination (HZV) as a benchmark ([Heen et al.,
-2026](#references)). Pairs of researchers at the Department of
-Infectious Disease Control and Vaccines at the Norwegian Institute of
-Public Health conducted the original manual screening of titles and
-abstracts. Their screening decisions serve as the reference standard.
+We evaluated the performance `AIscreenR` for title and abstract
+screening, using a health technology assessment (HTA) of herpes zoster
+vaccination (HZV) as a benchmark ([Heen et al., 2026](#references)).
+Researchers at the Norwegian Institute of Public Health conducted the original
+manual screening of 11,445 titles and abstracts. Their screening decisions
+serve as the reference standard.
 
-The unit of analysis for this validation consisted of 11,445 references
-retrieved by the HZV team from the databases included in the HTA ([Heen
-et al., 2026](#references)). We prepared the reference library and
-developed prompts based on the selection criteria used in the HTA. To
-evaluate the performance of `AIscreenR`, we present a confusion matrix
-and report performance metrics, including recall and specificity.
+We prepared the reference library and developed prompts based on the selection criteria used in the HTA. We present a confusion matrix and report performance metrics, including accuracy and workload savings.
 
 The screening results presented in this report are the product of an
-iterative process. We first used GPT-4o-mini with a draft of the prompt
-for an exploratory screening (HZV Screening 1). The prompt was optimized
-after the analysis of the false negatives. Given the performance gains
-achieved, we then deployed the optimized prompt in both GPT-4o-mini and
-GPT-5-mini to compare their performance. The best screening performance
-was obtained using GPT-5-mini with the optimized prompt, as follows:
+iterative process. An initial screening `HZV Screening 1` was conducted using a first draft of the prompt with GPT-4o-mini. After inspecting the false negatives, an optimized prompt was deployed in both GPT-4o-mini and GPT-5-mini to compare their performance. Based on the results of this iteration, we then conducted `HZV Screening 2` using both models.
+
+The best screening performance was obtained using GPT-5-mini with the
+optimized prompt, as follows:
 
 **Key findings**
 
 `AIscreenR` correctly identified 87% of the references included by the
-HZV team. This performance exceeds the 75% threshold recommended in the
+HZV team ⭐ This performance exceeds the 75% threshold recommended in the
 literature for implementation within evidence synthesis workflows
 ([Vembye et al., 2025](#references)).
 
-`AIscreenR` reduced the screening workload by nearly 82%. It safely
-identified and removed 9,337 references (82% of the total) that had also
-been excluded by the HZV team.
+`AIscreenR` reduced the screening workload by nearly 82% ⭐ It safely
+identified and removed 9,337 references that had also been excluded by the HZV team.
 
-The LLMs tend to be over-inclusive, which allows researchers to safely
+The LLMs tend to be over-inclusive, which allows us to safely
 double-check the data. `AIscreenR` included 1,972 references (17%) that
-were excluded by the HZV team. The HZV team would have only needed to
-screen 2,079 out of the 11,445 total references to identify the 123
-included studies.
+were excluded by the HZV team. Therefore, the HZV team
+would have only needed to screen 2,079 out of the 11,445 total
+references to identify the 123 included studies ⌛
 
 **Conclusion**
 
-`AIscreenR` should currently be utilized to prioritize the references to
-be screened and to safely identify those that can be excluded. The tool
-should not be used to replace manual screening by human reviewers
-entirely. Prompt optimization is crucial. The recall and specificity
-values align with the recommendations of ([Vembye et al.,
-2025](#references)) for a trustworthy an valid use of `AIscreenR` in
-evidence synthesis. Further validation studies will help us better
-understand the potential of `AIscreenR` in prioritizing vaccine
-research. Further details on the performance of `AIscreenR` in the
-screening of vaccine research within LEVAK are presented in the
-[validation](https://github.com/jmeneses90/LEVAK/tree/main/validation)
-section of this repository.
+`AIscreenR` performed above recommended standards and did not miss any relevant references that were included by our colleagues. These findings translated into significant workload savings. The tool is promising for effectively and safely prioritizing references during literature selection workflows. Optimizing the prompts by discussing the false negatives together with the team is crucial.
+Further more generalizable validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research.
+
+> [!TIP]
+> We are currently analyzing the stability of this screening workflow in the entire dataset [Date: Dec 06, 2026]. The results will be posted over the next days 📊
 
 # Background
 
