@@ -30,15 +30,9 @@ We evaluated the performance `AIscreenR` for title and abstract screening, using
 
 Previous text: (@HZV_FHI2026) - ([Heen et al., 2026](#references)).
 
-Vembye (@vembye2025) - otro ejemplo (@Gartlehner2026).
+Insertando con arroa y parentesis (@HZV_FHI2026). Aca ahora es igual, pero sin el parentesis @HZV_FHI2026
 
-<<<<<<< HEAD
-insertando directamente con el arroa sin parentesis @ghosh2022a
-
-ahora con el parentesis @ghosh2022a
-=======
-insertandolo [Ghosh 2022](#references)
->>>>>>> adf999e16a3c1f6666e80d7f526f71710d5fec47
+Con corchetes [@HZV_FHI2026]
 
 ------------------------------------------------------------------------
 
@@ -212,9 +206,9 @@ We restricted the database to the variables required by `AIscreenR`: ID, title, 
 
 The following is a step-by-step description of the workflow:
 
-### Package and Data upload
+### Package and data upload
 
-It is practical to centralize all packages and functions used for the evaluation and reporting into a dedicated code chunk.
+We centralize all packages and functions used for the evaluation and reporting into a dedicated code chunk.
 
 ```{r}
 #| echo: true

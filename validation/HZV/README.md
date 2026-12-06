@@ -58,13 +58,11 @@ vaccination (HZV) as a benchmark ([Heen et al. 2026](#ref-HZV_FHI2026)).
 Previous text: (Heen et al. ([2026](#ref-HZV_FHI2026))) - ([Heen et al.,
 2026](#references)).
 
-Vembye (Vembye et al. ([2025](#ref-vembye2025))) - otro ejemplo
-(Gartlehner et al. ([2026](#ref-Gartlehner2026))).
+Insertando con arroa y parentesis (Heen et al.
+([2026](#ref-HZV_FHI2026))). Aca ahora es igual, pero sin el parentesis
+Heen et al. ([2026](#ref-HZV_FHI2026))
 
-insertando directamente con el arroa sin parentesis Ghosh
-([2022](#ref-ghosh2022a))
-
-ahora con el parentesis Ghosh ([2022](#ref-ghosh2022a))
+Con corchetes ([Heen et al. 2026](#ref-HZV_FHI2026))
 
 ------------------------------------------------------------------------
 
@@ -1385,23 +1383,6 @@ Being updated.
 # References
 
 <div id="refs" class="references csl-bib-body hanging-indent">
-
-<div id="ref-Gartlehner2026" class="csl-entry">
-
-Gartlehner, Gerald, Susan Banda, Max Callaghan, et al. 2026. “Cochrane
-Evaluation of (Semi-)automated Review Methods: Protocol for an Adaptive
-Platform Study Within Reviews.” *Journal of Clinical Epidemiology*,
-ahead of print. <https://doi.org/10.1016/j.jclinepi.2026.112390>.
-
-</div>
-
-<div id="ref-ghosh2022a" class="csl-entry">
-
-Ghosh, Chandril. 2022. *Data Analysis with Machine Learning for
-Psychologists*. Springer International Publishing.
-<https://doi.org/10.1007/978-3-031-14634-3>.
-
-</div>
 
 <div id="ref-HZV_FHI2026" class="csl-entry">
 
