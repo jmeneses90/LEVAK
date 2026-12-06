@@ -86,7 +86,7 @@ The first prospective validation case is `influenza` vaccines, which is presente
 :::
 
 
-# Influenza vaccines {#influenza-vaccines} 💉
+# Influenza vaccines 💉
 
 The validation methods are presented separately for the two main categories in LEVAK: a) vaccine effectiveness and safety, and b) burden of disease and risk groups.
 

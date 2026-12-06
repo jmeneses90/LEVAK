@@ -4,8 +4,7 @@ Jose F. Meneses-Echavez
 
 - [Background](#background)
 - [Objective](#objective)
-- [Influenza vaccines {#influenza-vaccines}
-  💉](#influenza-vaccines-influenza-vaccines-syringe)
+- [Influenza vaccines 💉](#influenza-vaccines-syringe)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety)
     - [First evaluation 1️⃣](#first-evaluation-one)
@@ -102,7 +101,7 @@ comparative benchmark.
 > is presented in detail. The other validation cases are presented in a
 > more concise manner to enhance readability.
 
-# Influenza vaccines {#influenza-vaccines} 💉
+# Influenza vaccines 💉
 
 The validation methods are presented separately for the two main
 categories in LEVAK: a) vaccine effectiveness and safety, and b) burden
