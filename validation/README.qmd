@@ -386,6 +386,12 @@ After detailed analysis of the previous screening results, the content experts a
 ```
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # influensa_valid_3_screening <-  tabscreen_gpt(
 #   data = references_inf_valid_1,
 #   prompt = prompt_influensa_valid_2, 
@@ -405,26 +411,52 @@ After detailed analysis of the previous screening results, the content experts a
 ```
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # influensa_valid_3_screening_results <- readRDS("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/Influensa_LEVAK/Influensa_AIScreenR_validering/influensa_valid_3_screening.rds")
 ```
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE)
 ```
 
-recall 0.95 and specificity 0.80
-
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # print(screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE), width = Inf)
 ```
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # glimpse(screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE))
 ```
 
-
-
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # creating the object
 # influenza_valid3_results <- screen_analyzer(
 #     influensa_valid_3_screening_results, 
@@ -433,16 +465,27 @@ recall 0.95 and specificity 0.80
 # )
 ```
 
-Text
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # false_negatives_valid3 <- influenza_valid3_results %>%
 #    filter(human_in_gpt_ex)
 ```
 
-Text
+
 
 ```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # Creating the object (table)
 # influenza_valid3_resultstable <- influenza_valid3_results %>%
 #    select(n_screened, n_missing, human_in_gpt_ex, human_ex_gpt_in, human_ex_gpt_ex, human_in_gpt_in, accuracy, p_agreement, precision, recall, npv, specificity, bacc, F2, mcc, irr) %>%
@@ -501,11 +544,11 @@ This validation repository is **being updated** 😉. We'd appreciate hearing fr
 
 ## Vaccine effectiveness and safety
 
-[Insert text]
+**Note** - The content experts have already completed manual screening. Prospective validation is planned during mid-December.
 
 ## Burden of disease and risk groups
 
-[Insert text]
+**Note** - The search strategies are being prepared by the information specialist.
 
 # Pneumococcal vaccines
 
@@ -519,14 +562,27 @@ This text is being updated 🙏
 Importing the references
 
 ```{r}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 # uploading the text file
 # ref_PNK_ES_valid_1 <- read_ris_to_dataframe("validation/data/pnk/pnk_es/PNK_ef_valid.txt")
 # colnames(ref_PNK_ES_valid_1)
 ```
 
-Rename U4 to "human_code"
 
-```{r, include=TRUE}
+```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+# Rename U4 to "human_code"
+
 # ref_PNK_ES_valid_1 <- ref_PNK_ES_valid_1 %>%
 #   rename(human_code = U4)
 
@@ -632,7 +688,6 @@ Performance metrics
 # screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = TRUE)
 # print(screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = FALSE), width = Inf)
 
-
 # PNK_ES_screening1_results <- screen_analyzer(
 #     PNK_ES_screening1,
 #     human_decision = human_code,
@@ -655,7 +710,7 @@ Performance metrics
 
 ## Burden of disease and risk groups
 
-Insert text
+**Note** Brita Winje and Jacob Berild are screening manually for this category. Expected completion date is mid-December 2026. 
 
 # Attitudes toward vaccination & vaccine coverage
 

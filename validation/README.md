@@ -322,84 +322,6 @@ comparing against the previous two evaluations above.
 # - Rationale: [Provide a concise, step-by-step breakdown referencing specific criteria]"
 ```
 
-``` r
-# influensa_valid_3_screening <-  tabscreen_gpt(
-#   data = references_inf_valid_1,
-#   prompt = prompt_influensa_valid_2, 
-#   studyid = ID,
-#   title = title,
-#   abstract = abstract,
-#   model = "gpt-5-mini",
-#   reps = 1,
-#   decision_description = TRUE
-# )
-
-# influensa_valid_3_screening <- readRDS("influensa_valid_3_screening.rds")
-# saveRDS(influensa_valid_3_screening, "influensa_valid_3_screening.rds")
-
-# # convert the rds file to Excel for result analysis
-# write.xlsx(influensa_valid_3_screening,"influensa_valid_3_screening.xlsx")
-```
-
-``` r
-# influensa_valid_3_screening_results <- readRDS("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/Influensa_LEVAK/Influensa_AIScreenR_validering/influensa_valid_3_screening.rds")
-```
-
-``` r
-# screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE)
-```
-
-recall 0.95 and specificity 0.80
-
-``` r
-# print(screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE), width = Inf)
-```
-
-``` r
-# glimpse(screen_analyzer(influensa_valid_3_screening_results, human_decision = human_code, key_result = FALSE))
-```
-
-``` r
-# creating the object
-# influenza_valid3_results <- screen_analyzer(
-#     influensa_valid_3_screening_results, 
-#     human_decision = human_code, 
-#     key_result = FALSE
-# )
-```
-
-Text
-
-``` r
-# false_negatives_valid3 <- influenza_valid3_results %>%
-#    filter(human_in_gpt_ex)
-```
-
-Text
-
-``` r
-# Creating the object (table)
-# influenza_valid3_resultstable <- influenza_valid3_results %>%
-#    select(n_screened, n_missing, human_in_gpt_ex, human_ex_gpt_in, human_ex_gpt_ex, human_in_gpt_in, accuracy, p_agreement, precision, recall, npv, specificity, bacc, F2, mcc, irr) %>%
-#   pivot_longer(
-#     cols = everything(), 
-#     names_to = "Metric",      
-#     values_to = "Value"        
-#   )
-
-# Inserting the table in the report
-# influenza_valid3_resultstable %>%
-#   gt() %>%
-#   tab_header(
-#       title = "Influenza validation 3 - screening performance metrics",
-#       subtitle = "Evaluation of AIscreenR against content experts"
-#   ) %>%
-#   fmt_number(
-#       columns = Value,
-#       decimals = 2 # adjusting two decimals
-#   )
-```
-
 ### Performance Metrics
 
 - **Confusion matrix**
@@ -442,11 +364,13 @@ hearing from you! For feedback and queries, please contact
 
 ## Vaccine effectiveness and safety
 
-\[Insert text\]
+**Note** - The content experts have already completed manual screening.
+Prospective validation is planned during mid-December.
 
 ## Burden of disease and risk groups
 
-\[Insert text\]
+**Note** - The search strategies are being prepared by the information
+specialist.
 
 # Pneumococcal vaccines
 
@@ -462,19 +386,6 @@ Importing the references
 # uploading the text file
 # ref_PNK_ES_valid_1 <- read_ris_to_dataframe("validation/data/pnk/pnk_es/PNK_ef_valid.txt")
 # colnames(ref_PNK_ES_valid_1)
-```
-
-Rename U4 to “human_code”
-
-``` r
-# ref_PNK_ES_valid_1 <- ref_PNK_ES_valid_1 %>%
-#   rename(human_code = U4)
-
-# # checking that column "human_code" exists
-# colnames(ref_PNK_ES_valid_1)
-
-# # saving the references
-# write_xlsx(ref_PNK__ES_valid_1, "validation/outputs/pnk/pnk_es/ref_PNK_ES_valid_1.xlsx")
 ```
 
 Data cleaning
@@ -574,7 +485,6 @@ Performance metrics
 # screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = TRUE)
 # print(screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = FALSE), width = Inf)
 
-
 # PNK_ES_screening1_results <- screen_analyzer(
 #     PNK_ES_screening1,
 #     human_decision = human_code,
@@ -595,7 +505,8 @@ Performance metrics
 
 ## Burden of disease and risk groups
 
-Insert text
+**Note** Brita Winje and Jacob Berild are screening manually for this
+category. Expected completion date is mid-December 2026.
 
 # Attitudes toward vaccination & vaccine coverage
 
