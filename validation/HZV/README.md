@@ -1018,9 +1018,8 @@ screening 2 using `GPT-4o-mini`
 > prompt (`HZV_prompt2`), which improved screening performance during
 > `FN` Analysis, is now used to re-run the entire screening process
 > using `GPT-5-mini`. We hypothesize that this will lead to improved
-> performance compared to the previous screening, [HZV screening 2 using
-> GPT-4o-mini](#hzv-screening-2-using-gpt-4o-mini). (HZV screening 2
-> using GPT-4o-mini).
+> performance compared to the previous screening, (**HZV screening 2
+> using GPT-4o-mini**). (HZV screening 2 using GPT-4o-mini).
 
 Running the screening using the optimized prompt, the entire dataset &
 `GPT-5-mini`:
@@ -1038,55 +1037,12 @@ Running the screening using the optimized prompt, the entire dataset &
 # )
 ```
 
-``` r
-HZV_screening_5gpt <- readRDS("validation/HZV/outputs/HZV_screening_5gpt.rds")
-# Preview of the screening results data.
-view(HZV_screening_5gpt$answer_data) # inspect the data
-
-# Distribution of LLM-generated screening decisions
-HZV_screening_5gpt$answer_data%>%  
-  count(decision_binary)
-
-#Assign 0 to the references with NA (n=2)
-HZV_screening_5gpt$answer_data$decision_binary[is.na(HZV_screening_5gpt$answer_data$decision_binary)]<-0
-
-#Check
-HZV_screening_5gpt$answer_data %>%  
-  count(decision_binary)
-
-#Saving the results file
-saveRDS(HZV_screening_5gpt, "validation/HZV/outputs/HZV_screening_5gpt.rds")
-```
-
 In **HZV screening using GPT-5-mini**, `AIscreenR` excluded 9,366
 references and included 2,079. Of note, *two* references were marked as
 ‘NA’ by the software. We checked these manually and reclassified them as
 excluded (0) as they are not deemed relevant to the study.
 
-``` r
-## Organizing the data in a data frame.
-# Preparing the raw data for the metrics:
-HZV_confusion2_gpt5 <- table( Human = HZV_screening_5gpt$answer_data$human_code, AI = HZV_screening_5gpt$answer_data$decision_binary)
-print(HZV_confusion2_gpt5)
-colnames(HZV_confusion2_gpt5)
-```
-
-``` r
-## Plotting the confusion matrix
-# Converting the raw data of the confusion matrix to a data frame (mandatory step in dplyr)
-HZV_confusion2_gpt5 <- as.data.frame(HZV_confusion2_gpt5)
-colnames(HZV_confusion2_gpt5) <- c("human_code", "decision_binary", "n")
-
-HZV_confusion2_gpt5_final <- HZV_confusion2_gpt5 %>% # using the dataframe (df)
-  mutate(
-    Human = if_else(human_code == 1, "Included", "Excluded"),
-    AIscreenR = if_else(decision_binary == 1, "Included", "Excluded")
-  ) %>%
-    pivot_wider(id_cols = Human,names_from = AIscreenR,values_from = n)
-View(HZV_confusion2_gpt5_final)
-```
-
-The evaluation of the **HZV screening using `GPT-5-mini`** is shown in
+The evaluation of the **HZV screening using GPT-5-mini** is shown in
 <a href="#tbl-HZV_confusion2_gpt5" class="quarto-xref">Table 4</a>.
 
 <div id="tbl-HZV_confusion2_gpt5">
@@ -1136,8 +1092,8 @@ We estimate the metrics using the `screen_analyzer` function in
 | NPV | 99.8% | Of the 9,353 references excluded by `AIscreenR`, 9,337 were truly irrelevant. Only 0.2% (the 16 False Negatives) were relevant studies wrongly excluded. |
 | F2 score | 21% | The low value is driven mainly by the low precision, which F2 penalizes even though recall is given more weight. |
 
-Key performance metrics in screening of AIscreenR vs HZV team: HZV
-screening using `GPT-5-mini`.
+Key performance metrics in screening of AIscreenR vs HZV team: **HZV
+screening using GPT-5-mini**.
 
 # Conclusions
 
@@ -1175,19 +1131,28 @@ same set of references and the same judgments from content experts.
 
 > [!WARNING]
 >
-> This stability assessment is being analyzed and reported. A clean
-> version is being prepared \[Dec 6, 2026\].
+> Thank you for visiting us. This **stability assessment** is being
+> analyzed and reported 😉 A clean version is being prepared \[Dec 6,
+> 2026\]. We’d appreciate hearing from you! For **feedback** and
+> queries, please contact `Jose F. Meneses-Echavez` at
+> jose.meneses@fhi.no.
 
 ## Stability assessment 1
 
 #### Second iteration using GPT-5-mini
 
-This assessment was conducted by Jose Meneses on October 15, 2026.
+> **Date:** October 15, 2026 \| **Operator:** Jose Meneses \|
+> **Setting** Local workstation (NIPH, Oslo, Norway) \| **Purpose:**
+> Stability assessment of AIscreenR performance using the identical
+> parameters as in the previous screening (**HZV screening using
+> GPT-5-mini**).
 
-**Step 1: Splitting the references into chunks**
+**Step 1: Splitting the references into chunks** ✂️
 
 We first split the entire set of references (11, 445 references) into
-manageable chunks to optimize processing and efficiency.
+manageable chunks to optimize processing and efficiency. Otherwise, the
+screening process may be slow or prone to errors due to the large volume
+of data.
 
 ``` r
 chunks <- split (HZV_references,
@@ -1197,14 +1162,17 @@ length(chunks)       # nr of chunks
 nrow(chunks[[1]])    # must be 200
 ```
 
-**Step 2. Creating a folder to store chunks**
+**Step 2. Creating a folder to store chunks** 🗂️
+
+This folder (directory) will store the screened chunks, which will be
+combined later to create the final screening results. The folder is
+created only if it does not already exist.
 
 ``` r
-# # # creating the folder (directory)
 # dir.create("screening_chunks", showWarnings = FALSE)
 ```
 
-**Step 3. Setting up the loop**
+**Step 3. Setting up the screening loop** ♾️
 
 This loop processes all the chunks in sequence, with *i* being the chunk
 number. The function `sprintf("chunk_%03d.rds", i)` names the files
@@ -1212,13 +1180,18 @@ number. The function `sprintf("chunk_%03d.rds", i)` names the files
 will be `chunk_001.rds`, and `i = 12` will be `chunk_012.rds`).
 
 ``` r
-# # setting up the loop
 # for (i in seq_along(chunks)) {
 #     f <- file.path("screening_chunks", sprintf("chunk_%03d.rds", i))  # naming the files
-#   if (file.exists(f)) next       # skips completed iterations
+#   if (file.exists(f)) next       # skips completed iterations!
 ```
 
-**Step 4. Screening pipeline**
+**Step 4. Screening pipeline** 🤖
+
+This is the traditional screening command in `AIscreenR`, but wrapped in
+a `tryCatch()` function to handle errors gracefully. The `tryCatch()`
+function allows the screening process to continue even if an error
+occurs in one of the chunks, preventing the entire process from
+stopping. Further details are provided below:
 
 `tryCatch(A, error = B)` means “try A, and if it produces an error, do B
 instead of stopping all of R”.
@@ -1249,14 +1222,21 @@ instead of stopping all of R”.
 #   )
 ```
 
-**Step 5. Saving the screened chunks**
+**Step 5. Saving the screened chunks** 💾 This command saves the
+screened chunk to a file named `chunk_001.rds`, `chunk_002.rds`, etc. If
+the screening failed (i.e., `res` is `NULL`), it does not save anything.
 
 ``` r
 #   if (!is.null(res)) saveRDS(res, f)
 # }
 ```
 
-**Step 6. Combining the screened chunks and saving the outputs**
+**Step 6. Combining the screened chunks and saving the outputs** 🫂 We
+now combine the screened chunks into a single dataset. The
+`purrr::map()` function reads each chunk and extracts the `answer_data`
+component, which contains the screening decisions. The
+`purrr::list_rbind()` function then combines all the chunks into a
+single data frame.
 
 ``` r
 # # checking the structure of the chunks
@@ -1272,64 +1252,76 @@ instead of stopping all of R”.
 # writexl::write_xlsx(HZV_screening_5gpt_2, "validation/HZV/outputs/HZV_screening_5gpt_2.xlsx") 
 ```
 
-**Step 7. Checking the completeness of the screening**
+**Step 7. Checking the completeness of the screening** 🕵️
+
+We check whether all the references were screened. The number of unique
+`studyid`s in the combined dataset should match the total number of
+references in `HZV_references`. If there are any missing references, we
+can identify them using the `setdiff()` function.
 
 ``` r
-HZV_screening_5gpt_2 <- read_excel("validation/HZV/outputs/HZV_screening_5gpt_2.xlsx") 
+# HZV_screening_5gpt_2 <- read_excel("validation/HZV/outputs/HZV_screening_5gpt_2.xlsx") 
 
-dplyr::n_distinct(HZV_screening_5gpt_2$studyid) == nrow(HZV_references) # should be TRUE
-setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid) # to see which studies were not screened
+# dplyr::n_distinct(HZV_screening_5gpt_2$studyid) == nrow(HZV_references) # should be TRUE
+# setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid) # to see which studies were not screened*
 ```
 
-The following code allows up determine the chunks that were not
+The following code allows us to determine the chunks that were not
 screened:
 
 ``` r
-done <- list.files("screening_chunks") # retrieves a list of the screened/complete chunks
-all_expected <- sprintf("chunk_%03d.rds", seq_along(chunks)) # creates a list of all chunks that should exist and formats them following the three-digit zero-padded format (to ensure consistency).
-setdiff(all_expected, done) # calculates the difference
+# done <- list.files("screening_chunks") # retrieves a list of the screened/complete chunks
+# all_expected <- sprintf("chunk_%03d.rds", seq_along(chunks)) # creates a list of all chunks that should exist and formats them following the three-digit zero-padded format (to ensure consistency).
+# setdiff(all_expected, done) # calculates the difference
 ```
 
-Result = 200 references from the chunk nr. 38 were not screened.
+**Note** We find 200 references from the chunk nr. 38 that were not
+screened 🆘
 
-Running the screening command with the missing chunk of references
+Let’s screen them! We use the same screening command but only with the
+missing chunk of references (chunk nr. 38).
+
+**Screening the missing references**
 
 ``` r
-missing_ids_gpt5_2 <- setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid)
+# missing_ids_gpt5_2 <- setdiff(HZV_references$ID, HZV_screening_5gpt_2$studyid)
 
-HZV_missing_gpt5_2 <- dplyr::filter(HZV_references, ID %in% missing_ids_gpt5_2)
-nrow(HZV_missing_gpt5_2) # checking 
+# HZV_missing_gpt5_2 <- dplyr::filter(HZV_references, ID %in% missing_ids_gpt5_2)
+# nrow(HZV_missing_gpt5_2) # checking 
 
-# res_missing_gpt5_2 <- tabscreen_gpt(
-#   data = HZV_missing_gpt5_2,
-#   prompt = HZV_prompt2,
-#   studyid = ID,
-#   title = title,
-#   abstract = abstract,
-#   model = "gpt-5-mini",
-#   reps = 1,
-#   decision_description = TRUE
+# # res_missing_gpt5_2 <- tabscreen_gpt(
+# #   data = HZV_missing_gpt5_2,   - here we select only the missing ref.
+# #   prompt = HZV_prompt2,
+# #   studyid = ID,
+# #   title = title,
+# #   abstract = abstract,
+# #   model = "gpt-5-mini",
+# #   reps = 1,
+# #   decision_description = TRUE
+# # )
+
+# res_missing_gpt5_2 <- readRDS("validation/HZV/outputs/res_missing_gpt5_2.rds")
+
+# class(res_missing_gpt5_2)
+# saveRDS(res_missing_gpt5_2, "validation/HZV/outputs/res_missing_gpt5_2.rds")
+```
+
+The following code allows us to combine/bind the results of the missing
+references with the previous screening results.
+
+``` r
+# HZV_screening_5gpt_2 <- dplyr::bind_rows(
+#   HZV_screening_5gpt_2,
+#   res_missing_gpt5_2$answer_data
 # )
 
-res_missing_gpt5_2 <- readRDS("validation/HZV/outputs/res_missing_gpt5_2.rds")
-
-class(res_missing_gpt5_2)
-saveRDS(res_missing_gpt5_2, "validation/HZV/outputs/res_missing_gpt5_2.rds")
+# saveRDS(HZV_screening_5gpt_2, "validation/HZV/outputs/HZV_screening_5gpt_2.rds")
+# class(HZV_screening_5gpt_2) 
 ```
 
-xxx
-
-``` r
-HZV_screening_5gpt_2 <- dplyr::bind_rows(
-  HZV_screening_5gpt_2,
-  res_missing_gpt5_2$answer_data
-)
-
-saveRDS(HZV_screening_5gpt_2, "validation/HZV/outputs/HZV_screening_5gpt_2.rds")
-class(HZV_screening_5gpt_2) 
-```
-
-Being updated.
+This is the analysis command to evaluate the performance of `AIscreenR`
+in the second iteration of screening using `GPT-5-mini`. The results are
+saved for further review and comparison with previous iterations.
 
 ``` r
 # HZV_analysis_it2 <-screen_analyzer(HZV_screening_5gpt_2, human_decision = human_code, key_result = FALSE)
