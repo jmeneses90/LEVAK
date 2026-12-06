@@ -75,7 +75,7 @@ Our approach to evaluate the performance of `AIscreenR` compared to the final sc
 
 #### Confusion matrix
 
-In **step 1** we prepare a `confusion matrix`, which according to [@Ghosh2022a] helps us in:
+In **step 1** we prepare a `confusion matrix`, which according to @Ghosh2022a helps us in:
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -95,9 +95,11 @@ The `confusion matrix` visualizes the following performance metrics:
 
 • **False Negatives (FN)**: References incorrectly excluded by `AIscreenR` (Type II errors).
 
-Note that **TN** are important for reducing workload, as they represent the number of references that a review team can avoid screening by using `AIscreenR`. In contrast, **FN** represent the relevant references that would have been missed without human verification.
 
-In **step 2**, we follow guidance from [@vembye2025] and [@SYRIANI2024101287] to report the following performance metrics:
+> [!NOTE]
+> **TN** are important for reducing workload, as they represent the number of references that a review team can avoid screening by using `AIscreenR`. In contrast, **FN** represent the relevant references that would have been missed without human verification 🤞
+
+In **step 2**, we follow guidance from @vembye2025 and @SYRIANI2024101287 to report the following performance metrics:
 
 #### Inclusion metrics
 
@@ -105,11 +107,11 @@ These standard metrics help us understand `AIscreenR` 's performance in includin
 
 - **Recall** (*Sensitivity* or *true positive rate*): The proportion of truly relevant studies correctly included by `AIscreenR`. Recall is the most critical metric. It tells us if any articles to be included have been missed.
 
-$Rec = \frac{TP}{TP + FN}$
+$$Rec = \frac{TP}{TP + FN}$$
 
 - **Precision**: The ability of `AIscreenR` to include only studies that should be included (i.e., f the included articles should have indeed been included).
 
-$Prec = \frac{TP}{TP + FP}$
+$$Prec = \frac{TP}{TP + FP}$$
 
 #### Exclusion metrics
 
@@ -117,27 +119,21 @@ Reducing unnecessary effort in reading studies that do not align with LEVAK is f
 
 - **Specificity** (or *true negative rate*): The proportion of truly irrelevant studies correctly excluded by `AIscreenR`. High specificity help researchers stay focused on relevant studies. If specificity is low, researchers will have to manually screen too many irrelevant papers (False Positives).
 
-$Spec = \frac{TN}{TN + FP}$
+$$Spec = \frac{TN}{TN + FP}$$
 
 - **Negative predictive value (NPV).** NPV is the proportion of studies excluded by the classifier that were truly irrelevant. It measures how reliably the tool excludes only the articles that should be excluded, and is the counterpart of precision for the negative class. A low NPV means that relevant studies are being lost among the excluded records.
 
 $$ NPV = \frac{TN}{TN + FN} $$
 
-\::: {.callout-important} Successful performance of \`AIscreenR\` in LEVAK should include as many relevant studies as possible (high recall), while keeping users focused with as few irrelevant studies as possible (high NPV). \:::
-
-\> \[!TIP\]
-
-\> Successful performance of `AIscreenR` in LEVAK should include as many relevant studies as possible (high recall), while keeping users focused with as few irrelevant studies as possible (high NPV).
+> [!IMPORTANT]
+> Successful performance of `AIscreenR` in LEVAK should include as many relevant studies as possible (high recall), while keeping users focused with as few irrelevant studies as possible (high NPV) 👑
 
 **F2 score.** The F1 score weights *precision* and *recall* equally. In contrast, we are more interested in `AIscreenR` not excluding studies that should have been included even if some irrelevant studies are included (recall must be as high as possible). F2 score is therefore chosen as it takes into account this asymmetry by giving recall greater weight than precision:
 
-$$
-F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec}
-$$ {#eq-f2}
+$$ F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec} $$
 
-\> \[!IMPORTANT\]
-
-\> Additional performance metrics can be obtained from `AIscreenR`.
+> [!NOTE]
+> Additional performance metrics can be obtained from `AIscreenR` 📉
 
 The following sections of the document outline the data cleaning and preparation, as well as the `AIscreenR` pipeline used to execute the screening.
 

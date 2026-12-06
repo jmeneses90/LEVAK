@@ -99,9 +99,9 @@ negatives together with the team is crucial. Further more generalizable
 validation studies will help us better understand the potential of
 `AIscreenR` in prioritizing vaccine research.
 
-> **Note**: We are currently analyzing the stability of this screening
-> workflow in the entire dataset \[Date: Dec 06, 2026\]. The results
-> will be posted over the next days 📊
+> \[!IMPORTANT\] We are currently analyzing the stability of this
+> screening workflow in the entire dataset \[Date: Dec 06, 2026\]. The
+> results will be posted over the next days 📊
 
 # Background
 
@@ -162,8 +162,8 @@ final screening decisions from the HZV report ([Heen et al.,
 
 #### Confusion matrix
 
-In **step 1** we prepare a `confusion matrix`, which helps us in ([Ghosh
-et al., 2022](#references)):
+In **step 1** we prepare a `confusion matrix`, which according to
+([**Ghosh2022a?**](#ref-Ghosh2022a)) helps us in:
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -191,14 +191,15 @@ but excluded by the HZV team.
 • **False Negatives (FN)**: References incorrectly excluded by
 `AIscreenR` (Type II errors).
 
-Note that **TN** are important for reducing workload, as they represent
-the number of references that a review team can avoid screening by using
-`AIscreenR`. In contrast, **FN** represent the relevant references that
-would have been missed without human verification.
+> \[!NOTE\] **TN** are important for reducing workload, as they
+> represent the number of references that a review team can avoid
+> screening by using `AIscreenR`. In contrast, **FN** represent the
+> relevant references that would have been missed without human
+> verification 🤞
 
-In **step 2**, we follow guidance from ([Vembye et al.
-2025](#ref-vembye2025)) and ([Syriani et al.
-2024](#ref-SYRIANI2024101287)) to report the following performance
+In **step 2**, we follow guidance from Vembye et al.
+([2025](#ref-vembye2025)) and Syriani et al.
+([2024](#ref-SYRIANI2024101287)) to report the following performance
 metrics:
 
 #### Inclusion metrics
@@ -211,13 +212,13 @@ including relevant references.
   the most critical metric. It tells us if any articles to be included
   have been missed.
 
-$Rec = \frac{TP}{TP + FN}$
+$$Rec = \frac{TP}{TP + FN}$$
 
 - **Precision**: The ability of `AIscreenR` to include only studies that
   should be included (i.e., f the included articles should have indeed
   been included).
 
-$Prec = \frac{TP}{TP + FP}$
+$$Prec = \frac{TP}{TP + FP}$$
 
 #### Exclusion metrics
 
@@ -231,7 +232,7 @@ in excluding irrelevant studies.
   low, researchers will have to manually screen too many irrelevant
   papers (False Positives).
 
-$Spec = \frac{TN}{TN + FP}$
+$$Spec = \frac{TN}{TN + FP}$$
 
 - **Negative predictive value (NPV).** NPV is the proportion of studies
   excluded by the classifier that were truly irrelevant. It measures how
@@ -241,16 +242,10 @@ $Spec = \frac{TN}{TN + FP}$
 
 $$ NPV = \frac{TN}{TN + FN} $$
 
-::: {.callout-important} Successful performance of \`AIscreenR\` in
-LEVAK should include as many relevant studies as possible (high recall),
-while keeping users focused with as few irrelevant studies as possible
-(high NPV). :::
-
-\> \[!TIP\]
-
-\> Successful performance of `AIscreenR` in LEVAK should include as many
-relevant studies as possible (high recall), while keeping users focused
-with as few irrelevant studies as possible (high NPV).
+> \[!IMPORTANT\] Successful performance of `AIscreenR` in LEVAK should
+> include as many relevant studies as possible (high recall), while
+> keeping users focused with as few irrelevant studies as possible (high
+> NPV) 👑
 
 **F2 score.** The F1 score weights *precision* and *recall* equally. In
 contrast, we are more interested in `AIscreenR` not excluding studies
@@ -259,13 +254,10 @@ included (recall must be as high as possible). F2 score is therefore
 chosen as it takes into account this asymmetry by giving recall greater
 weight than precision:
 
-<span id="eq-f2">$$
-F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec}
- \qquad(1)$$</span>
+$$ F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec} $$
 
-\> \[!IMPORTANT\]
-
-\> Additional performance metrics can be obtained from `AIscreenR`.
+> \[!NOTE\] Additional performance metrics can be obtained from
+> `AIscreenR` 📉
 
 The following sections of the document outline the data cleaning and
 preparation, as well as the `AIscreenR` pipeline used to execute the
