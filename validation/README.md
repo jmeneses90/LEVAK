@@ -56,12 +56,33 @@ Jose F. Meneses-Echavez
       Report](#chart_with_upwards_trend-detailed-classification-report)
     - [🔀 Confusion matrix](#twisted_rightwards_arrows-confusion-matrix)
 
+> **Prepared by:** Jose F. Meneses-Echavez\
+> **Collaborators:** Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna
+> Hayman R, Ingvild Kirkehei, Kjersti Rydland\
+> **Affiliation:** Department of Infectious Disease Control and
+> Vaccines, Norwegian Institute of Public Health, Oslo, Norway\
+> **Contact:** jose.meneses@fhi.no\
+> **Date:** continuously updated
+
+> [!IMPORTANT]
+>
+> This document is a work in progress and will be continuously updated
+> as the validation framework is refined and improved. The content is
+> subject to change, and readers are encouraged to check for the latest
+> version for the most accurate and up-to-date information.
+>
+> For a step-by-step guide on how to use `AIscreenR` for screening
+> references, please refer to the [AIscreenR
+> documentation](https://mikkelvembye.github.io/AIscreenR/index.html)
+> and check our [proof-of-concept
+> evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV).
+
 ## Background
 
 The study selection (screening) process in the living evidence map for
 the Adult Immunisation in Norway
-([LEVAK](https://github.com/jmeneses90/LEVAK)) is supported by the
-`AIscreenR`(https://mikkelvembye.github.io/AIscreenR/index.html)
+[LEVAK](https://github.com/jmeneses90/LEVAK) is supported by the
+[AIscreenR](https://mikkelvembye.github.io/AIscreenR/index.html)
 package.
 
 This document describes step-by-step the validation of `AIscreenR` in
