@@ -34,16 +34,6 @@
   - [Stability assessment 1](#stability-assessment-1)
 - [References](#references)
 
-<<<<<<< HEAD
-**Prepared by**: Jose F. Meneses-Echávez. **Collaborators**: Rafael
-Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei,
-Kjersti Rydland **Department**: Department of Infectious Disease Control
-and Vaccines, Norwegian Institute of Public Health, Oslo, Norway
-**Contact**: jose.meneses@fhi.no **Date**: 07.05.2026
-=======
----
->>>>>>> HZV_readme
-
 # Key summary
 
 This proof of concept evaluates the performance of an AI-assisted
