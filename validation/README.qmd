@@ -86,7 +86,7 @@ The first prospective validation case is `influenza` vaccines, which is presente
 :::
 
 
-# Influenza vaccines {#influenza-vaccines}
+# Influenza vaccines {#influenza-vaccines} 💉
 
 The validation methods are presented separately for the two main categories in LEVAK: a) vaccine effectiveness and safety, and b) burden of disease and risk groups.
 
@@ -534,12 +534,12 @@ After detailed analysis of the previous screening results, the content experts a
 
 **Note** - The two `FN`s correspond to an scoping review [https://dx.doi.org/10.1016/j.vaccine.2026.128341](#0) and 2) a research letter without abstract (<https://dx.doi.org/10.1001/jama.2026.2173>)
 
-## Burden of disease and risk groups
+## Burden of disease and risk groups 🫂
 
 This validation repository is **being updated** 😉. We'd appreciate hearing from you! For feedback and queries, please contact `Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
 
 
-# COVID-19 vaccines
+# COVID-19 vaccines 💉
 
 This validation repository is **being updated** 😉. We'd appreciate hearing from you! For feedback and queries, please contact `Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
 
@@ -547,11 +547,11 @@ This validation repository is **being updated** 😉. We'd appreciate hearing fr
 
 **Note** - The content experts have already completed manual screening. Prospective validation is planned during mid-December.
 
-## Burden of disease and risk groups
+## Burden of disease and risk groups 🫂
 
 **Note** - The search strategies are being prepared by the information specialist.
 
-# Pneumococcal vaccines
+# Pneumococcal vaccines 💉
 
 ::: {.callout-important}
 This text is being updated 🙏
@@ -709,11 +709,11 @@ Performance metrics
 | F2 score | 78.0% | A recall-weighted summary of performance. The high value reflects the very high recall, together with a moderate precision. |
 
 
-## Burden of disease and risk groups
+## Burden of disease and risk groups 🫂
 
 **Note** Brita Winje and Jacob Berild are screening manually for this category. Expected completion date is mid-December 2026. 
 
-# Attitudes toward vaccination & vaccine coverage
+# Attitudes toward vaccination & vaccine coverage 🤔
 
 As reported in our [LEVAK protocol](https://osf.io/pmut5/overview), this evidence pillar consist of two categories: a) Attitudes toward vaccination b) Interventions to increase vaccine coverage/uptake
 

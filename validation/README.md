@@ -4,7 +4,8 @@ Jose F. Meneses-Echavez
 
 - [Background](#background)
 - [Objective](#objective)
-- [Influenza vaccines](#influenza-vaccines)
+- [Influenza vaccines {#influenza-vaccines}
+  💉](#influenza-vaccines-influenza-vaccines-syringe)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety)
     - [First evaluation 1️⃣](#first-evaluation-one)
@@ -17,20 +18,20 @@ Jose F. Meneses-Echavez
     - [Second evaluation 2️⃣](#second-evaluation-two)
     - [Third evaluation 3️⃣](#third-evaluation-three)
     - [Performance Metrics](#performance-metrics)
-  - [Burden of disease and risk
-    groups](#burden-of-disease-and-risk-groups)
-- [COVID-19 vaccines](#covid-19-vaccines)
+  - [Burden of disease and risk groups
+    🫂](#burden-of-disease-and-risk-groups-people_hugging)
+- [COVID-19 vaccines 💉](#covid-19-vaccines-syringe)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety-1)
-  - [Burden of disease and risk
-    groups](#burden-of-disease-and-risk-groups-1)
-- [Pneumococcal vaccines](#pneumococcal-vaccines)
+  - [Burden of disease and risk groups
+    🫂](#burden-of-disease-and-risk-groups-people_hugging-1)
+- [Pneumococcal vaccines 💉](#pneumococcal-vaccines-syringe)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety-2)
-  - [Burden of disease and risk
-    groups](#burden-of-disease-and-risk-groups-2)
-- [Attitudes toward vaccination & vaccine
-  coverage](#attitudes-toward-vaccination--vaccine-coverage)
+  - [Burden of disease and risk groups
+    🫂](#burden-of-disease-and-risk-groups-people_hugging-2)
+- [Attitudes toward vaccination & vaccine coverage
+  🤔](#attitudes-toward-vaccination--vaccine-coverage-thinking)
   - [Evidence synthesis on both attitudes toward vaccination &
     interventions to increase vaccine
     coverage/uptake](#evidence-synthesis-on-both-attitudes-toward-vaccination--interventions-to-increase-vaccine-coverageuptake)
@@ -101,7 +102,7 @@ comparative benchmark.
 > is presented in detail. The other validation cases are presented in a
 > more concise manner to enhance readability.
 
-# Influenza vaccines
+# Influenza vaccines {#influenza-vaccines} 💉
 
 The validation methods are presented separately for the two main
 categories in LEVAK: a) vaccine effectiveness and safety, and b) burden
@@ -350,13 +351,13 @@ comparing against the previous two evaluations above.
 [https://dx.doi.org/10.1016/j.vaccine.2026.128341](#0) and 2) a research
 letter without abstract (<https://dx.doi.org/10.1001/jama.2026.2173>)
 
-## Burden of disease and risk groups
+## Burden of disease and risk groups 🫂
 
 This validation repository is **being updated** 😉. We’d appreciate
 hearing from you! For feedback and queries, please contact
 `Jose F. Meneses-Echavez` at jose.meneses@fhi.no.
 
-# COVID-19 vaccines
+# COVID-19 vaccines 💉
 
 This validation repository is **being updated** 😉. We’d appreciate
 hearing from you! For feedback and queries, please contact
@@ -367,12 +368,12 @@ hearing from you! For feedback and queries, please contact
 **Note** - The content experts have already completed manual screening.
 Prospective validation is planned during mid-December.
 
-## Burden of disease and risk groups
+## Burden of disease and risk groups 🫂
 
 **Note** - The search strategies are being prepared by the information
 specialist.
 
-# Pneumococcal vaccines
+# Pneumococcal vaccines 💉
 
 > [!IMPORTANT]
 >
@@ -503,12 +504,12 @@ Performance metrics
 | NPV | 99.5% | Of the 189 studies excluded by `AIscreenR`, 188 were truly irrelevant. Only 0.5% (the 1 False Negative) was a relevant study wrongly excluded. |
 | F2 score | 78.0% | A recall-weighted summary of performance. The high value reflects the very high recall, together with a moderate precision. |
 
-## Burden of disease and risk groups
+## Burden of disease and risk groups 🫂
 
 **Note** Brita Winje and Jacob Berild are screening manually for this
 category. Expected completion date is mid-December 2026.
 
-# Attitudes toward vaccination & vaccine coverage
+# Attitudes toward vaccination & vaccine coverage 🤔
 
 As reported in our [LEVAK protocol](https://osf.io/pmut5/overview), this
 evidence pillar consist of two categories: a) Attitudes toward
