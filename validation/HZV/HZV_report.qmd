@@ -66,7 +66,7 @@ Our underlying intention with this proof-of-concept evaluation was to better und
 
 As detailed in the full HZV report ([Heen et al., 2026](#references)), an experienced librarian searched in electronic databases by an experienced librarian. Pairs of researchers manually and independently screened the studies and resolved disagreements on inclusion via consensus. The final list of included and excluded studies was provided by the HZV project leader (Eli Heen) in a RIS file. The following sections of the document outline the data cleaning and preparation, as well as the `AIscreenR` pipeline used to execute the screening.
 
-We prepared a confusion matrix to display the performance of `AIscreenR` compared to the final screening decisions from the HZV report ([Heen et al., 2026](#references)). This confusion matrix helps us in ([Ghosh et al., 2022](#references)):
+**Step 1**. We prepare a `confusion matrix` to display the performance of `AIscreenR` compared to the final screening decisions from the HZV report ([Heen et al., 2026](#references)). A confusion matrix helps us in ([Ghosh et al., 2022](#references)):
 
 - Error Analysis: Identifying misclassification patterns.
 
@@ -76,23 +76,57 @@ We prepared a confusion matrix to display the performance of `AIscreenR` compare
 
 - Fine-tuning: Evaluating how the LLMs respond to different prompting approaches.
 
-The confusion matrix visualizes the following performance metrics:
+The `confusion matrix` visualizes the following performance metrics:
 
-• True Positives (TP): The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
+• **True Positives (TP)**: The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
 
-• True Negatives (TN): The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
+• **True Negatives (TN)**: The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
 
-• False Positives (FP): References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
+• **False Positives (FP)**: References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
 
-• False Negatives (FN): References incorrectly excluded by `AIscreenR` (Type II errors).
+• **False Negatives (FN)**: References incorrectly excluded by `AIscreenR` (Type II errors).
 
-True negatives (TN) are important for reducing workload, as they represent the number of references that a review team can avoid screening by using `AIscreenR`. In contrast, false negatives (FN) represent the relevant references that would have been missed without human verification.
+Note that **TN** are important for reducing workload, as they represent the number of references that a review team can avoid screening by using `AIscreenR`. In contrast, **FN** represent the relevant references that would have been missed without human verification.
 
-Based on the confusion matrix, we then calculated the following metrics:
+**Step 2**. We follow guidance from [@vembye2025] and [@SYRIANI2024101287] to report the following performance metrics:
+
+INCLUSIONS!
 
 • **Recall** (Sensitivity, also known as true positive rate): The proportion of truly relevant studies correctly included by `AIscreenR`. Recall is the most critical metric; a target of \>90% ensures that study selection in LEVAK is safe and does not miss critical new evidence.
 
+$Rec = \frac{TP}{TP + FN}$
+
+• **Precision** \[insert definition\]
+
+$Prec = \frac{TP}{TP + FP}$
+
+EXCLUSIONS!
+
 • **Specificity** (true negative rate): The proportion of truly irrelevant studies correctly excluded by `AIscreenR`. High specificity help researchers stay focused on relevant studies. If specificity is low, researchers will have to manually screen too many irrelevant papers (False Positives).
+
+$Spec = \frac{TN}{TN + FP}$
+
+**Negative predictive value (NPV).** NPV is the proportion of studies excluded by the classifier that were truly irrelevant. It measures how reliably the tool excludes only the articles that should be excluded, and is the counterpart of precision for the negative class. A low NPV means that relevant studies are being lost among the excluded records.
+
+$$ NPV = \frac{TN}{TN + FN} $$
+
+### Evaluation metrics
+
+Classifier performance was assessed against the human reference decisions using a confusion matrix, where TP, FP, TN and FN denote true positives, false positives, true negatives and false negatives, respectively. Here, "positive" refers to a study that should be included.
+
+**F2 score.** The F1 score is the usual compact summary of precision and recall, but it weights both equally. In a screening setting the classifier must avoid excluding studies that should have been included, so recall must be as high as possible. Following Chawla et al. \[14\], we treat a false negative as twice as costly as a false positive. The F2 score reflects this asymmetry by giving recall greater weight than precision, which makes it better suited to this problem.
+
+$$
+F_2 = 5 \cdot \frac{Prec \cdot Rec}{4 \cdot Prec + Rec}
+$$ {#eq-f2}
+
+where $Prec = \frac{TP}{TP + FP}$ and $Rec = \frac{TP}{TP + FN}$.
+
+**Matthews correlation coefficient (MCC).** MCC captures how well the classifier labels both included and excluded articles correctly, because it uses all four cells of the confusion matrix. It is often used as the single metric for imbalanced data \[6, 15\], since it gives a more realistic estimate of binary classifier performance in such cases than, for example, the commonly used AUC \[34\]. We report the normalized MCC so that values fall on a 0 to 1 scale, where 0.5 corresponds to chance-level performance and values below 0.5 indicate performance worse than random.
+
+$$
+MCC = \frac{TP \cdot TN - FP \cdot FN}{2 \cdot \sqrt{(TP + FP)(TP + FN)(TN + FP)(TN + FN)}} + 0.5
+$$ {#eq-mcc}
 
 ## Data requirements
 
