@@ -1,10 +1,5 @@
 # AIscreenR as a second screener in LEVAK: proof of concept using a health technology assessment of herpes zoster vaccination
 
-> **Prepared by:** Jose F. Meneses-Echávez  
-> **Collaborators:** Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland  
-> **Affiliation:** Department of Infectious Disease Control and Vaccines, Norwegian Institute of Public Health, Oslo, Norway  
-> **Contact:** jose.meneses@fhi.no  
-> **Date:** 07.05.2026 [Continuously updated]
 
 - [Key summary](#key-summary)
 - [Background](#background)
@@ -34,6 +29,12 @@
   - [Stability assessment 1](#stability-assessment-1)
 - [References](#references)
 
+**Prepared by**: Jose F. Meneses-Echávez. **Collaborators**: Rafael
+Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei,
+Kjersti Rydland **Department**: Department of Infectious Disease Control
+and Vaccines, Norwegian Institute of Public Health, Oslo, Norway
+**Contact**: jose.meneses@fhi.no **Date**: 07.05.2026
+
 # Key summary
 
 This proof of concept evaluates the performance of an AI-assisted
@@ -41,19 +42,28 @@ workflow for literature selection within the living evidence map for the
 Adult Vaccination Program in Norway, referred to as LEVAK (in Norwegian,
 *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an
 interactive living evidence hub covering the three vaccines included in
-the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
+the national program: `COVID-19`, `influenza`, and `pneumococcal`
+vaccines alongside research on `public attitudes toward vaccination`,
+`information disorders`, and interventions to
+`increase uptake/coverage`.
 
 We evaluated the performance `AIscreenR` for title and abstract
 screening, using a health technology assessment (HTA) of herpes zoster
 vaccination (HZV) as a benchmark ([Heen et al., 2026](#references)).
-Researchers at the Norwegian Institute of Public Health conducted the original
-manual screening of 11,445 titles and abstracts. Their screening decisions
-serve as the reference standard.
+Researchers at the Norwegian Institute of Public Health conducted the
+original manual screening of 11,445 titles and abstracts. Their
+screening decisions serve as the reference standard.
 
-We prepared the reference library and developed prompts based on the selection criteria used in the HTA. We present a confusion matrix and report performance metrics, including accuracy and workload savings.
+We prepared the reference library and developed prompts based on the
+selection criteria used in the HTA. We present a confusion matrix and
+report performance metrics, including accuracy and workload savings.
 
 The screening results presented in this report are the product of an
-iterative process. An initial screening `HZV Screening 1` was conducted using a first draft of the prompt with GPT-4o-mini. After inspecting the false negatives, an optimized prompt was deployed in both GPT-4o-mini and GPT-5-mini to compare their performance. Based on the results of this iteration, we then conducted `HZV Screening 2` using both models.
+iterative process. An initial screening `HZV Screening 1` was conducted
+using a first draft of the prompt with GPT-4o-mini. After inspecting the
+false negatives, an optimized prompt was deployed in both GPT-4o-mini
+and GPT-5-mini to compare their performance. Based on the results of
+this iteration, we then conducted `HZV Screening 2` using both models.
 
 The best screening performance was obtained using GPT-5-mini with the
 optimized prompt, as follows:
@@ -61,26 +71,34 @@ optimized prompt, as follows:
 **Key findings**
 
 `AIscreenR` correctly identified 87% of the references included by the
-HZV team ⭐ This performance exceeds the 75% threshold recommended in the
-literature for implementation within evidence synthesis workflows
+HZV team ⭐ This performance exceeds the 75% threshold recommended in
+the literature for implementation within evidence synthesis workflows
 ([Vembye et al., 2025](#references)).
 
 `AIscreenR` reduced the screening workload by nearly 82% ⭐ It safely
-identified and removed 9,337 references that had also been excluded by the HZV team.
+identified and removed 9,337 references that had also been excluded by
+the HZV team.
 
 The LLMs tend to be over-inclusive, which allows us to safely
 double-check the data. `AIscreenR` included 1,972 references (17%) that
-were excluded by the HZV team. Therefore, the HZV team
-would have only needed to screen 2,079 out of the 11,445 total
-references to identify the 123 included studies ⌛
+were excluded by the HZV team. Therefore, the HZV team would have only
+needed to screen 2,079 out of the 11,445 total references to identify
+the 123 included studies ⌛
 
 **Conclusion**
 
-`AIscreenR` performed above recommended standards and did not miss any relevant references that were included by our colleagues. These findings translated into significant workload savings. The tool is promising for effectively and safely prioritizing references during literature selection workflows. Optimizing the prompts by discussing the false negatives together with the team is crucial.
-Further more generalizable validation studies will help us better understand the potential of `AIscreenR` in prioritizing vaccine research.
+`AIscreenR` performed above recommended standards and did not miss any
+relevant references that were included by our colleagues. These findings
+translated into significant workload savings. The tool is promising for
+effectively and safely prioritizing references during literature
+selection workflows. Optimizing the prompts by discussing the false
+negatives together with the team is crucial. Further more generalizable
+validation studies will help us better understand the potential of
+`AIscreenR` in prioritizing vaccine research.
 
-> [!TIP]
-> We are currently analyzing the stability of this screening workflow in the entire dataset [Date: Dec 06, 2026]. The results will be posted over the next days 📊
+> \[!TIP\] We are currently analyzing the stability of this screening
+> workflow in the entire dataset \[Date: Dec 06, 2026\]. The results
+> will be posted over the next days 📊
 
 # Background
 
@@ -678,13 +696,8 @@ no longer needs to screen manually because `AIscreenR` correctly
 excluded. This metric directly reflects the time and resource reduction
 achieved by implementing `AIscreenR`.
 
-<a href="#tbl-keymetrics" class="quarto-xref">Table 3</a> presents the
-key performance metrics of `AIscreenR` in screening the studies compared
-to the HZV team.
-
-<div id="tbl-keymetrics">
-
-Table 3: Key performance metrics in screening of AIscreenR vs HZV team
+**?@tbl-keymetrics** presents the key performance metrics of `AIscreenR`
+in screening the studies compared to the HZV team.
 
 | Performance metric | Value | Interpretation |
 |----|----|----|
@@ -693,7 +706,7 @@ Table 3: Key performance metrics in screening of AIscreenR vs HZV team
 | Specificity | 89.9% | The ability of `AIscreenR` to correctly identify and discard irrelevant studies. A 90% specificity is excellent for significantly narrowing down a large library. |
 | Workload savings | 89.4% | The “Efficiency Gain.” It measures the percentage of the total library that the HZV team was able to skip screening entirely thanks to `AIscreenR.` |
 
-</div>
+Key performance metrics in screening of AIscreenR vs HZV team
 
 **Note**: The LEVAK team will soon add the results of the screening
 performance analysis from the screen_analyzer function in `AIscreenR`.
@@ -969,11 +982,11 @@ View(HZV_confusion2_final)
 The evaluation of the **HZV screening 2 using** **gpt-4o-mini** (n =
 11,445 references from the searches) is shown in
 <a href="#tbl-confusion-matrix2_gpt4omini"
-class="quarto-xref">Table 4</a>.
+class="quarto-xref">Table 3</a>.
 
 <div id="tbl-confusion-matrix2_gpt4omini">
 
-Table 4: Confusion matrix AIscreenR vs HZV team - optimised prompt using
+Table 3: Confusion matrix AIscreenR vs HZV team - optimised prompt using
 gpt-4o-mini
 
 <div class="cell-output-display">
@@ -1008,7 +1021,7 @@ Interpreting the results of **HZV screening 2 using gpt4-o-mini**:
 ### Key performance metrics
 
 We estimate the accuracy and the recall of the optimised screening
-<a href="#tbl-keymetricstuned" class="quarto-xref">Table 5</a>.
+**?@tbl-keymetricstuned**.
 
 ``` r
 HZV_analysis2<- screen_analyzer(HZV_screening2, human_decision = human_code, key_result = FALSE)
@@ -1018,11 +1031,6 @@ saveRDS(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.rds")
 writexl::write_xlsx(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.xlsx")
 ```
 
-<div id="tbl-keymetricstuned">
-
-Table 5: Key performance metrics in screening of AIscreenR vs HZV team:
-HZV screening 2 using gpt4-o-mini
-
 | Performance metric | Value | Interpretation |
 |----|----|----|
 | Recall (Sensitivity) | 78% | `AIscreenR` correctly identifies 78% of actually included references. |
@@ -1030,7 +1038,8 @@ HZV screening 2 using gpt4-o-mini
 | Specificity | 89% | `AIscreenR` correctly identifies 89% of actually excluded references. |
 | Workload savings | 89% | The HZV team would have skipped the manual screening of 10,038 references (89%) by using `AIscreenR`. |
 
-</div>
+Key performance metrics in screening of AIscreenR vs HZV team: HZV
+screening 2 using gpt4-o-mini
 
 ## Full screening using gpt-5-mini
 
@@ -1106,11 +1115,11 @@ View(HZV_confusion2_gpt5_final)
 3.  Plotting the confusion matrix
 
 The evaluation of the **HZV screening using gpt-5-mini** is shown in
-<a href="#tbl-HZV_confusion2_gpt5" class="quarto-xref">Table 6</a>.
+<a href="#tbl-HZV_confusion2_gpt5" class="quarto-xref">Table 4</a>.
 
 <div id="tbl-HZV_confusion2_gpt5">
 
-Table 6: Confusion matrix AIscreenR vs HZV team - optimised prompt using
+Table 4: Confusion matrix AIscreenR vs HZV team - optimised prompt using
 gpt-5-mini
 
 <div class="cell-output-display">
@@ -1170,9 +1179,9 @@ screening using gpt-5-mini.
 
 The comparison of GPT-4o mini and GPT-5 mini using the fine-tuned prompt
 in both models revealed higher recall for GPT-5 mini (87%) compared with
-GPT-4o mini (78%), whereas specificity was slightly higher for GPT-4o
-mini (89%) than for GPT-5 mini (83%). This also translated into greater
-workload savings with GPT-4o mini (89% vs. 82% with GPT-5 mini).
+GPT-4o mini (78%)get , whereas specificity was slightly higher for
+GPT-4o mini (89%) than for GPT-5 mini (83%). This also translated into
+greater workload savings with GPT-4o mini (89% vs. 82% with GPT-5 mini).
 
 This proof of concept suggests that LLMs can be safely used to
 prioritize relevant studies during title and abstract screening of HZV
