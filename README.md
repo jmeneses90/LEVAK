@@ -22,7 +22,7 @@ LEVAK is a living evidence map on vaccine research developed by the Department o
 
 ## LEVAK at a glance
 
-This repository presents the development of a living evidence map for the Adult Immunisation in Norway, referred to as `LEVAK`. This will be a continually updated, interactive evidence map for the three vaccines in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
+This repository presents the development of a living evidence map for the Adult Immunisation Program in Norway, referred to as `LEVAK`. This will be a continually updated, interactive evidence map for the three vaccines in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
 
 LEVAK is co-developed with content experts who bring experience in vaccine research and evidence-driven policymaking. They collaborate with evidence synthesists and librarians to prioritize research questions and develop search strategies. The searches are peer-reviewed before being executed in MEDLINE and Embase for primary studies and supplemented with searches for systematic reviews in Epistemonikos and the Cochrane Database of Systematic Reviews.
 
@@ -43,7 +43,7 @@ This repository presents two main sections:
 
 3️⃣ The [living_updates](https://github.com/jmeneses90/LEVAK/tree/main/living_updates) hubs will show all the data in the corresponding updates of all the evidence categories. Visitors will find searches, prompts, databases, scripts, and results.
 
-We plan to present another folder 🗂️ to present the briefs and reports derived from the updates. This will be updated after consolidation of LEVAK's own website.
+We plan to include another folder 🗂️ to communicate the briefs and reports derived from the updates. This will be updated after consolidation of LEVAK's own website.
 
 ## Registration 🪪
 Preliminary versions of the LEVAK protocol are available in the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. This GitHub repository helps us keep the code and metadata accessible and updated. 
@@ -62,7 +62,7 @@ LEVAK will also facilitate collaboration between the institute and other interes
 
 <img src="images\Figure_1_workflow.png" alt="LEVAK Framework" width="650"/>
 
-**What will you find in LEVAK?**: These are the topics covered by LEVAK:
+**What will you find in LEVAK?** These are the topics covered by LEVAK:
 
 1. Three vaccines in the Adult Immunisation Program in Norway: `COVID-19`, `influenza`, and `pneumococcal` vaccines.
 2. Research on `public attitudes toward vaccination` (e.g., trust and hesitancy), `information disorders`, and interventions to `increase uptake`.
@@ -75,13 +75,17 @@ For details about the definitions of these categories, visit the [LEVAK protocol
 
 **Research prioritization**: The living approach in LEVAK begins with the prioritization of research questions in collaboration with content experts. First, the LEVAK team identified recently published systematic reviews on similar topics to draft research questions using the PICO (Population, Intervention, Comparison, Outcome) framework. These drafts were then refined during in-person meetings with the content experts, taking into account existing vaccine recommendations and risk groups already defined within the Norwegian VVP.
 
-**Literature searchers**: Information specialist (Ingvild Kirkehei) conducted systematic literature searches in `MEDLINE` and `Embase` for primary studies and supplemented these with searches for systematic reviews in `Epistemonikos` and the `Cochrane Database of Systematic Reviews`. The search strategies, limitations, and search terms were discussed with the other LEVAK team members, who have also reviewed test searches where necessary. The content experts who contributed to the prioritization of research questions provided feedback to further refine the searches.
+**Literature searchers**: Information specialist (Ingvild Kirkehei) conducted systematic literature searches in `MEDLINE` and `Embase` for primary studies and supplemented these with searches for systematic reviews in `Epistemonikos` and the `Cochrane Database of Systematic Reviews`. The content experts who contributed to the prioritization of research questions provided feedback to further refine the searches.
 
-The searches incorporate index terms and free-text words (in the title and abstract) and were restricted to defined publication periods. All searches were peer-reviewed by another librarian at NIPH. An overview of the searches is provided in the [LEVAK protocol](https://osf.io/pmut5/overview) [Searches conducted during Nov-Dec 2026 are being uploaded]. We will publish all the search strategies in this LEVAK repository.
+The searches incorporate index terms and free-text words (in the title and abstract) and were restricted to defined publication periods. All searches were peer-reviewed by another librarian at NIPH. An overview of the searches is provided in the [LEVAK protocol](https://osf.io/pmut5/overview) [Searches conducted during Nov-Dec 2026 are being uploaded]. This repository will contain all the search strategies.
 
-**Selection criteria**: This is an overview of the inclusion criteria in LEVAK. Visit our [LEVAK protocol](https://osf.io/pmut5/overview) for further details.
+**Selection criteria**: The following is an overview of the inclusion criteria in LEVAK. Visit our [LEVAK protocol](https://osf.io/pmut5/overview) for further details.
 
 <img src="images\Figure_3_PICO.png" alt="LEVAK Framework" width="650"/>
+
+**Study designs included in LEVAK** 📜 The evidence types in LEVAK are classified into two overarching dimensions: primary research and secondary research. This classification applies to every evidence pillar and category.
+
+<img src="images\Figure_4_studydesign.png" alt="LEVAK Framework" width="650"/>
 
 **Study selection**: The resulting deduplicated file is used for study selection in the AI-supported screening tool, [AIscreenR](https://mikkelvembye.github.io/AIScreenR/). Before formal deployment for each evidence category in LEVAK, our team develops specific prompts together with the content experts to validate the performance of `AIscreenR` for study selection.
 
@@ -92,7 +96,7 @@ The studies included by `AIscreenR` are then archived in the digital dashboard. 
 ## LEVAK status
 
 **Completed activities** ✅
-- [x] Prepared and prioritized all **research questions** in collaboration with content experts in the different evidence categories ❓
+- [x] Prepared and prioritized all **research questions** in collaboration with content experts in the different evidence categories.
 - [x] A first draft of the research protocol is publicly available at the [LEVAK site](https://osf.io/pmut5/overview) in Open Science Framework. No major changes will be introduced.
 - [x] Prospective validation of the screening process for the `effect & safety` category for the three vaccines. Visit the [validation](https://github.com/jmeneses90/LEVAK/tree/main/validation) hub for further details.
 
