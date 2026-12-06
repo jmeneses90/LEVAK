@@ -7,15 +7,15 @@ Jose F. Meneses-Echavez
 - [Influenza vaccines](#influenza-vaccines)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety)
-    - [First evaluation](#first-evaluation)
+    - [First evaluation 1️⃣](#first-evaluation-one)
   - [Importing the dataset](#importing-the-dataset)
   - [Prompt](#prompt)
   - [Running the screening](#running-the-screening)
   - [Analysis](#analysis)
     - [Performance metrics (validation
       1)](#performance-metrics-validation-1)
-    - [Second evaluation](#second-evaluation)
-    - [Third evaluation](#third-evaluation)
+    - [Second evaluation 2️⃣](#second-evaluation-two)
+    - [Third evaluation 3️⃣](#third-evaluation-three)
     - [Performance Metrics](#performance-metrics)
   - [Burden of disease and risk
     groups](#burden-of-disease-and-risk-groups)
@@ -109,7 +109,7 @@ of disease and risk groups.
 
 ## Vaccine effectiveness and safety
 
-### First evaluation
+### First evaluation 1️⃣
 
 The literature searches yielded a total of 5451 unique references:
 
@@ -235,7 +235,7 @@ screenings.
 The LEVAK team used the insights from this false negative analysis to
 refine the prompt and put it to the test in a second round of screening.
 
-### Second evaluation
+### Second evaluation 2️⃣
 
 The content experts (human_coders) independently read the remaining
 `234 references` from 2026. We used the same methodological approach as
@@ -291,7 +291,7 @@ screening process.
   correctly excluded 76% of the studies that were excluded by human
   reviewers.
 
-### Third evaluation
+### Third evaluation 3️⃣
 
 After detailed analysis of the previous screening results, the content
 experts add *Immunogenicity* into the prompt. We test the results
