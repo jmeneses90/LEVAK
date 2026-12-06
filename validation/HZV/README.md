@@ -3,7 +3,7 @@
 
 - [Summary](#summary)
 - [Background](#background)
-  - [AIscreenR](#aiscreenr)
+  - [AIscreenR 🤖](#aiscreenr-robot)
 - [Objective](#objective)
 - [Methods](#methods)
   - [Data requirements](#data-requirements)
@@ -106,7 +106,7 @@ validation studies will help us better understand the potential of
 
 # Background
 
-## AIscreenR
+## AIscreenR 🤖
 
 `AIscreenR` ([Vembye et al., 2025](#references)) is an R package
 designed to streamline the title and abstract screening phase of
@@ -179,18 +179,12 @@ In **step 1** we prepare a `confusion matrix`, which according to
 
 The `confusion matrix` visualizes the following performance metrics:
 
-• **True Positives (TP)**: The number of references correctly included
-by `AIscreenR` (i.e., references also included by the HZV team).
-
-• **True Negatives (TN)**: The number of references correctly excluded
-by `AIscreenR` (i.e., references also excluded by the HZV team).
-
-• **False Positives (FP)**: References incorrectly included by
-`AIscreenR` (Type I errors), meaning references included by `AIscreenR`
-but excluded by the HZV team.
-
-• **False Negatives (FN)**: References incorrectly excluded by
-`AIscreenR` (Type II errors).
+| Performance metrics | Interpretation |
+|----|----|
+| **True Positives (TP)** | The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team). |
+| **True Negatives (TN)** | The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team). |
+| **False Positives (FP)** | The number of references incorrectly included by `AIscreenR` (Type I errors). |
+| **False Negatives (FN)** | The number of references incorrectly excluded by `AIscreenR` (Type II errors). |
 
 > [!NOTE]
 >

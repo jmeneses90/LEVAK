@@ -53,7 +53,7 @@ We are currently analyzing the stability of this screening workflow in the entir
 
 # Background
 
-## AIscreenR
+## AIscreenR 🤖
 
 `AIscreenR` ([Vembye et al., 2025](#references)) is an R package designed to streamline the title and abstract screening phase of evidence synthesis by deploying Large Language Models (LLMs) through the [OpenAI API](https://openai.com/nb-NO/api/). `AIscreenR` provides a communication interface between researchers and large language models (LLMs). Researchers instruct the LLM to assess the eligibility of a study by using a prompt that mirrors the selection criteria. It is most commonly used to reduce the immense manual workload of evidence synthesis, particularly by serving as an efficient "second reviewer" that can accurately identify and remove irrelevant studies ([Vembye et al., 2025](#references)).
 
@@ -89,13 +89,12 @@ In **step 1** we prepare a `confusion matrix`, which according to [@Ghosh2022a] 
 
 The `confusion matrix` visualizes the following performance metrics:
 
-• **True Positives (TP)**: The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).
-
-• **True Negatives (TN)**: The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).
-
-• **False Positives (FP)**: References incorrectly included by `AIscreenR` (Type I errors), meaning references included by `AIscreenR` but excluded by the HZV team.
-
-• **False Negatives (FN)**: References incorrectly excluded by `AIscreenR` (Type II errors).
+| Performance metrics | Interpretation |
+|---------------------|--------------------|
+| **True Positives (TP)** | The number of references correctly included by `AIscreenR` (i.e., references also included by the HZV team).|
+| **True Negatives (TN)** | The number of references correctly excluded by `AIscreenR` (i.e., references also excluded by the HZV team).|
+| **False Positives (FP)** | The number of references incorrectly included by `AIscreenR` (Type I errors).|
+| **False Negatives (FN)** | The number of references incorrectly excluded by `AIscreenR` (Type II errors).|
 
 
 ::: {.callout-note}
