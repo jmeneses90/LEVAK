@@ -32,9 +32,13 @@ Previous text: (@HZV_FHI2026) - ([Heen et al., 2026](#references)).
 
 Vembye (@vembye2025) - otro ejemplo (@Gartlehner2026).
 
+<<<<<<< HEAD
 insertando directamente con el arroa sin parentesis @ghosh2022a
 
 ahora con el parentesis @ghosh2022a
+=======
+insertandolo [Ghosh 2022](#references)
+>>>>>>> adf999e16a3c1f6666e80d7f526f71710d5fec47
 
 ------------------------------------------------------------------------
 
