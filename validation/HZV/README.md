@@ -11,6 +11,7 @@
   - [HZV use case](#hzv-use-case)
   - [AIscreenR workflow](#aiscreenr-workflow)
 - [HZV screening 1](#hzv-screening-1)
+  - [HZV screening 1](#hzv-screening-1-1)
 - [Results (HZV screening 1)](#results-hzv-screening-1)
   - [Analyzing the results](#analyzing-the-results)
 - [Conclusions (HZV screening 1)](#conclusions-hzv-screening-1)
@@ -405,6 +406,11 @@ select the new “`Custom RIS Export`” style, rather than the default
 “RefMan (RIS) Export, to ensure the `U1` field is included in the final
 file.
 
+> [!NOTE]
+>
+> You do not need to conduct the previous steps if your reference
+> database already includes the `human_code` variable 🙂
+
 ### Adjustment to references (optional)
 
 We restricted the database to the variables required by `AIscreenR`: ID,
@@ -464,7 +470,7 @@ get_api_key() # To check the API Key was saved successfully.
 
 ### Importing the dataset
 
-To import references for `AIscreenR`, we used the `synthesisr` or
+To import references for `AIscreenR`, we use the `synthesisr` or
 `revtools` packages to convert standard bibliographic files (e.g., .ris,
 .bib, or .txt) into an R-compatible data frame. The process begins by
 reading the raw file into R, which generates a table where each row
@@ -477,8 +483,8 @@ HZV_references<-read_excel("validation/HZV/data/HZV_References.xlsx")
 # This is the main file from the search results and coded with the screening decision from the  human reviewers (content experts).
 
 # In case you want to restrict the dataframe only to the variables required by AIscreenR: 
-# HZV_references <- HZV_references %>% 
-#   select(ID, human_code, title, abstract, studyid)
+HZV_references <- HZV_references %>% 
+  select(ID, human_code, title, abstract, studyid)
 
 # saving the file in the data folder
 saveRDS(HZV_references, "validation/HZV/data/HZV_references.rds")
@@ -494,6 +500,10 @@ sum(is.na(HZV_references$title)) # 0 - All the references have a title (No title
 
 ### Missing abstract check
 
+> [!WARNING]
+>
+> Missing abstracts affect the performance of `AIscreenR`.
+
 The abstract is the primary source of information used by the LLM to
 determine whether a study meets the inclusion criteria. `AIscreenR`,
 independent of the specific GPT model employed, tends to exclude
@@ -502,20 +512,22 @@ abstract is missing). Therefore, relevant studies without abstracts may
 result in False Negatives (i.e., relevant evidence is overlooked),
 leading to biased conclusions regarding the tool’s validation.
 
-The abstracts in the database show “No information” instead of “NA”. Use
-this code to standardize the missing values to “NA”:
+The abstracts in the database show `No information` instead of `NA`. Use
+the following code to standardize the missing values to `NA`:
 
 ``` r
 # Verify the "No information" items (missing abstracts).
-# sum(HZV_references$abstract == "No information", na.rm = TRUE) # 1616 abstracts are missing
+sum(HZV_references$abstract == "No information", na.rm = TRUE) # 1616 abstracts are missing
 
 # Convert "No information" to a real "NA".
-# HZV_references$abstract[HZV_references$abstract == "No information"] <- NA
+HZV_references$abstract[HZV_references$abstract == "No information"] <- NA
 ```
 
 We can check the number of missing abstracts now:
 
-    [1] 0
+``` r
+sum(is.na(HZV_references$abstract)) # check missing abstracts = 0 
+```
 
 Abstracts are missing for 1,616 references, representing 14% of the
 11,445 total entries in the EndNote library.
@@ -526,6 +538,15 @@ This is our first, exploratory screening.
 
 **Date**: 25/February/2026. Screening run by Jose Meneses from a local
 computer at NIPH in Oslo, Norway.
+
+------------------------------------------------------------------------
+
+## HZV screening 1
+
+> **Date:** 25 February 2026 \| **Operator:** Jose Meneses \|
+> **Environment:** Local workstation (NIPH, Oslo, Norway) **Purpose:**
+> Initial exploratory screening to evaluate baseline prompt performance
+> and threshold calibration.
 
 ### Prompt (HZV screening 1)
 
