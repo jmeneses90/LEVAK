@@ -14,8 +14,7 @@
 - [Results (HZV screening 1)](#results-hzv-screening-1)
   - [Analyzing the results](#analyzing-the-results)
 - [Conclusions (HZV screening 1)](#conclusions-hzv-screening-1)
-- [False Negative Analysis](#false-negative-analysis)
-  - [Select the False Negatives](#select-the-false-negatives)
+  - [False Negative Analysis](#false-negative-analysis)
   - [Prompt optimisation](#prompt-optimisation)
   - [False Negative analysis using
     GPT-5-mini](#false-negative-analysis-using-gpt-5-mini)
@@ -743,7 +742,7 @@ saveRDS(HZV_analysis, "validation/HZV/outputs/HZV_analysis.rds")
 writexl::write_xlsx(HZV_analysis, "validation/HZV/outputs/HZV_analysis.xlsx")
 ```
 
-#### Recall (Sensitivity)
+**Recall**
 
 Recall represents the proportion of truly relevant references that were
 correctly identified and included by `AIscreenR`. This is critical
@@ -751,7 +750,7 @@ metric as it measures the `AIscreenR`’s ability to find “all the needles
 in the haystack.” A high recall ensures that no relevant studies are
 missed during the screening process.
 
-#### Accuracy
+**Accuracy**
 
 Accuracy is the proportion of all decisions made by `AIscreenR` (both
 inclusions and exclusions) that were correct. While informative,
@@ -759,7 +758,7 @@ accuracy can sometimes be misleading in systematic reviews if the number
 of irrelevant papers vastly outweighs the relevant ones (class
 imbalance).
 
-#### Specificity
+**Specificity**
 
 Specificity measures the proportion of truly irrelevant references that
 were correctly excluded by `AIscreenR`. Unlike Recall that focuses on
@@ -767,7 +766,7 @@ finding what is relevant, Specificity focuses on accurately “clearing
 out” the noise. High specificity reduces the number of irrelevant
 references that researchers must manually double-check.
 
-#### Workload Savings
+**Workload Savings**
 
 Workload savings quantifies the efficiency gain provided by `AIscreenR`,
 expressed as the percentage of the total references that the review team
@@ -807,7 +806,7 @@ in screening the studies compared to the HZV team:
 - The HZV team could have safely excluded 90% of the total references by
   using `AIscreenR`.
 
-# False Negative Analysis
+## False Negative Analysis
 
 To address the low recall observed in the initial `AIscreenR` screening,
 we must analyze the False Negatives (FNs) to identify potential
@@ -817,7 +816,7 @@ improvements for the prompt. The FNs are those relevant studies that
 A refined prompt should, in theory, improve `AIscreenR`’s recall by
 providing the LLM with clearer inclusion and exclusion boundaries.
 
-## Select the False Negatives
+### Select the False Negatives
 
 The unit of analysis at this stage consists of all False Negatives
 identified in the screening confusion matrix. We must create a dedicated
