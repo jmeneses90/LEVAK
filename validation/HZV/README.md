@@ -241,6 +241,11 @@ $Spec = \frac{TN}{TN + FP}$
 
 $$ NPV = \frac{TN}{TN + FN} $$
 
+::: {.callout-important} Successful performance of \`AIscreenR\` in
+LEVAK should include as many relevant studies as possible (high recall),
+while keeping users focused with as few irrelevant studies as possible
+(high NPV). :::
+
 \> \[!TIP\]
 
 \> Successful performance of `AIscreenR` in LEVAK should include as many
