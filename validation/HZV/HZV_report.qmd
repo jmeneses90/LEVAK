@@ -870,7 +870,7 @@ The optimised prompt ('HZV_prompt2'), which improved screening performance durin
 
 The impact of the optimised prompt will be evaluated using both `GPT-4o-mini` and `GPT-5-mini`.
 
-## HZV screening 2 using `GPT-4o-mini`
+## HZV screening 2 using GPT-4o-mini
 
 Running the screening using the optimised prompt: **Date**: 27/February/2026. Screening run at NIPH in Oslo, Norway.
 
