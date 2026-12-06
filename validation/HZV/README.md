@@ -11,7 +11,6 @@
   - [HZV use case](#hzv-use-case)
   - [AIscreenR workflow](#aiscreenr-workflow)
 - [HZV screening 1](#hzv-screening-1)
-  - [HZV screening 1](#hzv-screening-1-1)
 - [Results (HZV screening 1)](#results-hzv-screening-1)
   - [Analyzing the results](#analyzing-the-results)
 - [Conclusions (HZV screening 1)](#conclusions-hzv-screening-1)
@@ -534,21 +533,12 @@ Abstracts are missing for 1,616 references, representing 14% of the
 
 # HZV screening 1
 
-This is our first, exploratory screening.
-
-**Date**: 25/February/2026. Screening run by Jose Meneses from a local
-computer at NIPH in Oslo, Norway.
-
-------------------------------------------------------------------------
-
-## HZV screening 1
-
 > **Date:** 25 February 2026 \| **Operator:** Jose Meneses \|
-> **Environment:** Local workstation (NIPH, Oslo, Norway) **Purpose:**
+> **Setting** Local workstation (NIPH, Oslo, Norway) \| **Purpose:**
 > Initial exploratory screening to evaluate baseline prompt performance
 > and threshold calibration.
 
-### Prompt (HZV screening 1)
+### Prompt
 
 The prompt is the set of instructions that the LLM follows to determine
 the relevance of each study. It must mirror the selection criteria and
@@ -664,10 +654,9 @@ excluded by `AIscreenR`, we can proceed to the analysis.
 relevant references for the review question and excluding irrelevant
 ones. There are two primary entries: the binary inclusion/exclusion
 decisions made by the HZV team (human reviewers) and those made by
-`AIscreenR`. This comparison results in a 2x2 table, which we refer to
-as a ‘Confusion Matrix’ ([Ghosh et al., 2022](#references)).
+`AIscreenR`.
 
-### Confusion matrix
+**Confusion matrix**
 
 To prepare the key metrics for the confusion matrix, we retrieve the raw
 data (the distribution of decisions made by both `AIscreenR` and
@@ -786,8 +775,8 @@ no longer needs to screen manually because `AIscreenR` correctly
 excluded. This metric directly reflects the time and resource reduction
 achieved by implementing `AIscreenR`.
 
-**?@tbl-keymetrics** presents the key performance metrics of `AIscreenR`
-in screening the studies compared to the HZV team.
+The following table presents the key performance metrics of `AIscreenR`
+in screening the studies compared to the HZV team:
 
 | Performance metric | Value | Interpretation |
 |----|----|----|
@@ -796,10 +785,10 @@ in screening the studies compared to the HZV team.
 | Specificity | 89.9% | The ability of `AIscreenR` to correctly identify and discard irrelevant studies. A 90% specificity is excellent for significantly narrowing down a large library. |
 | Workload savings | 89.4% | The “Efficiency Gain.” It measures the percentage of the total library that the HZV team was able to skip screening entirely thanks to `AIscreenR.` |
 
-Key performance metrics in screening of AIscreenR vs HZV team
-
-**Note**: The LEVAK team will soon add the results of the screening
-performance analysis from the screen_analyzer function in `AIscreenR`.
+> [!IMPORTANT]
+>
+> The LEVAK team will soon add the results of the screening performance
+> analysis from the screen_analyzer function in `AIscreenR`.
 
 # Conclusions (HZV screening 1)
 

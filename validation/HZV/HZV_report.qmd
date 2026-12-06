@@ -384,19 +384,9 @@ Abstracts are missing for 1,616 references, representing 14% of the 11,445 total
 
 # HZV screening 1
 
-This is our first, exploratory screening.
+> **Date:** 25 February 2026 | **Operator:** Jose Meneses | **Setting** Local workstation (NIPH, Oslo, Norway) | **Purpose:** Initial exploratory screening to evaluate baseline prompt performance and threshold calibration.
 
-**Date**: 25/February/2026. Screening run by Jose Meneses from a local computer at NIPH in Oslo, Norway.
-
-___________
-
-## HZV screening 1
-
-> **Date:** 25 February 2026 | **Operator:** Jose Meneses | **Environment:** Local workstation (NIPH, Oslo, Norway)
-> **Purpose:** Initial exploratory screening to evaluate baseline prompt performance and threshold calibration.
-
-
-### Prompt (HZV screening 1)
+### Prompt
 
 The prompt is the set of instructions that the LLM follows to determine the relevance of each study. It must mirror the selection criteria and screening practices, defining the key inclusion and exclusion criteria as clearly as possible. To ensure high accuracy, the prompt should be detailed and thorough.
 
@@ -564,9 +554,9 @@ Now that the data are clean with unique values of either included and excluded b
 
 ## Analyzing the results
 
-`AIscreenR` (and other AI tools) is seen as a diagnostic tool, detecting relevant references for the review question and excluding irrelevant ones. There are two primary entries: the binary inclusion/exclusion decisions made by the HZV team (human reviewers) and those made by `AIscreenR`. This comparison results in a 2x2 table, which we refer to as a 'Confusion Matrix' ([Ghosh et al., 2022](#references)).
+`AIscreenR` (and other AI tools) is seen as a diagnostic tool, detecting relevant references for the review question and excluding irrelevant ones. There are two primary entries: the binary inclusion/exclusion decisions made by the HZV team (human reviewers) and those made by `AIscreenR`.
 
-### Confusion matrix
+**Confusion matrix**
 
 To prepare the key metrics for the confusion matrix, we retrieve the raw data (the distribution of decisions made by both `AIscreenR` and humans), organize these into a data frame, and then generate the confusion matrix table.
 
@@ -711,7 +701,7 @@ Specificity measures the proportion of truly irrelevant references that were cor
 
 Workload savings quantifies the efficiency gain provided by `AIscreenR`, expressed as the percentage of the total references that the review team no longer needs to screen manually because `AIscreenR` correctly excluded. This metric directly reflects the time and resource reduction achieved by implementing `AIscreenR`.
 
-@tbl-keymetrics presents the key performance metrics of `AIscreenR` in screening the studies compared to the HZV team.
+The following table presents the key performance metrics of `AIscreenR` in screening the studies compared to the HZV team:
 
 | Performance metric | Value | Interpretation |
 |---------------------|---------------------|------------------------------|
@@ -720,9 +710,11 @@ Workload savings quantifies the efficiency gain provided by `AIscreenR`, express
 | Specificity | 89.9% | The ability of `AIscreenR` to correctly identify and discard irrelevant studies. A 90% specificity is excellent for significantly narrowing down a large library. |
 | Workload savings | 89.4% | The "Efficiency Gain." It measures the percentage of the total library that the HZV team was able to skip screening entirely thanks to `AIscreenR.` |
 
-: Key performance metrics in screening of AIscreenR vs HZV team
 
-**Note**: The LEVAK team will soon add the results of the screening performance analysis from the screen_analyzer function in `AIscreenR`.
+::: {.callout-important}
+The LEVAK team will soon add the results of the screening performance analysis from the screen_analyzer function in `AIscreenR`.
+:::
+
 
 # Conclusions (HZV screening 1)
 
