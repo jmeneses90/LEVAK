@@ -51,16 +51,20 @@ vaccines alongside research on `public attitudes toward vaccination`,
 
 We evaluated the performance `AIscreenR` for title and abstract
 screening, using a health technology assessment (HTA) of herpes zoster
-vaccination (HZV) as a benchmark (Heen et al. 2026).
+vaccination (HZV) as a benchmark ([Heen et al. 2026](#ref-HZV_FHI2026)).
 
 ------------------------------------------------------------------------
 
-Previous text: (Heen et al. (2026)) - ([Heen et al.,
+Previous text: (Heen et al. ([2026](#ref-HZV_FHI2026))) - ([Heen et al.,
 2026](#references)).
 
-Vembye (Vembye et al. (2025)) - otro ejemplo (Gartlehner et al. (2026)).
+Vembye (Vembye et al. ([2025](#ref-vembye2025))) - otro ejemplo
+(Gartlehner et al. ([2026](#ref-Gartlehner2026))).
 
-insertandolo ((Ghosh 2022))
+insertando directamente con el arroa sin parentesis Ghosh
+([2022](#ref-ghosh2022a))
+
+ahora con el parentesis Ghosh ([2022](#ref-ghosh2022a))
 
 ------------------------------------------------------------------------
 
@@ -416,7 +420,7 @@ To import references for `AIscreenR`, we used the `synthesisr` or
 `revtools` packages to convert standard bibliographic files (e.g., .ris,
 .bib, or .txt) into an R-compatible data frame. The process begins by
 reading the raw file into R, which generates a table where each row
-represents a unique study (Vembye et al. 2025).
+represents a unique study ([Vembye et al. 2025](#ref-vembye2025)).
 
 First, we import the references that will be screened by `AIscreenR`.
 
