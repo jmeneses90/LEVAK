@@ -26,16 +26,6 @@ This proof of concept evaluates the performance of an AI-assisted workflow for l
 
 We evaluated the performance `AIscreenR` for title and abstract screening, using a health technology assessment (HTA) of herpes zoster vaccination (HZV) as a benchmark [@HZV_FHI2026].
 
-------------------------------------------------------------------------
-
-Previous text: (@HZV_FHI2026) - ([Heen et al., 2026](#references)).
-
-Insertando con arroa y parentesis (@HZV_FHI2026). Aca ahora es igual, pero sin el parentesis @HZV_FHI2026
-
-Con corchetes [@HZV_FHI2026]
-
-------------------------------------------------------------------------
-
 Researchers at the Norwegian Institute of Public Health conducted the original manual screening of 11,445 titles and abstracts. Their screening decisions serve as the reference standard.
 
 We prepared the reference library and developed prompts based on the selection criteria used in the HTA. We present a confusion matrix and report performance metrics, including accuracy and workload savings.
@@ -68,11 +58,11 @@ The LLMs tend to be over-inclusive, which allows us to safely double-check the d
 
 # Objective
 
-We aim to evaluate the performance of `AIscreenR` in screening references at the title and abstract level, using a health technology assessment on herpes zoster vaccination as the gold-standard comparative benchmark. The underlying intention of this evaluation was to better understand how `AIscreenR` could be deployed to select relevant studies for LEVAK.
+We aim to evaluate the performance of `AIscreenR` in screening references at the title and abstract level, using a health technology assessment on herpes zoster vaccination as the gold-standard comparative benchmark.
 
 # Methods
 
-This proof-of-concept evaluation is conducted to better understand the performance of `AIscreenR` in title and abstract selection within evidence synthesis for vaccine research. We aim to deploy `AIscreenR` as the screener for relevant vaccine research to be mapped into a living evidence map (LEVAK). The methodological framework adheres to recent guidance presented by Cochrane ([Gartlehner et al., 2026](#references)).
+Our underlying intention with this proof-of-concept evaluation was to better understand how `AIscreenR` could be deployed to select relevant studies in vaccine research. We aim to deploy `AIscreenR` as the screener for relevant vaccine research to be mapped into a living evidence map (**LEVAK**). The methodological framework adheres to recent guidance presented by Cochrane @Gartlehner2026 .
 
 As detailed in the full HZV report ([Heen et al., 2026](#references)), an experienced librarian searched in electronic databases by an experienced librarian. Pairs of researchers manually and independently screened the studies and resolved disagreements on inclusion via consensus. The final list of included and excluded studies was provided by the HZV project leader (Eli Heen) in a RIS file. The following sections of the document outline the data cleaning and preparation, as well as the `AIscreenR` pipeline used to execute the screening.
 
