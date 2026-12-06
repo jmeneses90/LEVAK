@@ -51,10 +51,16 @@ vaccines alongside research on `public attitudes toward vaccination`,
 
 We evaluated the performance `AIscreenR` for title and abstract
 screening, using a health technology assessment (HTA) of herpes zoster
-vaccination (HZV) as a benchmark (Heen et al. (2026)) - ([Heen et al.,
+vaccination (HZV) as a benchmark (Heen et al. 2026).
+
+------------------------------------------------------------------------
+
+Previous text: (Heen et al. (2026)) - ([Heen et al.,
 2026](#references)).
 
 Vembye (Vembye et al. (2025)) - otro ejemplo (Gartlehner et al. (2026)).
+
+------------------------------------------------------------------------
 
 Researchers at the Norwegian Institute of Public Health conducted the
 original manual screening of 11,445 titles and abstracts. Their
