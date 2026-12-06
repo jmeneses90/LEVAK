@@ -21,7 +21,7 @@ execute:
 ::: {.callout-important}
 This document is a work in progress and will be continuously updated as the validation framework is refined and improved. The content is subject to change, and readers are encouraged to check for the latest version for the most accurate and up-to-date information.
 
-For a step-by-step guide on how to use `AIscreenR` for screening references, please refer to the [AIscreenR documentation](https://mikkelvembye.github.io/AIscreenR/index.html) and check our [proof-of-concept evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV).
+For a step-by-step guide on how to use `AIscreenR`, please refer to the [AIscreenR documentation](https://mikkelvembye.github.io/AIscreenR/index.html) and check our [proof-of-concept evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV).
 :::
 
 

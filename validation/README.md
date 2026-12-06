@@ -1,6 +1,4 @@
 # LEVAK validation framework
-Jose F. Meneses-Echavez
-2026-12-06
 
 - [Background](#background)
 - [Objective](#objective)
