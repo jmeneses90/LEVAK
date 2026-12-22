@@ -25,15 +25,13 @@ This validation repository is **being updated** 😉. We'd appreciate hearing fr
 ## Background
 The study selection (screening) process in the living evidence map for the Adult Immunisation in Norway [LEVAK](https://github.com/jmeneses90/LEVAK) is supported by the [AIscreenR](https://mikkelvembye.github.io/AIscreenR/index.html) package. 
 
-For a step-by-step guide on how to use `AIscreenR`, please refer to the [AIscreenR documentation](https://mikkelvembye.github.io/AIscreenR/index.html) and check our [proof-of-concept evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV). The reader will find a nuanced, stepwise workflow detailing how references are uploaded, how the text file is processed, how the screening process is run in `AIscreenR`, and how the results are analyzed and reported.
+For a step-by-step guide on how to use `AIscreenR`, please refer to the [AIscreenR documentation](https://mikkelvembye.github.io/AIscreenR/index.html) and check our [proof-of-concept evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV). The reader will find a nuanced, stepwise workflow detailing how references are uploaded, how the text file is processed, how the screening process is run in `AIscreenR`, and how the results are analyzed and reported. Details on the LEVAK methodological framework are available at: https://osf.io/pmut5/overview.
 
-The first validation case ([Influenza vaccines](#influenza-vaccines)) will be used as the example to describe every single step in the validation framework. Some lines of code will be omitted in the other validations to enhance readability.
-
-For further details or queries, please contact: Jose Meneses-Echavez at: [jose.meneses\@fhi.no]. 
+The first validation case ([Influenza vaccines](#influenza-vaccines)) will be used as the example to describe every single step in the validation framework. For further details or queries, please contact: Jose Meneses-Echavez at: [jose.meneses\@fhi.no]. 
 
 ## Objective
 
-This **prospective** evaluation aims to assess the performance of `AIscreenR` in screening references at the title and abstract level in the different categories and folders presented in the living evidence map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK). Manual screening of content experts is used as the gold-standard comparative benchmark.
+This **prospective** evaluation aims to assess the performance of `AIscreenR` in screening references at the title and abstract level in the different categories and folders presented in the living evidence map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK). Manual screening by content experts is the gold-standard comparative benchmark.
 
 ```{r}
 #| echo: false
@@ -82,17 +80,17 @@ library(openxlsx)
 
 
 ::: {.callout-important}
-The first prospective validation case is `influenza` vaccines, which is presented in detail. The other validation cases are presented in a more concise manner to enhance readability.
+The first prospective validation case is `influenza` vaccines, which is presented below in detail. The other validation cases are presented in a more concise manner to enhance readability.
 :::
 
 
-# Influenza vaccines 💉
+# Influenza vaccines
 
-The validation methods are presented separately for the two main categories in LEVAK: a) vaccine effectiveness and safety, and b) burden of disease and risk groups.
+The validation methods are presented separately for the two main evidence pillars in LEVAK: a) vaccine effectiveness and safety, and b) burden of disease and risk groups.
 
 ## Vaccine effectiveness and safety
 
-### First evaluation 1️⃣
+### First validation
 
 The literature searches yielded a total of 5451 unique references:
 
@@ -101,17 +99,11 @@ The literature searches yielded a total of 5451 unique references:
 - 2025 (1731 references)
 - 2026 (434 references)
 
-References from 2026 are used in this validation.
-
-Further details on the LEVAK methodological framework are available at: https://osf.io/pmut5/overview.
-
-To develop a robust prompt, we first evaluated `AIscreenR`'s performance by screening a random sample of 200 references, from the 434 references identified in 2026.
-
-During the second week of **April 2026**, two content experts (Birgitte Klüwer and Anna Hayman Robertson) screened these references for eligibility based on predefined selection criteria (available in the LEVAK protocol).
+References from 2026 are used in this validation 1️⃣. To develop a robust prompt, we first evaluated `AIscreenR`'s performance by screening a random sample of 200 references. During the second week of **April 2026**, two content experts (Birgitte Klüwer and Anna Hayman Robertson) screened these references for eligibility based on predefined selection criteria (available in the LEVAK protocol).
 
 ## Importing the dataset
 
-Importing the dataset and preparing it for screening. The dataset is in RIS format. We will read the RIS file into a dataframe and then rename some columns for better clarity.
+The dataset is in RIS format. We will read the RIS file into a dataframe and then rename some columns for better clarity.
 
 ```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE}
 # ref_inf_valid_1 <- read_ris_to_dataframe("validation/data/influensa/inf_es/Influensa_effekt_validering_1st200.txt")
@@ -179,7 +171,7 @@ inf_valid1_screening <- readRDS("C:/Users/JOFM/Desktop/LEVAK/validation/outputs/
 
 inf_valid1_analysis <- screen_analyzer(inf_valid1_screening, human_decision = human_code, key_result = FALSE)
 
-# glimpse(inf_valid1_analysis)
+## saving the analysis as an RDS file and Excel file
 # saveRDS(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_es/inf_valid1_analysis.rds")
 # inf_valid1_analysis_excel <- write.xlsx(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_valid1_analysis_excel.xlsx")
 ```
@@ -217,11 +209,11 @@ The LEVAK team is interested in understanding the reasons behind the false posit
 
 The LEVAK team used the insights from this false negative analysis to refine the prompt and put it to the test in a second round of screening.
 
-### Second evaluation 2️⃣
+### Second validation
 
-The content experts (human_coders) independently read the remaining `234 references` from 2026. We used the same methodological approach as described for the first evaluation above.
+The content experts (human_coders) independently read the remaining `234 references` from 2026 (validation 2️⃣). We used the same approach as described for the first validation above.
 
-We first selec the remaining 234 references from 2026:
+We first selected the remaining 234 references from 2026:
 
 ```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE}
 # references_inf_valid_2 <- read_ris_to_dataframe("data/Influensa_2d_2026_234_validering.txt")
@@ -245,7 +237,7 @@ We first selec the remaining 234 references from 2026:
 # colnames(references_inf_valid_2) # check the column names to ensure they are correctly renamed.
 ```
 
-**Screening command** 
+**Screening** 
 
 To preserve validity, we used the same prompt:
 
@@ -317,7 +309,7 @@ To preserve validity, we used the same prompt:
 # influensa_valid2_screening_results_excel <- read_excel("outputs/influensa_valid2_results_excel.xlsx")
 # colnames(influensa_valid2_screening_results_excel)
 
-# ## puling out the false positives (FP) from the screening results 
+# ## puling out the false positives (FP) from the screening results
 # FP_infvalid2 <- influensa_valid2_screening_results_excel%>% 
 #   filter(answer_data.human_code == 0,
 #   answer_data.decision_binary == 1)
@@ -325,7 +317,6 @@ To preserve validity, we used the same prompt:
 # view(FP_infvalid2) # checking the file
 # write.xlsx(FP_infvalid2,"outputs/FP_infvalid2.xlsx") # saving the file
 ```
-
 
 **Note** explore the 4 `FN`s (human_in_gpt_ex)
 
@@ -357,7 +348,7 @@ To preserve validity, we used the same prompt:
 
 - The **specificity** `AIscreenR` is **76%**, which means that it correctly excluded 76% of the studies that were excluded by human reviewers.
 
-### Third evaluation 3️⃣
+### Third validation 3️⃣
 
 After detailed analysis of the previous screening results, the content experts add *Immunogenicity* into the prompt. We test the results comparing against the previous two evaluations above.
 
