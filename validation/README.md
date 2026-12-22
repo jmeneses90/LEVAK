@@ -14,6 +14,7 @@ Jose F. Meneses-Echavez
   - [Analysis](#analysis)
     - [Performance metrics (validation
       1)](#performance-metrics-validation-1)
+      - [False positives analysis](#false-positives-analysis)
     - [Second validation](#second-validation)
     - [Third validation 3️⃣](#third-validation-three)
     - [Performance Metrics](#performance-metrics)
@@ -32,6 +33,10 @@ Jose F. Meneses-Echavez
 - [Attitudes toward vaccination & vaccine coverage
   🤔](#attitudes-toward-vaccination--vaccine-coverage-thinking)
   - [Primary research](#primary-research)
+    - [Descriptive studies on attitudes toward vaccination & vaccine
+      coverage](#descriptive-studies-on-attitudes-toward-vaccination--vaccine-coverage)
+    - [Effect studies on attitudes toward vaccination & vaccine
+      coverage](#effect-studies-on-attitudes-toward-vaccination--vaccine-coverage)
   - [Secondary research](#secondary-research)
   - [Evidence synthesis on both attitudes toward vaccination &
     interventions to increase vaccine
