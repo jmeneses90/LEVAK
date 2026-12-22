@@ -737,6 +737,9 @@ Uploading the references
 ```
 
 
+Prompt for screening descriptive studies
+
+  This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela Susan Labberton (content expert with experience in the field).
 
 ```{r}
 prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
@@ -744,6 +747,8 @@ prompt_hold_desc <- "Role: You are an expert systematic review screener in vacci
 •	Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
 •	Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
 •	Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
+
+writeLines(prompt_hold_desc, "validation/prompts/holdninger/hold_deskriptiv_prim/prompt_hold_desc.txt")
 ```
 
 
