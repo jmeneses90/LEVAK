@@ -517,11 +517,11 @@ of these two categories.
 
 ``` mermaid
 graph TD;
-    Attitudes toward vaccination & uptake-->Primary studies;
-    Attitudes toward vaccination & uptake-->Secondary research;
-    Primary studies-->Descriptive studies;
-    Primary studies-->Effect studies;
-    Secondary research-->Systematic reviews, umbrella reviews, evidence maps;
+    A[Attitudes toward vaccination & uptake]-->B[Primary studies];
+    A-->C[Secondary research];
+    B-->D[Descriptive studies];
+    B-->E[Effect studies];
+    C-->F[Systematic reviews, umbrella reviews, evidence maps];
 ```
 
 ### Evidence synthesis on both attitudes toward vaccination & interventions to increase vaccine coverage/uptake
