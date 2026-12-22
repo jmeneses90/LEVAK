@@ -753,6 +753,12 @@ This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela
 ```
 
 ```{python}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 import pandas as pd
 
 data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
@@ -769,6 +775,12 @@ print("exc1 columns:", data2.columns.tolist())
 
 Removing irrelevant columns in the datasets to focus on the relevant information for screening.
 ```{python}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
 #selecting the relevant column names (those needed for the screening)
 cols = [
     "key",

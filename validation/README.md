@@ -569,26 +569,18 @@ data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hol
 print("inc1 shape:", data1.shape)
 ```
 
-    inc1 shape: (124, 21)
-
 ``` python
 print("exc1 shape:", data2.shape)
 ```
-
-    exc1 shape: (126, 21)
 
 ``` python
 # columns
 print("inc1 columns:", data1.columns.tolist())
 ```
 
-    inc1 columns: ['key', 'title', 'year', 'month', 'day', 'journal', 'issn', 'volume', 'issue', 'pages', 'authors', 'url', 'language', 'publisher', 'location', 'abstract', 'notes', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
-
 ``` python
 print("exc1 columns:", data2.columns.tolist())
 ```
-
-    exc1 columns: ['key', 'title', 'year', 'month', 'day', 'journal', 'issn', 'volume', 'issue', 'pages', 'authors', 'url', 'language', 'publisher', 'location', 'abstract', 'notes', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
 
 Removing irrelevant columns in the datasets to focus on the relevant
 information for screening.
@@ -615,25 +607,17 @@ data2_sub = data2.loc[:, cols].copy()
 print("inc1_sub shape:", data1_sub.shape)
 ```
 
-    inc1_sub shape: (124, 9)
-
 ``` python
 print("exc1_sub shape:", data2_sub.shape)
 ```
-
-    exc1_sub shape: (126, 9)
 
 ``` python
 print("inc1_sub columns:", data1_sub.columns.tolist())
 ```
 
-    inc1_sub columns: ['key', 'title', 'year', 'authors', 'abstract', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
-
 ``` python
 print("exc1_sub columns:", data2_sub.columns.tolist())
 ```
-
-    exc1_sub columns: ['key', 'title', 'year', 'authors', 'abstract', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
 
 Prompt for screening descriptive studies
 
