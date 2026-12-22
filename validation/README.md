@@ -1,21 +1,21 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-12-06
+2026-12-22
 
 - [Background](#background)
 - [Objective](#objective)
-- [Influenza vaccines 💉](#influenza-vaccines-syringe)
+- [Influenza vaccines](#influenza-vaccines)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety)
-    - [First evaluation 1️⃣](#first-evaluation-one)
+    - [First validation](#first-validation)
   - [Importing the dataset](#importing-the-dataset)
   - [Prompt](#prompt)
   - [Running the screening](#running-the-screening)
   - [Analysis](#analysis)
     - [Performance metrics (validation
       1)](#performance-metrics-validation-1)
-    - [Second evaluation 2️⃣](#second-evaluation-two)
-    - [Third evaluation 3️⃣](#third-evaluation-three)
+    - [Second validation](#second-validation)
+    - [Third validation 3️⃣](#third-validation-three)
     - [Performance Metrics](#performance-metrics)
   - [Burden of disease and risk groups
     🫂](#burden-of-disease-and-risk-groups-people_hugging)
@@ -76,15 +76,13 @@ evaluation](https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV).
 The reader will find a nuanced, stepwise workflow detailing how
 references are uploaded, how the text file is processed, how the
 screening process is run in `AIscreenR`, and how the results are
-analyzed and reported.
+analyzed and reported. Details on the LEVAK methodological framework are
+available at: https://osf.io/pmut5/overview.
 
 The first validation case ([Influenza vaccines](#influenza-vaccines))
 will be used as the example to describe every single step in the
-validation framework. Some lines of code will be omitted in the other
-validations to enhance readability.
-
-For further details or queries, please contact: Jose Meneses-Echavez at:
-\[jose.meneses@fhi.no\].
+validation framework. For further details or queries, please contact:
+Jose Meneses-Echavez at: \[jose.meneses@fhi.no\].
 
 ## Objective
 
@@ -92,24 +90,24 @@ This **prospective** evaluation aims to assess the performance of
 `AIscreenR` in screening references at the title and abstract level in
 the different categories and folders presented in the living evidence
 map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK).
-Manual screening of content experts is used as the gold-standard
-comparative benchmark.
+Manual screening by content experts is the gold-standard comparative
+benchmark.
 
 > [!IMPORTANT]
 >
 > The first prospective validation case is `influenza` vaccines, which
-> is presented in detail. The other validation cases are presented in a
-> more concise manner to enhance readability.
+> is presented below in detail. The other validation cases are presented
+> in a more concise manner to enhance readability.
 
-# Influenza vaccines 💉
+# Influenza vaccines
 
 The validation methods are presented separately for the two main
-categories in LEVAK: a) vaccine effectiveness and safety, and b) burden
-of disease and risk groups.
+evidence pillars in LEVAK: a) vaccine effectiveness and safety, and b)
+burden of disease and risk groups.
 
 ## Vaccine effectiveness and safety
 
-### First evaluation 1️⃣
+### First validation
 
 The literature searches yielded a total of 5451 unique references:
 
@@ -118,25 +116,17 @@ The literature searches yielded a total of 5451 unique references:
 - 2025 (1731 references)
 - 2026 (434 references)
 
-References from 2026 are used in this validation.
-
-Further details on the LEVAK methodological framework are available at:
-https://osf.io/pmut5/overview.
-
-To develop a robust prompt, we first evaluated `AIscreenR`’s performance
-by screening a random sample of 200 references, from the 434 references
-identified in 2026.
-
-During the second week of **April 2026**, two content experts (Birgitte
-Klüwer and Anna Hayman Robertson) screened these references for
-eligibility based on predefined selection criteria (available in the
-LEVAK protocol).
+References from 2026 are used in this validation 1️⃣. To develop a robust
+prompt, we first evaluated `AIscreenR`’s performance by screening a
+random sample of 200 references. During the second week of **April
+2026**, two content experts (Birgitte Klüwer and Anna Hayman Robertson)
+screened these references for eligibility based on predefined selection
+criteria (available in the LEVAK protocol).
 
 ## Importing the dataset
 
-Importing the dataset and preparing it for screening. The dataset is in
-RIS format. We will read the RIS file into a dataframe and then rename
-some columns for better clarity.
+The dataset is in RIS format. We will read the RIS file into a dataframe
+and then rename some columns for better clarity.
 
 ``` r
 # ref_inf_valid_1 <- read_ris_to_dataframe("validation/data/influensa/inf_es/Influensa_effekt_validering_1st200.txt")
@@ -207,7 +197,7 @@ inf_valid1_screening <- readRDS("C:/Users/JOFM/Desktop/LEVAK/validation/outputs/
 
 inf_valid1_analysis <- screen_analyzer(inf_valid1_screening, human_decision = human_code, key_result = FALSE)
 
-# glimpse(inf_valid1_analysis)
+## saving the analysis as an RDS file and Excel file
 # saveRDS(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_es/inf_valid1_analysis.rds")
 # inf_valid1_analysis_excel <- write.xlsx(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_valid1_analysis_excel.xlsx")
 ```
@@ -235,19 +225,19 @@ screenings.
 The LEVAK team used the insights from this false negative analysis to
 refine the prompt and put it to the test in a second round of screening.
 
-### Second evaluation 2️⃣
+### Second validation
 
 The content experts (human_coders) independently read the remaining
-`234 references` from 2026. We used the same methodological approach as
-described for the first evaluation above.
+`234 references` from 2026 (validation 2️⃣). We used the same approach as
+described for the first validation above.
 
-We first selec the remaining 234 references from 2026:
+We first selected the remaining 234 references from 2026:
 
 ``` r
 # references_inf_valid_2 <- read_ris_to_dataframe("data/Influensa_2d_2026_234_validering.txt")
 ```
 
-**Screening command**
+**Screening**
 
 To preserve validity, we used the same prompt:
 
@@ -291,7 +281,7 @@ screening process.
   correctly excluded 76% of the studies that were excluded by human
   reviewers.
 
-### Third evaluation 3️⃣
+### Third validation 3️⃣
 
 After detailed analysis of the previous screening results, the content
 experts add *Immunogenicity* into the prompt. We test the results
@@ -514,12 +504,24 @@ As reported in our [LEVAK protocol](https://osf.io/pmut5/overview), this
 evidence pillar consist of two categories: a) Attitudes toward
 vaccination b) Interventions to increase vaccine coverage/uptake
 
-For details on the evidence mapped out within the categories, please
+For details on the selection criteria within the categories, please
 visit our [LEVAK protocol](https://osf.io/pmut5/overview).
 
-Search stratgies are built up differenlty for primary studies than for
-secondary research. The search terms specific to the interventions
-prioritzed in LEVAK.
+Search strategies are built up differently for primary studies than for
+secondary research. For example, the possibility of limiting the
+searches to specific contexts and prioritized interventions differs
+between primary studies and evidence syntheses. Therefore, we conducted
+specific validations for primary studies and for secondary research
+separately to better understand the performance of `AIscreenR` in each
+of these two categories.
+
+``` mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
 
 ### Evidence synthesis on both attitudes toward vaccination & interventions to increase vaccine coverage/uptake
 
