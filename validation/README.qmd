@@ -714,10 +714,11 @@ Search strategies are built up differently for primary studies than for secondar
 
 ```mermaid
 graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+    Attitudes toward vaccination & uptake-->Primary studies;
+    Attitudes toward vaccination & uptake-->Secondary research;
+    Primary studies-->Descriptive studies;
+    Primary studies-->Effect studies;
+    Secondary research-->Systematic reviews, umbrella reviews, evidence maps;
 ```
 
 
