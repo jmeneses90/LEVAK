@@ -561,7 +561,79 @@ by Angela Susan Labberton (content expert with experience in the field).
 
 ``` python
 import pandas as pd
+
+data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+
+# dimensions
+print("inc1 shape:", data1.shape)
 ```
+
+    inc1 shape: (124, 21)
+
+``` python
+print("exc1 shape:", data2.shape)
+```
+
+    exc1 shape: (126, 21)
+
+``` python
+# columns
+print("inc1 columns:", data1.columns.tolist())
+```
+
+    inc1 columns: ['key', 'title', 'year', 'month', 'day', 'journal', 'issn', 'volume', 'issue', 'pages', 'authors', 'url', 'language', 'publisher', 'location', 'abstract', 'notes', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
+
+``` python
+print("exc1 columns:", data2.columns.tolist())
+```
+
+    exc1 columns: ['key', 'title', 'year', 'month', 'day', 'journal', 'issn', 'volume', 'issue', 'pages', 'authors', 'url', 'language', 'publisher', 'location', 'abstract', 'notes', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
+
+Removing irrelevant columns in the datasets to focus on the relevant
+information for screening.
+
+``` python
+#selecting the relevant column names (those needed for the screening)
+cols = [
+    "key",
+    "title",
+    "year",
+    "authors",
+    "abstract",
+    "doi",
+    "keywords",
+    "pubmed_id",
+    "pmc_id",
+]
+
+# filtering
+data1_sub = data1.loc[:, cols].copy()
+data2_sub = data2.loc[:, cols].copy()
+
+# inspecting the filtered data
+print("inc1_sub shape:", data1_sub.shape)
+```
+
+    inc1_sub shape: (124, 9)
+
+``` python
+print("exc1_sub shape:", data2_sub.shape)
+```
+
+    exc1_sub shape: (126, 9)
+
+``` python
+print("inc1_sub columns:", data1_sub.columns.tolist())
+```
+
+    inc1_sub columns: ['key', 'title', 'year', 'authors', 'abstract', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
+
+``` python
+print("exc1_sub columns:", data2_sub.columns.tolist())
+```
+
+    exc1_sub columns: ['key', 'title', 'year', 'authors', 'abstract', 'doi', 'keywords', 'pubmed_id', 'pmc_id']
 
 Prompt for screening descriptive studies
 
