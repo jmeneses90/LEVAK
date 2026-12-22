@@ -560,63 +560,46 @@ by Angela Susan Labberton (content expert with experience in the field).
 ```
 
 ``` python
-import pandas as pd
+# import pandas as pd
 
-data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+# data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+# data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
 
-# dimensions
-print("inc1 shape:", data1.shape)
-```
+# # dimensions
+# print("inc1 shape:", data1.shape)
+# print("exc1 shape:", data2.shape)
 
-``` python
-print("exc1 shape:", data2.shape)
-```
-
-``` python
-# columns
-print("inc1 columns:", data1.columns.tolist())
-```
-
-``` python
-print("exc1 columns:", data2.columns.tolist())
+# # columns
+# print("inc1 columns:", data1.columns.tolist())
+# print("exc1 columns:", data2.columns.tolist())
 ```
 
 Removing irrelevant columns in the datasets to focus on the relevant
 information for screening.
 
 ``` python
-#selecting the relevant column names (those needed for the screening)
-cols = [
-    "key",
-    "title",
-    "year",
-    "authors",
-    "abstract",
-    "doi",
-    "keywords",
-    "pubmed_id",
-    "pmc_id",
-]
+# #selecting the relevant column names (those needed for the screening)
+# cols = [
+#     "key",
+#     "title",
+#     "year",
+#     "authors",
+#     "abstract",
+#     "doi",
+#     "keywords",
+#     "pubmed_id",
+#     "pmc_id",
+# ]
 
-# filtering
-data1_sub = data1.loc[:, cols].copy()
-data2_sub = data2.loc[:, cols].copy()
+# # filtering
+# data1_sub = data1.loc[:, cols].copy()
+# data2_sub = data2.loc[:, cols].copy()
 
-# inspecting the filtered data
-print("inc1_sub shape:", data1_sub.shape)
-```
-
-``` python
-print("exc1_sub shape:", data2_sub.shape)
-```
-
-``` python
-print("inc1_sub columns:", data1_sub.columns.tolist())
-```
-
-``` python
-print("exc1_sub columns:", data2_sub.columns.tolist())
+# # inspecting the filtered data
+# print("inc1_sub shape:", data1_sub.shape)
+# print("exc1_sub shape:", data2_sub.shape)
+# print("inc1_sub columns:", data1_sub.columns.tolist())
+# print("exc1_sub columns:", data2_sub.columns.tolist())
 ```
 
 Prompt for screening descriptive studies
