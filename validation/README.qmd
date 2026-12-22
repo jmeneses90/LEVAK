@@ -708,9 +708,18 @@ Performance metrics
 
 As reported in our [LEVAK protocol](https://osf.io/pmut5/overview), this evidence pillar consist of two categories: a) Attitudes toward vaccination b) Interventions to increase vaccine coverage/uptake
 
-For details on the evidence mapped out within the categories, please visit our [LEVAK protocol](https://osf.io/pmut5/overview).
+For details on the selection criteria within the categories, please visit our [LEVAK protocol](https://osf.io/pmut5/overview).
 
-Search stratgies are built up differenlty for primary studies than for secondary research. The search terms specific to the interventions prioritzed in LEVAK.
+Search strategies are built up differently for primary studies than for secondary research. For example, the possibility of limiting the searches to specific contexts and prioritized interventions differs between primary studies and evidence syntheses. Therefore, we conducted specific validations for primary studies and for secondary research separately to better understand the performance of `AIscreenR` in each of these two categories.
+
+```mermaid
+graph TD;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
+```
+
 
 ### Evidence synthesis on both attitudes toward vaccination & interventions to increase vaccine coverage/uptake
 
