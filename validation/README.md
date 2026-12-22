@@ -27,16 +27,15 @@ Jose F. Meneses-Echavez
 - [Pneumococcal vaccines 💉](#pneumococcal-vaccines-syringe)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety-2)
-  - [Burden of disease and risk groups
-    🫂](#burden-of-disease-and-risk-groups-people_hugging-2)
+  - [Burden of disease and risk
+    groups](#burden-of-disease-and-risk-groups)
 - [Attitudes toward vaccination & vaccine coverage
   🤔](#attitudes-toward-vaccination--vaccine-coverage-thinking)
+  - [Primary research](#primary-research)
+  - [Secondary research](#secondary-research)
   - [Evidence synthesis on both attitudes toward vaccination &
     interventions to increase vaccine
     coverage/uptake](#evidence-synthesis-on-both-attitudes-toward-vaccination--interventions-to-increase-vaccine-coverageuptake)
-  - [Attitudes toward vaccination & vaccine coverage: primary studies on
-    effect of
-    interventions](#attitudes-toward-vaccination--vaccine-coverage-primary-studies-on-effect-of-interventions)
 - [Study design classification
   📊](#study-design-classification-bar_chart)
   - [Gemini-3.6-flash 🏆](#gemini-36-flash-trophy)
@@ -493,19 +492,18 @@ Performance metrics
 | NPV | 99.5% | Of the 189 studies excluded by `AIscreenR`, 188 were truly irrelevant. Only 0.5% (the 1 False Negative) was a relevant study wrongly excluded. |
 | F2 score | 78.0% | A recall-weighted summary of performance. The high value reflects the very high recall, together with a moderate precision. |
 
-## Burden of disease and risk groups 🫂
+## Burden of disease and risk groups
 
 **Note** Brita Winje and Jacob Berild are screening manually for this
-category. Expected completion date is mid-December 2026.
+category 🫂. Expected completion date is mid-December 2026.
 
 # Attitudes toward vaccination & vaccine coverage 🤔
 
 As reported in our [LEVAK protocol](https://osf.io/pmut5/overview), this
 evidence pillar consist of two categories: a) Attitudes toward
-vaccination b) Interventions to increase vaccine coverage/uptake
-
-For details on the selection criteria within the categories, please
-visit our [LEVAK protocol](https://osf.io/pmut5/overview).
+vaccination b) Interventions to increase vaccine coverage/uptake. For
+details on the selection criteria within the categories, please visit
+our [LEVAK protocol](https://osf.io/pmut5/overview).
 
 Search strategies are built up differently for primary studies than for
 secondary research. For example, the possibility of limiting the
@@ -517,12 +515,58 @@ of these two categories.
 
 ``` mermaid
 graph TD;
-    A[Attitudes toward vaccination & uptake]-->B[Primary studies];
+    A[Attitudes toward vaccination & uptake]-->B[Primary research];
     A-->C[Secondary research];
     B-->D[Descriptive studies];
     B-->E[Effect studies];
     C-->F[Systematic reviews, umbrella reviews, evidence maps];
 ```
+
+### Primary research
+
+#### Descriptive studies on attitudes toward vaccination & vaccine coverage
+
+Uploading the references
+
+``` r
+# testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")
+
+# view(testref)
+# nrow(testref)
+
+# saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")
+# write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
+```
+
+``` r
+prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
+•   Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.
+•   Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
+•   Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
+•   Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
+```
+
+#### Effect studies on attitudes toward vaccination & vaccine coverage
+
+Date: 09.11.2026 - Ingvild run the searches only in MEDLINE without the
+search terms of setting. This search yields 792 references. The
+references were exported in RIS format and saved in the folder
+“data/holdninger/hold_tiltak_prim” with the name “Test LEVAK tiltak uten
+setting.txt”. Bo and Angela will check a random sample of between 50-100
+references to see how many relevant references could have been missed by
+this search.
+
+``` r
+# testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")
+
+# view(testref)
+# nrow(testref)
+
+# saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")
+# write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
+```
+
+### Secondary research
 
 ### Evidence synthesis on both attitudes toward vaccination & interventions to increase vaccine coverage/uptake
 
@@ -534,27 +578,6 @@ attitudes toward vaccination. In other words, this validation captures
 secondary research on cross-sectional studies describing estimates of
 public attitudes toward vaccination and vaccine coverage, and then, in
 the effects section, it covers the interventions that impact them.
-
-### Attitudes toward vaccination & vaccine coverage: primary studies on effect of interventions
-
-Date: 09.11.2026 - Ingvild run the searches only in MEDLINE without the
-search terms of setting. This search yields 792 references. The
-references were exported in RIS format and saved in the folder
-“data/holdninger/hold_tiltak_prim” with the name “Test LEVAK tiltak uten
-setting.txt”. Bo and Angela will check a random sample of between 50-100
-references to see how many relevant references could have been missed by
-this search.
-
-``` r
-# library(AIscreenR)
-# testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")
-
-# view(testref)
-# nrow(testref)
-
-# saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")
-# write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
-```
 
 # Study design classification 📊
 
