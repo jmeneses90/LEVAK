@@ -802,28 +802,28 @@ Removing irrelevant columns in the datasets to focus on the relevant information
 #| warning: false
 #| results: 'hide'
 
-# #selecting the relevant column names (those needed for the screening)
-# cols = [
-#     "key",
-#     "title",
-#     "year",
-#     "authors",
-#     "abstract",
-#     "doi",
-#     "keywords",
-#     "pubmed_id",
-#     "pmc_id",
-# ]
+#selecting the relevant column names (those needed for the screening)
+cols = [
+    "key",
+    "title",
+    "year",
+    "authors",
+    "abstract",
+    "doi",
+    "keywords",
+    "pubmed_id",
+    "pmc_id",
+]
 
-# # filtering
-# data1_sub = data1.loc[:, cols].copy()
-# data2_sub = data2.loc[:, cols].copy()
+# filtering
+data1_sub = data1.loc[:, cols].copy()
+data2_sub = data2.loc[:, cols].copy()
 
-# # inspecting the filtered data
-# print("inc1_sub shape:", data1_sub.shape)
-# print("exc1_sub shape:", data2_sub.shape)
-# print("inc1_sub columns:", data1_sub.columns.tolist())
-# print("exc1_sub columns:", data2_sub.columns.tolist())
+# inspecting the filtered data
+print("inc1_sub shape:", data1_sub.shape)
+print("exc1_sub shape:", data2_sub.shape)
+print("inc1_sub columns:", data1_sub.columns.tolist())
+print("exc1_sub columns:", data2_sub.columns.tolist())
 ```
 
 Adding the human_code column to the datasets to indicate the decisions made by the content experts (1 for include, 0 for exclude).
@@ -836,9 +836,6 @@ Adding the human_code column to the datasets to indicate the decisions made by t
 
 data1_sub["human_code"] = 1  # include
 data2_sub["human_code"] = 0  # exclude
-
-
-
 
 ```
 

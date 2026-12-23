@@ -581,57 +581,72 @@ used as the reference standard for evaluating the performance of
 This prompt was first drafted by Jose Meneses-Echavez and then refined
 by Angela Susan Labberton (content expert with experience in the field).
 
-``` r
-# testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")
+``` python
+import pandas as pd
 
-# view(testref)
-# nrow(testref)
+data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
 
-# saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")
-# write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
+# checking the dimensions
+print("inc1 shape:", data1.shape)
 ```
 
 ``` python
-# import pandas as pd
+print("exc1 shape:", data2.shape)
+```
 
-# data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-# data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+``` python
+# columns
+print("inc1 columns:", data1.columns.tolist())
+```
 
-# # dimensions
-# print("inc1 shape:", data1.shape)
-# print("exc1 shape:", data2.shape)
-
-# # columns
-# print("inc1 columns:", data1.columns.tolist())
-# print("exc1 columns:", data2.columns.tolist())
+``` python
+print("exc1 columns:", data2.columns.tolist())
 ```
 
 Removing irrelevant columns in the datasets to focus on the relevant
 information for screening.
 
 ``` python
-# #selecting the relevant column names (those needed for the screening)
-# cols = [
-#     "key",
-#     "title",
-#     "year",
-#     "authors",
-#     "abstract",
-#     "doi",
-#     "keywords",
-#     "pubmed_id",
-#     "pmc_id",
-# ]
+#selecting the relevant column names (those needed for the screening)
+cols = [
+    "key",
+    "title",
+    "year",
+    "authors",
+    "abstract",
+    "doi",
+    "keywords",
+    "pubmed_id",
+    "pmc_id",
+]
 
-# # filtering
-# data1_sub = data1.loc[:, cols].copy()
-# data2_sub = data2.loc[:, cols].copy()
+# filtering
+data1_sub = data1.loc[:, cols].copy()
+data2_sub = data2.loc[:, cols].copy()
 
-# # inspecting the filtered data
-# print("inc1_sub shape:", data1_sub.shape)
-# print("exc1_sub shape:", data2_sub.shape)
-# print("inc1_sub columns:", data1_sub.columns.tolist())
-# print("exc1_sub columns:", data2_sub.columns.tolist())
+# inspecting the filtered data
+print("inc1_sub shape:", data1_sub.shape)
+```
+
+``` python
+print("exc1_sub shape:", data2_sub.shape)
+```
+
+``` python
+print("inc1_sub columns:", data1_sub.columns.tolist())
+```
+
+``` python
+print("exc1_sub columns:", data2_sub.columns.tolist())
+```
+
+Adding the human_code column to the datasets to indicate the decisions
+made by the content experts (1 for include, 0 for exclude).
+
+``` python
+data1_sub["human_code"] = 1  # include
+data2_sub["human_code"] = 0  # exclude
 ```
 
 Prompt for screening descriptive studies
