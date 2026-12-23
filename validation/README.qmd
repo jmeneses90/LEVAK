@@ -773,17 +773,6 @@ We randomly selected 250 references from the search results from the databases. 
 
 This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela Susan Labberton (content expert with experience in the field).
 
-
-```{r}
-# testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")
-
-# view(testref)
-# nrow(testref)
-
-# saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")
-# write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")
-```
-
 ```{python}
 #| echo: true
 #| output: false
@@ -791,18 +780,18 @@ This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela
 #| warning: false
 #| results: 'hide'
 
-# import pandas as pd
+import pandas as pd
 
-# data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-# data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
 
-# # dimensions
-# print("inc1 shape:", data1.shape)
-# print("exc1 shape:", data2.shape)
+# checking the dimensions
+print("inc1 shape:", data1.shape)
+print("exc1 shape:", data2.shape)
 
-# # columns
-# print("inc1 columns:", data1.columns.tolist())
-# print("exc1 columns:", data2.columns.tolist())
+# columns
+print("inc1 columns:", data1.columns.tolist())
+print("exc1 columns:", data2.columns.tolist())
 ```
 
 Removing irrelevant columns in the datasets to focus on the relevant information for screening.
@@ -836,6 +825,24 @@ Removing irrelevant columns in the datasets to focus on the relevant information
 # print("inc1_sub columns:", data1_sub.columns.tolist())
 # print("exc1_sub columns:", data2_sub.columns.tolist())
 ```
+
+Adding the human_code column to the datasets to indicate the decisions made by the content experts (1 for include, 0 for exclude).
+```{python}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+data1_sub["human_code"] = 1  # include
+data2_sub["human_code"] = 0  # exclude
+
+
+
+
+```
+
+
 
 
 Prompt for screening descriptive studies

@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-943e08653f4bd8ac7ab9292bfc489267.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+
+
+<section id="levak-validation-framework" class="level1">
+<h1>LEVAK validation framework</h1>
+<p>Jose F. Meneses-Echavez 2026-12-23</p>
+<ul>
+<li><a href="#background">Background</a></li>
+<li><a href="#objective">Objective</a></li>
+<li><a href="#influenza-vaccines">Influenza vaccines</a>
+<ul>
+<li><a href="#vaccine-effectiveness-and-safety">Vaccine effectiveness and safety</a>
+<ul>
+<li><a href="#first-validation">First validation</a></li>
+</ul></li>
+<li><a href="#importing-the-dataset">Importing the dataset</a></li>
+<li><a href="#prompt">Prompt</a></li>
+<li><a href="#running-the-screening">Running the screening</a></li>
+<li><a href="#analysis">Analysis</a>
+<ul>
+<li><a href="#performance-metrics-validation-1">Performance metrics (validation 1)</a>
+<ul>
+<li><a href="#false-positives-analysis">False positives analysis</a></li>
+</ul></li>
+<li><a href="#second-validation">Second validation</a></li>
+<li><a href="#third-validation-three">Third validation 3️⃣</a></li>
+<li><a href="#performance-metrics">Performance Metrics</a></li>
+</ul></li>
+<li><a href="#burden-of-disease-and-risk-groups-people_hugging">Burden of disease and risk groups 🫂</a></li>
+</ul></li>
+<li><a href="#covid-19-vaccines-syringe">COVID-19 vaccines 💉</a>
+<ul>
+<li><a href="#vaccine-effectiveness-and-safety-1">Vaccine effectiveness and safety</a></li>
+<li><a href="#burden-of-disease-and-risk-groups-people_hugging-1">Burden of disease and risk groups 🫂</a></li>
+</ul></li>
+<li><a href="#pneumococcal-vaccines-syringe">Pneumococcal vaccines 💉</a>
+<ul>
+<li><a href="#vaccine-effectiveness-and-safety-2">Vaccine effectiveness and safety</a></li>
+<li><a href="#burden-of-disease-and-risk-groups">Burden of disease and risk groups</a></li>
+</ul></li>
+<li><a href="#attitudes-toward-vaccination--vaccine-coverage-thinking">Attitudes toward vaccination &amp; vaccine coverage 🤔</a>
+<ul>
+<li><a href="#primary-research">Primary research</a>
+<ul>
+<li><a href="#descriptive-studies-on-attitudes-toward-vaccination--vaccine-coverage">Descriptive studies on attitudes toward vaccination &amp; vaccine coverage</a></li>
+<li><a href="#effect-studies-on-attitudes-toward-vaccination--vaccine-coverage">Effect studies on attitudes toward vaccination &amp; vaccine coverage</a></li>
+</ul></li>
+<li><a href="#secondary-research">Secondary research</a></li>
+<li><a href="#evidence-synthesis-on-both-attitudes-toward-vaccination--interventions-to-increase-vaccine-coverageuptake">Evidence synthesis on both attitudes toward vaccination &amp; interventions to increase vaccine coverage/uptake</a></li>
+</ul></li>
+<li><a href="#study-design-classification-bar_chart">Study design classification 📊</a>
+<ul>
+<li><a href="#gemini-36-flash-trophy">Gemini-3.6-flash 🏆</a>
+<ul>
+<li><a href="#mag-unique-categories-inspection">🔍 Unique Categories Inspection</a></li>
+<li><a href="#chart_with_upwards_trend-detailed-classification-report">📈 Detailed Classification Report</a></li>
+<li><a href="#twisted_rightwards_arrows-confusion-matrix">🔀 Confusion matrix</a></li>
+</ul></li>
+</ul></li>
+</ul>
+<div data-align="center">
+<h1>
+LEVAK validation framework
+</h1>
+<p>
+<strong>A comprehensive approach to validate the LEVAK evidence map</strong>
+</p>
+<p>
+<strong>Prepared by:</strong> Jose F. Meneses-Echávez<br> <strong>Collaborators:</strong> Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland
+</p>
+<p>
+<em>Department of Infectious Disease Control and Vaccines</em><br> Norwegian Institute of Public Health (NIPH), Oslo, Norway
+</p>
+<p>
+<strong>Contact:</strong> <a href="mailto:jose.meneses@fhi.no">jose.meneses@fhi.no</a> &nbsp;|&nbsp; <strong>Date:</strong> 07.05.2026 (living document, continuously updated)
+</p>
+<!-- Badges -->
+<p>
+<img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status: Active"> <img src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" alt="Version"> <img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square" alt="License: MIT"> <img src="https://img.shields.io/badge/built%20with-R%20%26%20Quarto-276DC3?style=flat-square&amp;logo=r&amp;logoColor=white" alt="Built with R, Quarto and Python">
+</p>
+</div>
+<hr>
+<blockquote class="blockquote">
+<p>[!IMPORTANT]</p>
+<p>This validation repository is <strong>being updated</strong> 😉. We’d appreciate hearing from you! For <strong>feedback</strong> and queries, please contact <code>Jose F. Meneses-Echavez</code> at jose.meneses@fhi.no.</p>
+</blockquote>
+<section id="background" class="level2">
+<h2 class="anchored" data-anchor-id="background">Background</h2>
+<p>The study selection (screening) process in the living evidence map for the Adult Immunisation in Norway <a href="https://github.com/jmeneses90/LEVAK">LEVAK</a> is supported by the <a href="https://mikkelvembye.github.io/AIscreenR/index.html">AIscreenR</a> package.</p>
+<p>For a step-by-step guide on how to use <code>AIscreenR</code>, please refer to the <a href="https://mikkelvembye.github.io/AIscreenR/index.html">AIscreenR documentation</a> and check our <a href="https://github.com/jmeneses90/LEVAK/tree/main/validation/HZV">proof-of-concept evaluation</a>. The reader will find a nuanced, stepwise workflow detailing how references are uploaded, how the text file is processed, how the screening process is run in <code>AIscreenR</code>, and how the results are analyzed and reported. Details on the LEVAK methodological framework are available at: https://osf.io/pmut5/overview.</p>
+<p>The first validation case (<a href="#influenza-vaccines">Influenza vaccines</a>) will be used as the example to describe every single step in the validation framework. For further details or queries, please contact: Jose Meneses-Echavez at: [jose.meneses@fhi.no].</p>
+</section>
+<section id="objective" class="level2">
+<h2 class="anchored" data-anchor-id="objective">Objective</h2>
+<p>This <strong>prospective</strong> evaluation aims to assess the performance of <code>AIscreenR</code> in screening references at the title and abstract level in the different categories and folders presented in the living evidence map for vaccine research <a href="https://github.com/jmeneses90/LEVAK">LEVAK</a>. Manual screening by content experts is the gold-standard comparative benchmark.</p>
+<blockquote class="blockquote">
+<p>[!IMPORTANT]</p>
+<p>The first prospective validation case is <code>influenza</code> vaccines, which is presented below in detail. The other validation cases are presented in a more concise manner to enhance readability.</p>
+</blockquote>
+</section>
+</section>
+<section id="influenza-vaccines" class="level1">
+<h1>Influenza vaccines</h1>
+<p>The validation methods are presented separately for the two main evidence pillars in LEVAK: a) vaccine effectiveness and safety, and b) burden of disease and risk groups.</p>
+<section id="vaccine-effectiveness-and-safety" class="level2">
+<h2 class="anchored" data-anchor-id="vaccine-effectiveness-and-safety">Vaccine effectiveness and safety</h2>
+<section id="first-validation" class="level3">
+<h3 class="anchored" data-anchor-id="first-validation">First validation</h3>
+<p>The literature searches yielded a total of 5451 unique references:</p>
+<ul>
+<li>2023 (1733 references)</li>
+<li>2024 (1553 references)</li>
+<li>2025 (1731 references)</li>
+<li>2026 (434 references)</li>
+</ul>
+<p>References from 2026 are used in this validation 1️⃣. To develop a robust prompt, we first evaluated <code>AIscreenR</code>’s performance by screening a random sample of 200 references. During the second week of <strong>April 2026</strong>, two content experts (Birgitte Klüwer and Anna Hayman Robertson) screened these references for eligibility based on predefined selection criteria (available in the LEVAK protocol).</p>
+</section>
+</section>
+<section id="importing-the-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="importing-the-dataset">Importing the dataset</h2>
+<p>The dataset is in RIS format. We will read the RIS file into a dataframe and then rename some columns for better clarity.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ref_inf_valid_1 &lt;- read_ris_to_dataframe("validation/data/influensa/inf_es/Influensa_effekt_validering_1st200.txt")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Rename U4 to "human_code"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ref_inf_valid_1 &lt;- ref_inf_valid_1 %&gt;%</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   rename(human_code = U4)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Rename record_id to "ID"</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ref_inf_valid_1 &lt;- ref_inf_valid_1 %&gt;%</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#   rename(ID = record_id)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># colnames(ref_inf_valid_1) #checking the columns</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># saving the references in the workspace</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(ref_inf_valid_1, "validation/data/influensa/inf_es/ref_inf_valid_1.rds")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="prompt" class="level2">
+<h2 class="anchored" data-anchor-id="prompt">Prompt</h2>
+<p>Following a first draft of the prompt prepared by Jose Meneses and approved by the content experts, we ran the screening process in <code>AIscreenR</code> as follows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prompt_inf_valid1 &lt;-"Role: You are an expert systematic review screener expert in vaccinology and epidemiology. Task: Evaluate whether a study meets the following eligibility criteria: 1. Inclusion Criteria: A study must meet all the following criteria to be included:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># # Population: Human participants of any age, health status, or vaccination history. Intervention: The study evaluates the effects, efficacy, or safety of any influenza vaccine. The study must report data specifically on influenza vaccines.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># # Comparison: No restrictions (any comparator or no comparator is acceptable). Eligible Study Designs: Experimental studies: Randomized controlled trials (RCTs), non-randomized studies, quasi-experimental.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># # Observational: Prospective/retrospective cohort, population-based, registry-based, case-control, and nested case-control. Secondary/Other: Systematic reviews, meta-analyses, and post-marketing safety evaluations. Include guidelines only if explicitly based on systematic reviews. </span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># # 2. Exclusion Criteria. Exclude the study if any of the following apply: Not conducted in humans; does not report results specific to influenza vaccines; cross-sectional studies; surveys or purely self-reported data without outcome validation;  qualitative studies; narrative (non-systematic) reviews; case reports, case series, editorials, commentaries, letters without original or synthesized data.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># # Evaluation Rule: Does the study meet all the inclusion criteria? Only include the study if every criterion is satisfied. Provide a rationale for your assessment"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># writeLines(prompt_inf_valid1, "validation/prompts/influensa/inf_es/prompt_inf_valid1.txt")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="running-the-screening" class="level2">
+<h2 class="anchored" data-anchor-id="running-the-screening">Running the screening</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#inf_valid1_screening &lt;-  tabscreen_gpt(</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">#data = references_inf_valid_1,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">#prompt = prompt_influensa_valid_1,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">#studyid = ID,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">#title = title,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">#abstract = abstract,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">#model = "gpt-5-mini",</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#reps = 1,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">#decision_description = TRUE</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># saving the screening results</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(inf_valid1_screening, "validation/outputs/influensa/inf_es/inf_valid1_screening.rds")</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># convert the rds file to Excel for result analysis</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># write.xlsx(inf_valid1_screening,"validation/outputs/influensa/inf_es/inf_valid1_screening.xlsx")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<section id="performance-metrics-validation-1" class="level3">
+<h3 class="anchored" data-anchor-id="performance-metrics-validation-1">Performance metrics (validation 1)</h3>
+<p>We use the function <code>screen_analyzer</code> in <code>AIscreenR</code> to calculate the performance metrics, as follows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># loading the screeing result file</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>inf_valid1_screening <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_es/inf_valid_1_screening.rds"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># class(inf_valid1_screening) # checking the class: gpt, list</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>inf_valid1_analysis <span class="ot">&lt;-</span> <span class="fu">screen_analyzer</span>(inf_valid1_screening, <span class="at">human_decision =</span> human_code, <span class="at">key_result =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="do">## saving the analysis as an RDS file and Excel file</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_es/inf_valid1_analysis.rds")</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># inf_valid1_analysis_excel &lt;- write.xlsx(inf_valid1_analysis, "C:/Users/JOFM/Desktop/LEVAK/validation/outputs/influensa/inf_valid1_analysis_excel.xlsx")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Performance metric</th>
+<th>Value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recall (Sensitivity)</td>
+<td>100%</td>
+<td><code>AIscreenR</code> captured all 38 references considered relevant by the human reviewers. No relevant study was missed (0 False Negatives).</td>
+</tr>
+<tr class="even">
+<td>Precision</td>
+<td>46.9%</td>
+<td>Of the 81 references included by <code>AIscreenR</code>, 38 were also included by the human reviewers. The other 43 (False Positives) would still require manual review.</td>
+</tr>
+<tr class="odd">
+<td>Specificity</td>
+<td>73.5%</td>
+<td><code>AIscreenR</code> correctly discarded 119 of the 162 references that the human reviewers excluded.</td>
+</tr>
+<tr class="even">
+<td>NPV</td>
+<td>100%</td>
+<td><code>AIscreenR</code> correctly excluded all the irrelevant studies (those excluded by human coders).</td>
+</tr>
+<tr class="odd">
+<td>F2 score</td>
+<td>81.5%</td>
+<td>The high value reflects the perfect recall, together with a moderate precision.</td>
+</tr>
+</tbody>
+</table>
+<section id="false-positives-analysis" class="level4">
+<h4 class="anchored" data-anchor-id="false-positives-analysis">False positives analysis</h4>
+<p>The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by <code>AIscreenR</code> but excluded by content experts.</p>
+<p><strong>Note</strong>: We will analyze the false positives to identify any common characteristics or patterns that may have led to their inclusion by <code>AIscreenR</code>. This analysis will help us understand the limitations of <code>AIscreenR</code> and provide insights for improving its performance in future screenings.</p>
+<p>The LEVAK team used the insights from this false negative analysis to refine the prompt and put it to the test in a second round of screening.</p>
+</section>
+</section>
+<section id="second-validation" class="level3">
+<h3 class="anchored" data-anchor-id="second-validation">Second validation</h3>
+<p>The content experts (human_coders) independently read the remaining <code>234 references</code> from 2026 (validation 2️⃣). We used the same approach as described for the first validation above.</p>
+<p>We first selected the remaining 234 references from 2026:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># references_inf_valid_2 &lt;- read_ris_to_dataframe("data/Influensa_2d_2026_234_validering.txt")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Screening</strong></p>
+<p>To preserve validity, we used the same prompt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># influensa_valid_2_screening &lt;-  tabscreen_gpt(</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   data = references_inf_valid_2,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   prompt = prompt_influensa_valid_1,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   studyid = ID,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   title = title,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   abstract = abstract,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   model = "gpt-5-mini",</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   reps = 1,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#   decision_description = TRUE</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(influensa_valid_2_screening, "influensa_valid_2_screening.rds")</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># influensa_valid_2_screening &lt;- readRDS("influensa_valid_2_screening.rds")</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co"># # convert the rds file to Excel for result analysis (counting the number of included and excluded studies based on the AI screening results)</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># write.xlsx(influensa_valid_2_screening,"influensa_valid_2_screening_results.xlsx")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Analysis</strong></p>
+<p><strong>Performance metrics</strong></p>
+<p><strong>Note</strong> explore the 4 <code>FN</code>s (human_in_gpt_ex)</p>
+<p><strong>Previous analysis</strong></p>
+<p><code>AIscreenR</code> included 77 studies and excluded 157 studies based on the screening process.</p>
+<p><strong>Key results, second validation</strong></p>
+<ul>
+<li><p><code>AIscreenR</code> had four false negatives. Besides, its <strong>recall is 88%</strong>, which means that it correctly identified almost all of the studies that were included by human reviewers (nine out of ten references).</p></li>
+<li><p>The <strong>specificity</strong> <code>AIscreenR</code> is <strong>76%</strong>, which means that it correctly excluded 76% of the studies that were excluded by human reviewers.</p></li>
+</ul>
+</section>
+<section id="third-validation-3" class="level3">
+<h3 class="anchored" data-anchor-id="third-validation-3">Third validation 3️⃣</h3>
+<p>After detailed analysis of the previous screening results, the content experts add <em>Immunogenicity</em> into the prompt. We test the results comparing against the previous two evaluations above.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prompt_influensa_valid_2 &lt;- "Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. Task: Evaluate the study meets the eligibility criteria below, based strictly on its title and abstract.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Eligibility Criteria</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Inclusion Criteria (Must meet ALL of the following):</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># - Population: Human participants of any age, health status, or vaccination history.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># - Intervention: Explicitly evaluates the effects, efficacy, safety or immunogenicity of influenza vaccines. The study MUST report specific outcome data for influenza vaccines. Include immunogenicity studies only if they explicitly address the antibody response.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># - Comparator: Any comparator (e.g., no vaccine, placebo vaccine, another influenza vaccine, or vaccine against another disease).</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># - Eligible Study Designs:</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># • Experimental studies: Randomized controlled trials and quasi-experimental studies (non-randomized trials).</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># • Observational studies: Post-marketing surveillance (Phase IV trials), case-control studies (traditional and test-negative), nested case-control, self-controlled case series, case-crossover studies, and cohort studies (prospective and retrospective).</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># • Health-economic studies: Cost-effectiveness analysis (CEA), cost-utility analysis (CUA), cost-minimization analysis (CMA), cost-benefit analysis (CBA), and cost-consequence analysis.</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># • Secondary research: systematic reviews (with or without meta-analysis), overviews of reviews, living evidence maps, and clinical guidelines explicitly based on systematic reviews.</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Exclusion Criteria (Exclude if ANY of the following apply):</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># - Missing Information: Insufficient details in the title/abstract to confirm eligibility; missing abstract (unless the title explicitly specifies an eligible study design); or missing title.</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co"># - Out of Scope: Non-human studies; studies not evaluating/reporting specific effects, efficacy, or safety data for influenza vaccines.</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co"># - Ineligible Study Designs: Cross-sectional studies; surveys or self-reported data lacking outcome validation; qualitative studies; narrative (non-systematic) reviews; scoping reviews; mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editor; and letters without original data.</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Constraints &amp; Rules</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"># - Base your decision ONLY on the provided title and abstract. Full-text evaluation is not possible to confirm eligibility.</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co"># - Include a study ONLY if every inclusion criterion is met and no exclusion criterion applies.</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Required Output Format</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co"># - Decision: [Include / Exclude]</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co"># - Primary Reason: [Briefly state the core reason for the decision]</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co"># - Rationale: [Provide a concise, step-by-step breakdown referencing specific criteria]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="performance-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="performance-metrics">Performance Metrics</h3>
+<ul>
+<li><p><strong>Confusion matrix</strong></p>
+<ul>
+<li><p>True Positives (<code>human_in_gpt_in = 36</code>): Both the content experts and AIscreenR agreed on the inclusion of 36 articles.</p></li>
+<li><p>True Negatives (<code>human_ex_gpt_ex = 129</code>): Both agreed on the exclusion of 129 articles.</p></li>
+<li><p>False Negatives (<code>human_in_gpt_ex = 2</code>): Only 2 relevant articles included by the content experts were missed by AIscreenR.</p></li>
+<li><p>False Positives (<code>human_ex_gpt_in = 33</code>): AIscreenR included 33 articles that were originally excluded by the content experts.</p></li>
+</ul></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Performance metric</th>
+<th>Value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recall (Sensitivity)</td>
+<td>94.7%</td>
+<td><code>AIscreenR</code> included 36 of the 38 references considered relevant by the content experts. The remaining 5.3% (the 2 False Negatives) were missed.</td>
+</tr>
+<tr class="even">
+<td>Precision</td>
+<td>52.2%</td>
+<td>Of the 69 references included by <code>AIscreenR</code>, 36 were also included by the content experts. The other 33 (False Positives) would still require manual review.</td>
+</tr>
+<tr class="odd">
+<td>Specificity</td>
+<td>79.6%</td>
+<td><code>AIscreenR</code> correctly discarded 129 of the 162 references that the content experts excluded.</td>
+</tr>
+<tr class="even">
+<td>NPV</td>
+<td>98.5%</td>
+<td>Of the 131 references excluded by <code>AIscreenR</code>, 129 were truly irrelevant. Only 1.5% (the 2 False Negatives) were relevant studies wrongly excluded.</td>
+</tr>
+<tr class="odd">
+<td>F2 score</td>
+<td>81.4%</td>
+<td>A recall-weighted summary of performance. The high value reflects the high recall, together with a moderate precision.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note</strong> - The two <code>FN</code>s correspond to an scoping review <a href="#0">https://dx.doi.org/10.1016/j.vaccine.2026.128341</a> and 2) a research letter without abstract (<a href="https://dx.doi.org/10.1001/jama.2026.2173" class="uri">https://dx.doi.org/10.1001/jama.2026.2173</a>)</p>
+</section>
+</section>
+<section id="burden-of-disease-and-risk-groups" class="level2">
+<h2 class="anchored" data-anchor-id="burden-of-disease-and-risk-groups">Burden of disease and risk groups 🫂</h2>
+<p>This validation repository is <strong>being updated</strong> 😉. We’d appreciate hearing from you! For feedback and queries, please contact <code>Jose F. Meneses-Echavez</code> at jose.meneses@fhi.no.</p>
+</section>
+</section>
+<section id="covid-19-vaccines" class="level1">
+<h1>COVID-19 vaccines 💉</h1>
+<p>This validation repository is <strong>being updated</strong> 😉. We’d appreciate hearing from you! For feedback and queries, please contact <code>Jose F. Meneses-Echavez</code> at jose.meneses@fhi.no.</p>
+<section id="vaccine-effectiveness-and-safety-1" class="level2">
+<h2 class="anchored" data-anchor-id="vaccine-effectiveness-and-safety-1">Vaccine effectiveness and safety</h2>
+<p><strong>Note</strong> - The content experts have already completed manual screening. Prospective validation is planned during mid-December.</p>
+</section>
+<section id="burden-of-disease-and-risk-groups-1" class="level2">
+<h2 class="anchored" data-anchor-id="burden-of-disease-and-risk-groups-1">Burden of disease and risk groups 🫂</h2>
+<p><strong>Note</strong> - The search strategies are being prepared by the information specialist.</p>
+</section>
+</section>
+<section id="pneumococcal-vaccines" class="level1">
+<h1>Pneumococcal vaccines 💉</h1>
+<blockquote class="blockquote">
+<p>[!IMPORTANT]</p>
+<p>This text is being updated 🙏</p>
+</blockquote>
+<section id="vaccine-effectiveness-and-safety-2" class="level2">
+<h2 class="anchored" data-anchor-id="vaccine-effectiveness-and-safety-2">Vaccine effectiveness and safety</h2>
+<p>Importing the references</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># uploading the text file</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ref_PNK_ES_valid_1 &lt;- read_ris_to_dataframe("validation/data/pnk/pnk_es/PNK_ef_valid.txt")</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># colnames(ref_PNK_ES_valid_1)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Data cleaning</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># # keeping only variables needed for AIscreenR and relevant metadata</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ref_PNK_ES_valid_1 &lt;- ref_PNK_ES_valid_1 %&gt;% </span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   select(abstract, keywords, author, doi, year, title, human_code, eppi_id, record_id)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># # Count references missing titles</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># sum(is.na(ref_PNK_ES_valid_1$title) |</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#       str_trim(ref_PNK_ES_valid_1$title) == "" |</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#       ref_PNK_ES_valid_1$title == "No information") # 0 ref</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># # Count references missing abstracts</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># sum(is.na(ref_PNK_ES_valid_1$abstract) |</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#       str_trim(ref_PNK_ES_valid_1$abstract) == "" |</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#       ref_PNK_ES_valid_1$abstract == "No information") # 8 ref</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co"># # Count references missing BOTH title and abstract</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co"># sum(</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#   (is.na(ref_PNK_ES_valid_1$title) | str_trim(ref_PNK_ES_valid_1$title) == "" | ref_PNK_ES_valid_1$title == "No information") &amp;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co">#   (is.na(ref_PNK_ES_valid_1$abstract) | str_trim(ref_PNK_ES_valid_1$abstract) == "" | ref_PNK_ES_valid_1$abstract == "No information")</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ) # 0 ref</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Prompt <code>effect &amp; safety</code> screening</p>
+<p>The prompt is optimized to specify that studies on children under 5 are relevant only if they are at high risk due to underlying medical conditions.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prompt_PNK_ES &lt;- "Role: You are an expert systematic review screener in vaccinology and epidemiology.</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Task: Evaluate whether a study meets the following eligibility criteria:</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Inclusion Criteria: A study must meet all of the following criteria to be included:</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># • Population: Human participants aged 5 years or older, regardless of health status or vaccination history. Studies involving children younger than 5 years are included only if the children are at high risk of severe pneumococcal disease due to underlying medical conditions (comorbidities). </span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># • Intervention: The study evaluates the effectiveness, efficacy or safety of any pneumococcal vaccine. The study must report data specifically on pneumococcal vaccines. </span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># • Comparison: Any comparator (e.g., no vaccine, placebo vaccine, another pneumococcal vaccine, or vaccine against another disease).</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># • Eligible Study Designs: </span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Experimental studies: Randomized controlled trials (parallel, cross-over, cluster, factorial, adaptive, and N-of-1 trials) and quasi-experimental studies (non-randomized trials, interrupted-time series, and difference-in-differences).</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Observational studies: Post-marketing surveillance (Phase IV trials), case-control studies (traditional, test-negative, indirect cohort/Broome method, nested case-control, self-controlled case series), case-crossover studies, and cohort studies (prospective and retrospective).</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Health-economic studies: Cost-effectiveness analysis (CEA), cost-utility analysis (CUA), cost-minimization analysis (CMA), cost-benefit analysis (CBA), and cost-consequence analysis.</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Secondary research: Systematic reviews (with or without meta-analysis), overviews of reviews, living evidence maps, and clinical guidelines explicitly based on systematic reviews.</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2.    Exclusion Criteria: Exclude the study if any of the following apply: </span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Missing Information: Insufficient details in the title/abstract to confirm eligibility; missing abstract (unless the title explicitly specifies an eligible study design); or missing title; </span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Out of scope: Studies reporting on routine childhood vaccination; studies on the indirect effects of childhood pneumococcal conjugate vaccination; studies not conducted in humans; studies that only report on immunogenicity; studies that only focus on either otitis media or nasopharyngeal carriage; ecological impact studies without individual-level data.</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Ineligible study design: Cross-sectional studies; surveys or self-reported data lacking outcome validation; qualitative studies; narrative (non-systematic) reviews; scoping reviews; mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editor; and letters without original data.</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Constraints &amp; Rules</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co"># - Base your decision ONLY on the provided title, abstract, and keywords. Full-text evaluation is not possible to confirm eligibility.</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co"># - Include a study ONLY if every inclusion criterion is met and no exclusion criterion applies.</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Required Output Format</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co"># - **Decision:** [Include / Exclude]</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="co"># - **Primary Reason:** [Briefly state the core reason for the decision]</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co"># - **Rationale:** [Provide a concise, step-by-step breakdown referencing specific criteria]"</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">###</span><span class="co"> saving the prompt</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="co"># writeLines(prompt_PNK_ES, "validation/prompts/pnk/pnk_es/prompt_PNK_ES.txt")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Screening command</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PNK_ES_screening1 &lt;- tabscreen_gpt(</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   data = ref_PNK_ES_valid_1,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   prompt = prompt_PNK_ES,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   studyid = record_id,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   title = title,</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   abstract = abstract,</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   model = "gpt-5-mini",</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   reps = 1,</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">#   decision_description = TRUE</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="co"># # saving the screening results</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(PNK_ES_screening1,"validation/outputs/pnk/pnk_es/PNK_ES_screening1.rds")</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="co"># # saving the screening results as an Excel file</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co"># write_xlsx(as.data.frame(PNK_ES_screening1), "validation/outputs/pnk/pnk_es/PNK_ES_screening1.xlsx")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Analysing the screening results</p>
+<p>Counting inclusion and exclusion from AIscreenR</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># # Count the number of included and excluded studies from AIscreenR</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># PNK_ES_screening1$answer_data%&gt;% </span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># count(decision_binary)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>AIscreenR</code> included 61 studies, and excluded 189 studies.</p>
+<p>Performance metrics</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = TRUE)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># print(screen_analyzer(PNK_ES_screening1, human_decision = human_code, key_result = FALSE), width = Inf)</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># PNK_ES_screening1_results &lt;- screen_analyzer(</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#     PNK_ES_screening1,</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#     human_decision = human_code,</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#     key_result = FALSE</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># )</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># print(PNK_ES_screening1_results) # visualising </span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(PNK_ES_screening1_results, "validation/outputs/pnk/pnk_es/PNK_ES_screening1_results.rds") # saving the R object</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Performance metric</th>
+<th>Value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recall (Sensitivity)</td>
+<td>96.4%</td>
+<td><code>AIscreenR</code> included 27 of the 28 studies that were included by the content experts.</td>
+</tr>
+<tr class="even">
+<td>Precision</td>
+<td>44.3%</td>
+<td>Of the 61 studies included by <code>AIscreenR</code>, 27 were also included by the content experts. The other 34 (False Positives) would still require manual review.</td>
+</tr>
+<tr class="odd">
+<td>Specificity</td>
+<td>84.7%</td>
+<td><code>AIscreenR</code> correctly discarded 188 of the 222 studies that the content experts excluded.</td>
+</tr>
+<tr class="even">
+<td>NPV</td>
+<td>99.5%</td>
+<td>Of the 189 studies excluded by <code>AIscreenR</code>, 188 were truly irrelevant. Only 0.5% (the 1 False Negative) was a relevant study wrongly excluded.</td>
+</tr>
+<tr class="odd">
+<td>F2 score</td>
+<td>78.0%</td>
+<td>A recall-weighted summary of performance. The high value reflects the very high recall, together with a moderate precision.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="burden-of-disease-and-risk-groups-2" class="level2">
+<h2 class="anchored" data-anchor-id="burden-of-disease-and-risk-groups-2">Burden of disease and risk groups</h2>
+<p><strong>Note</strong> Brita Winje and Jacob Berild are screening manually for this category 🫂. Expected completion date is mid-December 2026.</p>
+</section>
+</section>
+<section id="attitudes-toward-vaccination-vaccine-coverage" class="level1">
+<h1>Attitudes toward vaccination &amp; vaccine coverage 🤔</h1>
+<p>As reported in our <a href="https://osf.io/pmut5/overview">LEVAK protocol</a>, this evidence pillar consist of two categories: a) Attitudes toward vaccination b) Interventions to increase vaccine coverage/uptake. For details on the selection criteria within the categories, please visit our <a href="https://osf.io/pmut5/overview">LEVAK protocol</a>.</p>
+<p>Search strategies are built up differently for primary studies than for secondary research. For example, the possibility of limiting the searches to specific contexts and prioritized interventions differs between primary studies and evidence syntheses. Therefore, we conducted specific validations for primary studies and for secondary research separately to better understand the performance of <code>AIscreenR</code> in each of these two categories.</p>
+<pre class="mermaid"><code>graph TD;
+    A[Attitudes toward vaccination &amp; uptake]--&gt;B[Primary research];
+    A--&gt;C[Secondary research];
+    B--&gt;D[Descriptive studies];
+    B--&gt;E[Effect studies];
+    C--&gt;F[Systematic reviews, umbrella reviews, evidence maps];</code></pre>
+<section id="primary-research" class="level3">
+<h3 class="anchored" data-anchor-id="primary-research">Primary research</h3>
+<section id="descriptive-studies-on-attitudes-toward-vaccination-vaccine-coverage" class="level4">
+<h4 class="anchored" data-anchor-id="descriptive-studies-on-attitudes-toward-vaccination-vaccine-coverage">Descriptive studies on attitudes toward vaccination &amp; vaccine coverage</h4>
+<p>We randomly selected 250 references from the search results from the databases. These were manually screened, independently and blinded, by Jose Meneses-Echavez and Angela Susan Labberton. A consensus meeting took place on December 2d, in which the two content experts discussed their decisions and resolved any disagreements. The final decisions were used as the reference standard for evaluating the performance of <code>AIscreenR</code>.</p>
+<p>This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela Susan Labberton (content expert with experience in the field).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># testref &lt;- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co"># view(testref)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># nrow(testref)</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="co"># write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import pandas as pd</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co"># # dimensions</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co"># print("inc1 shape:", data1.shape)</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co"># print("exc1 shape:", data2.shape)</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co"># # columns</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co"># print("inc1 columns:", data1.columns.tolist())</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a><span class="co"># print("exc1 columns:", data2.columns.tolist())</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Removing irrelevant columns in the datasets to focus on the relevant information for screening.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># #selecting the relevant column names (those needed for the screening)</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># cols = [</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     "key",</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">#     "title",</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co">#     "year",</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co">#     "authors",</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="co">#     "abstract",</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="co">#     "doi",</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co">#     "keywords",</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co">#     "pubmed_id",</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="co">#     "pmc_id",</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ]</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="co"># # filtering</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="co"># data1_sub = data1.loc[:, cols].copy()</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="co"># data2_sub = data2.loc[:, cols].copy()</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="co"># # inspecting the filtered data</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="co"># print("inc1_sub shape:", data1_sub.shape)</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="co"># print("exc1_sub shape:", data2_sub.shape)</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="co"># print("inc1_sub columns:", data1_sub.columns.tolist())</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a><span class="co"># print("exc1_sub columns:", data2_sub.columns.tolist())</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Prompt for screening descriptive studies</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># prompt_hold_desc &lt;- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># • Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># • Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># • Constraints &amp; Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co"># • Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="co"># writeLines(prompt_hold_desc, "validation/prompts/holdninger/hold_deskriptiv_prim/prompt_hold_desc.txt")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="effect-studies-on-attitudes-toward-vaccination-vaccine-coverage" class="level4">
+<h4 class="anchored" data-anchor-id="effect-studies-on-attitudes-toward-vaccination-vaccine-coverage">Effect studies on attitudes toward vaccination &amp; vaccine coverage</h4>
+<p>Date: 09.11.2026 - Ingvild run the searches only in MEDLINE without the search terms of setting. This search yields 792 references. The references were exported in RIS format and saved in the folder “data/holdninger/hold_tiltak_prim” with the name “Test LEVAK tiltak uten setting.txt”. Bo and Angela will check a random sample of between 50-100 references to see how many relevant references could have been missed by this search.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># testref &lt;- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># view(testref)</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># nrow(testref)</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co"># saveRDS(testref, "C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/outputs/holdninger/hold_tiltak_prim/testref.rds")</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># write_csv(testref, "outputs/holdninger/hold_tiltak_prim/testref.csv")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="secondary-research" class="level3">
+<h3 class="anchored" data-anchor-id="secondary-research">Secondary research</h3>
+</section>
+<section id="evidence-synthesis-on-both-attitudes-toward-vaccination-interventions-to-increase-vaccine-coverageuptake" class="level3">
+<h3 class="anchored" data-anchor-id="evidence-synthesis-on-both-attitudes-toward-vaccination-interventions-to-increase-vaccine-coverageuptake">Evidence synthesis on both attitudes toward vaccination &amp; interventions to increase vaccine coverage/uptake</h3>
+<p>This section of the validation evaluates the performance of <code>AIscreenR</code> in identifying the prioritized types of evidence synthesis reporting on both estimates of public attitudes toward vaccination and effect studies evaluating interventions to increase vaccine coverage and impact public attitudes toward vaccination. In other words, this validation captures secondary research on cross-sectional studies describing estimates of public attitudes toward vaccination and vaccine coverage, and then, in the effects section, it covers the interventions that impact them.</p>
+</section>
+</section>
+<section id="study-design-classification" class="level1">
+<h1>Study design classification 📊</h1>
+<p>Here you can find the validation results for each classification model, against the content experts’ classification.</p>
+<section id="gemini-3.6-flash" class="level2">
+<h2 class="anchored" data-anchor-id="gemini-3.6-flash">Gemini-3.6-flash 🏆</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total Rows</strong></td>
+<td style="text-align: left;">174</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Correct</strong></td>
+<td style="text-align: left;">151</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Incorrect</strong></td>
+<td style="text-align: left;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Overall Accuracy</strong></td>
+<td style="text-align: left;"><strong>86.78%</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<section id="unique-categories-inspection" class="level3">
+<h3 class="anchored" data-anchor-id="unique-categories-inspection">🔍 Unique Categories Inspection</h3>
+<ul>
+<li><strong>Researchers Categories [10]:</strong> <code>case-control</code>, <code>cohort</code>, <code>cross-sectional</code>, <code>health economic studies</code>, <code>non-randomized</code>, <code>other</code>, <code>rct</code>, <code>systematic review</code>, <code>umbrella reviews</code>, <code>unknown</code></li>
+<li><strong>Tested Model Categories [10]:</strong> <code>case-control</code>, <code>cohort</code>, <code>cross-sectional</code>, <code>evidence map</code>, <code>health economic studies</code>, <code>non-randomized</code>, <code>other</code>, <code>rct</code>, <code>systematic review</code>, <code>umbrella reviews</code></li>
+</ul>
+<blockquote class="blockquote">
+<p>⚠️ Categories found in prediction but not in ground truth: <code>{'evidence map'}</code><br>
+ℹ️ Researcher categories never predicted by the model: <code>{'unknown'}</code></p>
+</blockquote>
+<hr>
+</section>
+<section id="detailed-classification-report" class="level3">
+<h3 class="anchored" data-anchor-id="detailed-classification-report">📈 Detailed Classification Report</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 43%">
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Category</th>
+<th style="text-align: center;">Precision</th>
+<th style="text-align: center;">Recall</th>
+<th style="text-align: center;">F1-Score</th>
+<th style="text-align: center;">Support</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>case-control</strong></td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>cohort</strong></td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">0.90</td>
+<td style="text-align: center;">0.88</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>cross-sectional</strong></td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.67</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>evidence map</strong></td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>health economic studies</strong></td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>non-randomized</strong></td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.40</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>other</strong></td>
+<td style="text-align: center;">0.62</td>
+<td style="text-align: center;">0.42</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>rct</strong></td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">0.90</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>systematic review</strong></td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>umbrella reviews</strong></td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>unknown</strong></td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Accuracy</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>0.87</strong></td>
+<td style="text-align: center;"><strong>174</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Macro Avg</strong></td>
+<td style="text-align: center;">0.62</td>
+<td style="text-align: center;">0.70</td>
+<td style="text-align: center;">0.65</td>
+<td style="text-align: center;">174</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Weighted Avg</strong></td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">0.84</td>
+<td style="text-align: center;">174</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="confusion-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="confusion-matrix">🔀 Confusion matrix</h3>
+<p><em>(Rows = Actual True Category, Columns = Predicted Category)</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Actual &nbsp;Predicted</th>
+<th style="text-align: center;">case-control</th>
+<th style="text-align: center;">cohort</th>
+<th style="text-align: center;">cross-sectional</th>
+<th style="text-align: center;">evidence map</th>
+<th style="text-align: center;">health econ.</th>
+<th style="text-align: center;">non-randomized</th>
+<th style="text-align: center;">other</th>
+<th style="text-align: center;">rct</th>
+<th style="text-align: center;">systematic rev.</th>
+<th style="text-align: center;">umbrella rev.</th>
+<th style="text-align: center;">unknown</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>case-control</strong></td>
+<td style="text-align: center;"><strong>20</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>cohort</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>35</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>cross-sectional</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>evidence map</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>health economic</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>non-randomized</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>other</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>5</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>rct</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>23</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>systematic rev.</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>55</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>umbrella rev.</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>unknown</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Concluding remarks</strong></p>
+<p><code>Gemini</code> (Gemini-3.6-flash) achieved an overall accuracy of 87% compared with the the LEVAK teams’ manual classifications. 23 references (13%) misclassified.</p>
+<p>Performance was highest for systematic reviews (F1 = 0.97), case-control studies (F1 = 0.95), randomized controlled trials (RCTs; F1 = 0.90), and cohort studies (F1 = 0.88). Conversely, residual categories (“other,” F1 = 0.50; “unknown,” F1 = 0.00) and categories with very few records (non-randomized studies, cross-sectional studies, and evidence maps) were poorly or unreliably classified.</p>
+<p>The primary limitation of this analysis is the small and imbalanced sample size across study designs. Therefore, we will prepare a larger, more balanced sample for the upcoming analyses for this step in LEVAK.</p>
+<p><code>Case-control</code> studies achieve perfect recall (1.00), no true case-control studies were missed. This is a positive result given how common this design is in vaccine research (e.g., test negative designs for vaccine effectiveness). Perfect recall is also observed for <code>health economic</code> studies and <code>umbrella reviews</code>.</p>
+<p><code>Systematic reviews</code> are the best-classified major category, with a precision of 0.96 and a recall of 0.98. Of note, <code>systematic reviews</code> are overrepresented in this dataset and typically state their design explicitly in the title or abstract, making them relatively straightforward for an LLM to identify.</p>
+<p><code>Cohort studies</code> are the second-largest class, with a recall of 0.90 and a precision of 0.85. The roughly six false positives make cohort studies the main “attractor” class in LEVAK, absorbing records from other categories (likely cross-sectional, non-randomized, “other,” and “unknown”). This is expected, as <em>“cohort”</em> often serves as a default label for observational designs involving follow-up or retrospective data. We are currently inspecting these six misclassifications.</p>
+<p><code>RCTs</code> achieve a recall of 0.96 and a precision of 0.85. This indicates that <code>Gemini</code> will rarely miss a true <code>RCT</code> in LEVAK, though roughly four <code>non-RCTs</code> were mislabeled as <code>RCTs</code>. It is known that LLMs tend to over-assign the <code>RCT</code> label when abstracts use trial-like phrasing (e.g., “participants were allocated”) without explicitly confirming randomization.</p>
+<p>The <code>Unknown</code> category is challenging. This category was never correctly predicted and accounted for 9 of the 23 discrepancies (~40%). Conceptually, this category differs from specific study designs. LEVAK operates only at title and abstract level, so missing and incomplete information is common. The LEVAK team used <code>Unknown</code> when missing or ambiguous information prevented classification. Because LLMs tend to commit to a best guess rather than abstain, these records were assigned to specific designs instead.</p>
+<p>Sparse categories: <code>Non-randomized studies</code> had a precision of 0.33 and a recall of 0.50, though this is inconclusive given the small count (<span class="math inline">\(n = 2\)</span>). Similarly, estimates for <code>cross-sectional</code> studies (F1 = 0.67, <span class="math inline">\(n = 1\)</span>) and <code>evidence maps</code> (<span class="math inline">\(n = 0\)</span>) cannot be reliably interpreted. For <code>evidence maps</code>, which had no reference cases, zero scores reflect either a small number of false positives or default zero metrics for an empty class.</p>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
