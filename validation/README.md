@@ -87,13 +87,13 @@ updated)
 <!-- Badges -->
 <p>
   <a href="https://www.r-project.org/other-docs.html" target="_blank">
-    <img src="https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white" alt="R" />
+    <img src="https://img.shields.io/badge/built%20with-R-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R" />
   </a>
   <a href="https://quarto.org/docs/guide/" target="_blank">
-    <img src="https://img.shields.io/badge/Quarto-75AADB?style=flat-square&logo=quarto&logoColor=white" alt="Quarto" />
+    <img src="https://img.shields.io/badge/built%20with-Quarto-75AADB?style=flat-square&logo=quarto&logoColor=white" alt="Built with Quarto" />
   </a>
   <a href="https://docs.python.org/3/" target="_blank">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+    <img src="https://img.shields.io/badge/built%20with-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Built with Python" />
   </a>
 </p>
 
