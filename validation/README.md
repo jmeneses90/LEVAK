@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-12-22
+2026-12-23
 
 - [Background](#background)
 - [Objective](#objective)
@@ -57,6 +57,51 @@ Jose F. Meneses-Echavez
 > Vaccines, Norwegian Institute of Public Health, Oslo, Norway\
 > **Contact:** jose.meneses@fhi.no\
 > **Date:** continuously updated
+
+<div data-align="center">
+
+<h1>
+
+Título del Proyecto o Reporte
+</h1>
+
+<p>
+
+<strong>Subtítulo descriptivo breve</strong>
+</p>
+
+<p>
+
+<strong>Prepared by:</strong> Jose F. Meneses-Echávez<br>
+<strong>Collaborators:</strong> Rafael Nozal, Brita Askeland, Birgitte
+Klüwer, Anna Hayman R, Ingvild Kirkehei, Kjersti Rydland
+</p>
+
+<p>
+
+<em>Department of Infectious Disease Control and Vaccines</em><br>
+Norwegian Institute of Public Health (NIPH), Oslo, Norway
+</p>
+
+<p>
+
+<strong>Contact:</strong>
+<a href="mailto:jose.meneses@fhi.no">jose.meneses@fhi.no</a>  \| 
+<strong>Date:</strong> 07.05.2026
+</p>
+
+<!-- Badges debajo de la portada -->
+<p>
+
+<img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status: Active" />
+<img src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" alt="Version" />
+<img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square" alt="License: MIT" />
+<img src="https://img.shields.io/badge/built%20with-R%20%26%20Quarto-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R and Quarto" />
+</p>
+
+</div>
+
+------------------------------------------------------------------------
 
 > [!IMPORTANT]
 >
