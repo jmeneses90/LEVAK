@@ -584,24 +584,24 @@ by Angela Susan Labberton (content expert with experience in the field).
 ``` python
 import pandas as pd
 
-data1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-data2 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+inc1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+exc1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
 
 # checking the dimensions
-print("inc1 shape:", data1.shape)
+print("inc1 shape:", inc1.shape)
 ```
 
 ``` python
-print("exc1 shape:", data2.shape)
+print("exc1 shape:", exc1.shape)
 ```
 
 ``` python
 # columns
-print("inc1 columns:", data1.columns.tolist())
+print("inc1 columns:", inc1.columns.tolist())
 ```
 
 ``` python
-print("exc1 columns:", data2.columns.tolist())
+print("exc1 columns:", exc1.columns.tolist())
 ```
 
 Removing irrelevant columns in the datasets to focus on the relevant
@@ -622,31 +622,65 @@ cols = [
 ]
 
 # filtering
-data1_sub = data1.loc[:, cols].copy()
-data2_sub = data2.loc[:, cols].copy()
+inc1_clean = inc1.loc[:, cols].copy()
+exc1_clean = exc1.loc[:, cols].copy()
 
 # inspecting the filtered data
-print("inc1_sub shape:", data1_sub.shape)
+print("included shape:", inc1_clean.shape)
 ```
 
 ``` python
-print("exc1_sub shape:", data2_sub.shape)
+print("excluded shape:", exc1_clean.shape)
 ```
 
 ``` python
-print("inc1_sub columns:", data1_sub.columns.tolist())
+print("included columns:", inc1_clean.columns.tolist())
 ```
 
 ``` python
-print("exc1_sub columns:", data2_sub.columns.tolist())
+print("excluded columns:", exc1_clean.columns.tolist())
 ```
 
 Adding the human_code column to the datasets to indicate the decisions
 made by the content experts (1 for include, 0 for exclude).
 
 ``` python
-data1_sub["human_code"] = 1  # include
-data2_sub["human_code"] = 0  # exclude
+inc1_clean["human_code"] = 1  # include
+exc1_clean["human_code"] = 0  # exclude
+
+# verify that 'human_code' is added to the two files
+inc1_clean.shape
+```
+
+``` python
+inc1_clean.columns.tolist()
+```
+
+``` python
+exc1_clean.shape
+```
+
+``` python
+exc1_clean.head()
+```
+
+``` python
+type(exc1_clean)
+```
+
+Combining the two datasets
+
+``` python
+#concatenating 
+combined_1 = pd.concat([inc1_clean, exc1_clean], ignore_index=True)
+
+# checking structure
+combined_1.shape
+```
+
+``` python
+# check duplicates
+combined_1.duplicated().sum()
 ```
 
 Prompt for screening descriptive studies
