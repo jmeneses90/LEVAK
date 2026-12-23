@@ -50,24 +50,17 @@ Jose F. Meneses-Echavez
       Report](#chart_with_upwards_trend-detailed-classification-report)
     - [🔀 Confusion matrix](#twisted_rightwards_arrows-confusion-matrix)
 
-> **Prepared by:** Jose F. Meneses-Echavez\
-> **Collaborators:** Rafael Nozal, Brita Askeland, Birgitte Klüwer, Anna
-> Hayman R, Ingvild Kirkehei, Kjersti Rydland\
-> **Affiliation:** Department of Infectious Disease Control and
-> Vaccines, Norwegian Institute of Public Health, Oslo, Norway\
-> **Contact:** jose.meneses@fhi.no\
-> **Date:** continuously updated
-
 <div data-align="center">
 
 <h1>
 
-Título del Proyecto o Reporte
+LEVAK validation framework
 </h1>
 
 <p>
 
-<strong>Subtítulo descriptivo breve</strong>
+<strong>A comprehensive approach to validate the LEVAK evidence
+map</strong>
 </p>
 
 <p>
@@ -87,16 +80,17 @@ Norwegian Institute of Public Health (NIPH), Oslo, Norway
 
 <strong>Contact:</strong>
 <a href="mailto:jose.meneses@fhi.no">jose.meneses@fhi.no</a>  \| 
-<strong>Date:</strong> 07.05.2026
+<strong>Date:</strong> 07.05.2026 (living document, continuously
+updated)
 </p>
 
-<!-- Badges debajo de la portada -->
+<!-- Badges -->
 <p>
 
 <img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status: Active" />
 <img src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" alt="Version" />
 <img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square" alt="License: MIT" />
-<img src="https://img.shields.io/badge/built%20with-R%20%26%20Quarto-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R and Quarto" />
+<img src="https://img.shields.io/badge/built%20with-R%20%26%20Quarto-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R, Quarto and Python" />
 </p>
 
 </div>
