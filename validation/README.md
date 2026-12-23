@@ -86,11 +86,15 @@ updated)
 
 <!-- Badges -->
 <p>
-
-<img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status: Active" />
-<img src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" alt="Version" />
-<img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square" alt="License: MIT" />
-<img src="https://img.shields.io/badge/built%20with-R%20%26%20Quarto-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R, Quarto and Python" />
+  <a href="https://www.r-project.org/other-docs.html" target="_blank">
+    <img src="https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white" alt="R" />
+  </a>
+  <a href="https://quarto.org/docs/guide/" target="_blank">
+    <img src="https://img.shields.io/badge/Quarto-75AADB?style=flat-square&logo=quarto&logoColor=white" alt="Quarto" />
+  </a>
+  <a href="https://docs.python.org/3/" target="_blank">
+    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  </a>
 </p>
 
 </div>
