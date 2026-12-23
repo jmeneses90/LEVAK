@@ -104,6 +104,11 @@ py_config()
 
 
 ```{python}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
 import pandas as pd
 pd.__version__
 ```

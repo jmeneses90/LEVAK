@@ -136,13 +136,6 @@ map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK).
 Manual screening by content experts is the gold-standard comparative
 benchmark.
 
-``` python
-import pandas as pd
-pd.__version__
-```
-
-    '3.0.5'
-
 > [!IMPORTANT]
 >
 > The first prospective validation case is `influenza` vaccines, which
