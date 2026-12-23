@@ -683,6 +683,60 @@ combined_1.shape
 combined_1.duplicated().sum()
 ```
 
+``` python
+type(combined_1) #out: pandas.DataFrame
+```
+
+Saving the combined file
+
+``` python
+from pathlib import Path
+
+out_file = Path("data/holdninger/hold_deskriptiv_prim/combined_1.csv")
+combined_1.to_csv(out_file, index=False)
+```
+
+Converting the combined file to a dataframe (CSV)
+
+``` r
+#reading the file
+combined_1 <- here::here(
+  "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
+)
+
+library(readr) #loading the library
+
+# converting the file to CSV using 'read_csv'
+combined_1 <- read_csv(
+  here::here(
+    "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
+  ),
+  col_types = cols(
+    human_code = col_character(),
+    .default   = col_guess()
+  ),
+  locale = locale(encoding = "UTF-8")
+)
+
+# checking the class
+class(combined_1)
+
+# saving the csv file
+write_csv(
+  combined_1,
+  here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1_clean.csv")
+)
+```
+
+Now that the file is CSV, we can convert it to ris before using it in
+`AIscreenR`:
+
+``` r
+save_dataframe_to_ris(combined_1,
+  here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.ris")
+)
+```
+
 Prompt for screening descriptive studies
 
 ``` r
