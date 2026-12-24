@@ -121,10 +121,6 @@ pd.__version__
 #| warning: false
 #| results: 'hide'
 
-# formals(AIscreenR::get_api_key)
-
-# usethis::edit_r_environ()
-
 # get_api_key()
 ```
 
