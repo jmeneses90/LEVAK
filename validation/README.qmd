@@ -121,6 +121,12 @@ pd.__version__
 #| warning: false
 #| results: 'hide'
 
+# formals(AIscreenR::get_api_key)
+
+# usethis::edit_r_environ()
+
+# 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
+
 get_api_key()
 ```
 
@@ -855,13 +861,13 @@ Combining the two datasets
 #| results: 'hide'
 
 #concatenating 
-combined_1 = pd.concat([inc1_clean, exc1_clean], ignore_index=True)
+# combined_1 = pd.concat([inc1_clean, exc1_clean], ignore_index=True)
 
-# checking structure
-combined_1.shape
+# # checking structure
+# combined_1.shape
 
-# check duplicates
-combined_1.duplicated().sum()
+# # check duplicates
+# combined_1.duplicated().sum()
 
 type(combined_1) #out: pandas.DataFrame
 ```
@@ -889,9 +895,13 @@ CSV to xlsx
 #| warning: false
 #| results: 'hide'
 
-data = pd.read_csv("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
-data.to_excel("data.xlsx", sheet_name="Sheet1", index=False)
-type(data)
+combined_1_df = pd.read_csv("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
+combined_1_df.to_excel("combined_1_df.xlsx", sheet_name="Sheet1", index=False)
+type(combined_1_df)
+
+# from pathlib import Path
+
+# out_file = Path("validation/data/holdninger/hold_deskriptiv_prim/combined_1_df.xlsx")
 ```
 
 
@@ -958,10 +968,22 @@ prompt_hold_desc <- "Role: You are an expert systematic review screener in vacci
 # writeLines(prompt_hold_desc, "validation/prompts/holdninger/hold_deskriptiv_prim/prompt_hold_desc.txt")
 ```
 
+```{python}
+combined_1_df.head()
+```
+
+```{r}
+combined_1 <- read_csv(here::here("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv"))
+
+# str(combined_1_df[, c("key", "title", "abstract")])
+# anyNA(combined_1_df$key)
+# nrow(combined_1_df)
+```
+
 screening command
 ```{r}
 hold_desk_valid1 <- tabscreen_gpt(
-  data = data,
+  data = combined_1,
   prompt = prompt_hold_desc,
   studyid = key,
   title = title,
@@ -972,6 +994,28 @@ hold_desk_valid1 <- tabscreen_gpt(
 )
 ```
 
+```{r}
+hold_desk_v1_analysis <- screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
+hold_desk_v1_analysis
+```
+
+
+```{r}
+library(httr2)
+
+resp <- request("https://api.openai.com/v1/chat/completions") |>
+  req_auth_bearer_token(AIscreenR::get_api_key()) |>
+  req_body_json(list(
+    model = "gpt-5-mini",
+    messages = list(list(role = "user", content = "Responde OK"))
+  )) |>
+  req_error(is_error = \(r) FALSE) |>
+  req_perform()
+
+resp_status(resp)
+resp_content_type(resp)
+resp_body_string(resp)
+```
 
 
 #### Effect studies on attitudes toward vaccination & vaccine coverage
