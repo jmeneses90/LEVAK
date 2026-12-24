@@ -121,7 +121,7 @@ pd.__version__
 #| warning: false
 #| results: 'hide'
 
-# get_api_key()
+get_api_key()
 ```
 
 
@@ -889,32 +889,32 @@ Converting the combined file to a dataframe (CSV)
 #| results: 'hide'
 
 #reading the file
-combined_1 <- here::here(
-  "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
-)
+# combined_1 <- here::here(
+#   "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
+# )
 
-library(readr) #loading the library
+# library(readr) #loading the library
 
-# converting the file to CSV using 'read_csv'
-combined_1 <- read_csv(
-  here::here(
-    "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
-  ),
-  col_types = cols(
-    human_code = col_character(),
-    .default   = col_guess()
-  ),
-  locale = locale(encoding = "UTF-8")
-)
+# # converting the file to CSV using 'read_csv'
+# combined_1 <- read_csv(
+#   here::here(
+#     "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
+#   ),
+#   col_types = cols(
+#     human_code = col_character(),
+#     .default   = col_guess()
+#   ),
+#   locale = locale(encoding = "UTF-8")
+# )
 
-# checking the class
-class(combined_1)
+# # checking the class
+# class(combined_1)
 
-# saving the csv file
-write_csv(
-  combined_1,
-  here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1_clean.csv")
-)
+# # saving the csv file
+# write_csv(
+#   combined_1,
+#   here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1_clean.csv")
+# )
 ```
 
 Now that the file is CSV, we can convert it to ris before using it in `AIscreenR`:
@@ -926,15 +926,15 @@ Now that the file is CSV, we can convert it to ris before using it in `AIscreenR
 #| warning: false
 #| results: 'hide'
 
-save_dataframe_to_ris(combined_1,
-  here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.ris")
-)
+# save_dataframe_to_ris(combined_1,
+#   here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.ris")
+# )
 ```
 
 Prompt for screening descriptive studies
 
 ```{r}
-# prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
+prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
 # •	Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.
 # •	Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
 # •	Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
@@ -942,6 +942,21 @@ Prompt for screening descriptive studies
 
 # writeLines(prompt_hold_desc, "validation/prompts/holdninger/hold_deskriptiv_prim/prompt_hold_desc.txt")
 ```
+
+screening command
+```{r}
+# hold_desk_valid1 <- tabscreen_gpt(
+#   data = combined_1,
+#   prompt = prompt_hold_desc,
+#   studyid = key,
+#   title = title,
+#   abstract = abstract,
+#   model = "gpt-5-mini",
+#   reps = 1,
+#   decision_description = TRUE
+# )
+```
+
 
 
 #### Effect studies on attitudes toward vaccination & vaccine coverage
