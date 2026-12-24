@@ -876,9 +876,24 @@ Saving the combined file
 
 from pathlib import Path
 
-out_file = Path("data/holdninger/hold_deskriptiv_prim/combined_1.csv")
+out_file = Path("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
 combined_1.to_csv(out_file, index=False)
 ```
+
+
+CSV to xlsx
+```{python}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+data = pd.read_csv("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
+data.to_excel("data.xlsx", sheet_name="Sheet1", index=False)
+type(data)
+```
+
 
 Converting the combined file to a dataframe (CSV)
 ```{r}
@@ -945,16 +960,16 @@ prompt_hold_desc <- "Role: You are an expert systematic review screener in vacci
 
 screening command
 ```{r}
-# hold_desk_valid1 <- tabscreen_gpt(
-#   data = combined_1,
-#   prompt = prompt_hold_desc,
-#   studyid = key,
-#   title = title,
-#   abstract = abstract,
-#   model = "gpt-5-mini",
-#   reps = 1,
-#   decision_description = TRUE
-# )
+hold_desk_valid1 <- tabscreen_gpt(
+  data = data,
+  prompt = prompt_hold_desc,
+  studyid = key,
+  title = title,
+  abstract = abstract,
+  model = "gpt-5-mini",
+  reps = 1,
+  decision_description = TRUE
+)
 ```
 
 
