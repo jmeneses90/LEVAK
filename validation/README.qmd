@@ -92,14 +92,20 @@ library(readr)
 library(openxlsx)
 
 # install the most recent pakcage update
-# devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
+devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
 ```
 
 
 ```{r setup, include=FALSE}
-Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
-library(reticulate)
-py_config()
+update.packages(oldPkgs = "AIscreenR")
+```
+
+
+
+```{r setup, include=FALSE}
+# Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
+# library(reticulate)
+# py_config()
 ```
 
 
@@ -109,8 +115,8 @@ py_config()
 #| message: false
 #| warning: false
 #| results: 'hide'
-import pandas as pd
-pd.__version__
+# import pandas as pd
+# pd.__version__
 ```
 
 
@@ -121,7 +127,7 @@ pd.__version__
 #| warning: false
 #| results: 'hide'
 
-# get_api_key()
+get_api_key()
 ```
 
 
@@ -780,18 +786,18 @@ This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela
 #| warning: false
 #| results: 'hide'
 
-import pandas as pd
+# import pandas as pd
 
-inc1 = pd.read_csv(r"validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-exc1 = pd.read_csv(r"validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+# inc1 = pd.read_csv(r"validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+# exc1 = pd.read_csv(r"validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
 
-# checking the dimensions
-print("inc1 shape:", inc1.shape)
-print("exc1 shape:", exc1.shape)
+# # checking the dimensions
+# print("inc1 shape:", inc1.shape)
+# print("exc1 shape:", exc1.shape)
 
-# columns
-print("inc1 columns:", inc1.columns.tolist())
-print("exc1 columns:", exc1.columns.tolist())
+# # columns
+# print("inc1 columns:", inc1.columns.tolist())
+# print("exc1 columns:", exc1.columns.tolist())
 ```
 
 Removing irrelevant columns in the datasets to focus on the relevant information for screening.
@@ -803,27 +809,27 @@ Removing irrelevant columns in the datasets to focus on the relevant information
 #| results: 'hide'
 
 #selecting the relevant column names (those needed for the screening)
-cols = [
-    "key",
-    "title",
-    "year",
-    "authors",
-    "abstract",
-    "doi",
-    "keywords",
-    "pubmed_id",
-    "pmc_id",
-]
+# cols = [
+#     "key",
+#     "title",
+#     "year",
+#     "authors",
+#     "abstract",
+#     "doi",
+#     "keywords",
+#     "pubmed_id",
+#     "pmc_id",
+# ]
 
-# filtering
-inc1_clean = inc1.loc[:, cols].copy()
-exc1_clean = exc1.loc[:, cols].copy()
+# # filtering
+# inc1_clean = inc1.loc[:, cols].copy()
+# exc1_clean = exc1.loc[:, cols].copy()
 
-# inspecting the filtered data
-print("included shape:", inc1_clean.shape)
-print("excluded shape:", exc1_clean.shape)
-print("included columns:", inc1_clean.columns.tolist())
-print("excluded columns:", exc1_clean.columns.tolist())
+# # inspecting the filtered data
+# print("included shape:", inc1_clean.shape)
+# print("excluded shape:", exc1_clean.shape)
+# print("included columns:", inc1_clean.columns.tolist())
+# print("excluded columns:", exc1_clean.columns.tolist())
 ```
 
 Adding the human_code column to the datasets to indicate the decisions made by the content experts (1 for include, 0 for exclude).
@@ -834,16 +840,16 @@ Adding the human_code column to the datasets to indicate the decisions made by t
 #| warning: false
 #| results: 'hide'
 
-inc1_clean["human_code"] = 1  # include
-exc1_clean["human_code"] = 0  # exclude
+# inc1_clean["human_code"] = 1  # include
+# exc1_clean["human_code"] = 0  # exclude
 
-# verify that 'human_code' is added to the two files
-inc1_clean.shape
-inc1_clean.columns.tolist()
+# # verify that 'human_code' is added to the two files
+# inc1_clean.shape
+# inc1_clean.columns.tolist()
 
-exc1_clean.shape
-exc1_clean.head()
-type(exc1_clean)
+# exc1_clean.shape
+# exc1_clean.head()
+# type(exc1_clean)
 ```
 
 Combining the two datasets
@@ -863,7 +869,7 @@ Combining the two datasets
 # # check duplicates
 # combined_1.duplicated().sum()
 
-type(combined_1) #out: pandas.DataFrame
+# type(combined_1) #out: pandas.DataFrame
 ```
 
 Saving the combined file
@@ -874,10 +880,10 @@ Saving the combined file
 #| warning: false
 #| results: 'hide'
 
-from pathlib import Path
+# from pathlib import Path
 
-out_file = Path("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
-combined_1.to_csv(out_file, index=False)
+# out_file = Path("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
+# combined_1.to_csv(out_file, index=False)
 ```
 
 
@@ -889,9 +895,9 @@ CSV to xlsx
 #| warning: false
 #| results: 'hide'
 
-combined_1_df = pd.read_csv("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
-combined_1_df.to_excel("combined_1_df.xlsx", sheet_name="Sheet1", index=False)
-type(combined_1_df)
+# combined_1_df = pd.read_csv("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv")
+# combined_1_df.to_excel("combined_1_df.xlsx", sheet_name="Sheet1", index=False)
+# type(combined_1_df)
 
 # from pathlib import Path
 
@@ -950,6 +956,25 @@ Now that the file is CSV, we can convert it to ris before using it in `AIscreenR
 # )
 ```
 
+upload ref
+```{r}
+ref_holddesk <- read_ris_to_dataframe("validation/data/holdninger/hold_deskriptiv_prim/validation1.txt")
+# colnames(ref_holddesk)
+
+# Rename U4 to "human_code"
+ref_holddesk  <- ref_holddesk  %>%
+  rename(human_code = U4)
+
+# saving the file
+write.xlsx(ref_holddesk, "validation/data/holdninger/hold_deskriptiv_prim/ref_holddesk.xlsx")
+```
+
+
+```{r}
+colnames(ref_holddesk)
+```
+
+
 Prompt for screening descriptive studies
 
 ```{r}
@@ -958,57 +983,76 @@ prompt_hold_desc <- "Role: You are an expert systematic review screener in vacci
 # •	Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
 # •	Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
 # •	Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
-
-# writeLines(prompt_hold_desc, "validation/prompts/holdninger/hold_deskriptiv_prim/prompt_hold_desc.txt")
 ```
 
 ```{python}
-combined_1_df.head()
+# combined_1_df.head()
 ```
 
 ```{r}
-combined_1 <- read_csv(here::here("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv"))
+# combined_1 <- read_csv(here::here("validation/data/holdninger/hold_deskriptiv_prim/combined_1.csv"))
 
 # str(combined_1_df[, c("key", "title", "abstract")])
 # anyNA(combined_1_df$key)
 # nrow(combined_1_df)
 ```
 
+```{r}
+# 1. Errores guardados
+print(dplyr::count(hold_desk_valid1$error_data, dplyr::across(dplyr::any_of(c("decision_gpt", "detailed_description")))), width = Inf)
+dplyr::glimpse(head(hold_desk_valid1$error_data, 3))
+
+# 2. ¿La clave que usa R es válida?
+library(httr2)
+request("https://api.openai.com/v1/models") |>
+  req_auth_bearer_token(AIscreenR::get_api_key()) |>
+  req_error(is_error = \(r) FALSE) |>
+  req_perform() |>
+  resp_status()
+
+# 3. Versión del paquete
+packageVersion("AIscreenR")
+```
+
+
 screening command
 ```{r}
 hold_desk_valid1 <- tabscreen_gpt(
-  data = combined_1,
+  data = ref_holddesk,
   prompt = prompt_hold_desc,
-  studyid = key,
+  studyid = record_id,
   title = title,
   abstract = abstract,
-  model = "gpt-5-mini",
+  model = "gpt-6-luna",
   reps = 1,
   decision_description = TRUE
 )
 ```
 
 ```{r}
-hold_desk_v1_analysis <- screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
-hold_desk_v1_analysis
+packageVersion("AIscreenR")
+
+
+# hold_desk_v1_analysis <- screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
+# hold_desk_v1_analysis
 ```
 
 
 ```{r}
-library(httr2)
+# library(httr2)
 
-resp <- request("https://api.openai.com/v1/chat/completions") |>
-  req_auth_bearer_token(AIscreenR::get_api_key()) |>
-  req_body_json(list(
-    model = "gpt-5-mini",
-    messages = list(list(role = "user", content = "Responde OK"))
-  )) |>
-  req_error(is_error = \(r) FALSE) |>
-  req_perform()
+# resp <- request("https://api.openai.com/v1/chat/completions") |>
+#   req_auth_bearer_token(AIscreenR::get_api_key()) |>
+#   req_body_json(list(
+#     model = "gpt-5-mini",
+#     messages = list(list(role = "user", content = "Responde OK"))
+#   )) |>
+#   req_error(is_error = \(r) FALSE) |>
+#   req_perform()
 
-resp_status(resp)
-resp_content_type(resp)
-resp_body_string(resp)
+# resp_status(resp)
+# resp_content_type(resp)
+# resp_body_string(resp)
 ```
 
 
