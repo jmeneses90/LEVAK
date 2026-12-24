@@ -125,9 +125,7 @@ pd.__version__
 
 # usethis::edit_r_environ()
 
-# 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
-
-get_api_key()
+# get_api_key()
 ```
 
 
@@ -788,8 +786,8 @@ This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela
 
 import pandas as pd
 
-inc1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-exc1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
+inc1 = pd.read_csv(r"validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
+exc1 = pd.read_csv(r"validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
 
 # checking the dimensions
 print("inc1 shape:", inc1.shape)
