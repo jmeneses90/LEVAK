@@ -92,14 +92,13 @@ library(readr)
 library(openxlsx)
 
 # install the most recent pakcage update
-devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
+# devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
 ```
 
 
 ```{r setup, include=FALSE}
-update.packages(oldPkgs = "AIscreenR")
+# update.packages(oldPkgs = "AIscreenR")
 ```
-
 
 
 ```{r setup, include=FALSE}
@@ -127,7 +126,29 @@ update.packages(oldPkgs = "AIscreenR")
 #| warning: false
 #| results: 'hide'
 
-get_api_key()
+# get_api_key()
+
+# k <- AIscreenR::get_api_key()
+# nchar(k)
+# substr(k, nchar(k) - 3, nchar(k))  # debe coincidir con la clave nueva
+# file.exists(".Renviron") 
+```
+
+
+```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+# library(httr2)
+
+# request("https://api.openai.com/v1/models") |>
+#   req_auth_bearer_token(AIscreenR::get_api_key()) |>
+#   req_error(is_error = \(r) FALSE) |>
+#   req_perform() |>
+#   resp_status()
 ```
 
 
@@ -999,42 +1020,53 @@ prompt_hold_desc <- "Role: You are an expert systematic review screener in vacci
 
 ```{r}
 # 1. Errores guardados
-print(dplyr::count(hold_desk_valid1$error_data, dplyr::across(dplyr::any_of(c("decision_gpt", "detailed_description")))), width = Inf)
-dplyr::glimpse(head(hold_desk_valid1$error_data, 3))
+# print(dplyr::count(hold_desk_valid1$error_data, dplyr::across(dplyr::any_of(c("decision_gpt", "detailed_description")))), width = Inf)
+# dplyr::glimpse(head(hold_desk_valid1$error_data, 3))
 
-# 2. ¿La clave que usa R es válida?
-library(httr2)
-request("https://api.openai.com/v1/models") |>
-  req_auth_bearer_token(AIscreenR::get_api_key()) |>
-  req_error(is_error = \(r) FALSE) |>
-  req_perform() |>
-  resp_status()
+# # 2. ¿La clave que usa R es válida?
+# library(httr2)
+# request("https://api.openai.com/v1/models") |>
+#   req_auth_bearer_token(AIscreenR::get_api_key()) |>
+#   req_error(is_error = \(r) FALSE) |>
+#   req_perform() |>
+#   resp_status()
 
-# 3. Versión del paquete
-packageVersion("AIscreenR")
+# # 3. Versión del paquete
+# packageVersion("AIscreenR")
 ```
 
 
 screening command
 ```{r}
-hold_desk_valid1 <- tabscreen_gpt(
-  data = ref_holddesk,
-  prompt = prompt_hold_desc,
-  studyid = record_id,
-  title = title,
-  abstract = abstract,
-  model = "gpt-6-luna",
-  reps = 1,
-  decision_description = TRUE
-)
+# hold_desk_valid1 <- tabscreen_gpt(
+#   data = ref_holddesk,
+#   prompt = prompt_hold_desc,
+#   studyid = record_id,
+#   title = title,
+#   abstract = abstract,
+#   model = "gpt-6-luna",
+#   reps = 1,
+#   decision_description = TRUE
+# )
 ```
 
+Analysis
+
 ```{r}
-packageVersion("AIscreenR")
+# Run the analyzer function to estimate the metrics
+hold_desk_analysis1<-screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
+View(hold_desk_analysis1)
+
+# Saving the analysis of the screening results
+saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
+writexl::write_xlsx(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.xlsx")
+```
 
 
-# hold_desk_v1_analysis <- screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
-# hold_desk_v1_analysis
+
+```{r}
+# formals(AIscreenR::get_api_key)   # muestra qué variable lee
+# usethis::edit_r_environ()         # edita, guarda y reinicia R
 ```
 
 
