@@ -4,6 +4,7 @@ Jose F. Meneses-Echavez
 
 - [Background](#background)
 - [Objective](#objective)
+- [Workflow](#workflow)
 - [Influenza vaccines](#influenza-vaccines)
   - [Vaccine effectiveness and
     safety](#vaccine-effectiveness-and-safety)
@@ -136,8 +137,17 @@ map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK).
 Manual screening by content experts is the gold-standard comparative
 benchmark.
 
+## Workflow
+
+The following section provides a step-by-step guide to running AIscreenR
+using our validation dataset. The workflow should be reproducible in
+your local environment. Ensure that all file paths are correctly
+specified before executing the commands 💻. If you need further
+information or assistance, please do not hesitate to contact us 🤙
+
+**Uploading the packages and libraries**
+
 ``` r
-# uploading the libraries and packages
 library(rsconnect)
 library(AIscreenR)
 library(writexl)
@@ -165,6 +175,8 @@ library(here)
 # devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
 ```
 
+**Set up**
+
 Use the following commands to update `AIscreenR` to the latest version.
 Once installed, restart the R terminal and VS Code to synchronize the
 changes. For more detailed information about the updates, refer to the
@@ -184,7 +196,7 @@ official package
 # py_config()
 ```
 
-API key for the LLMs
+**API key**
 
 ``` r
 # get_api_key()
