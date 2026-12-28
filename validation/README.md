@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-12-23
+2026-12-28
 
 - [Background](#background)
 - [Objective](#objective)
@@ -86,15 +86,11 @@ updated)
 
 <!-- Badges -->
 <p>
-  <a href="https://www.r-project.org/other-docs.html" target="_blank">
-    <img src="https://img.shields.io/badge/built%20with-R-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R" />
-  </a>
-  <a href="https://quarto.org/docs/guide/" target="_blank">
-    <img src="https://img.shields.io/badge/Quarto-75AADB?style=flat-square&logo=quarto&logoColor=white" alt="Quarto" />
-  </a>
-  <a href="https://docs.python.org/3/" target="_blank">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  </a>
+
+<img src="https://img.shields.io/badge/status-active-brightgreen?style=flat-square" alt="Status: Active" />
+<img src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" alt="Version" />
+<img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square" alt="License: MIT" />
+<img src="https://img.shields.io/badge/built%20with-R%20%26%20Quarto-276DC3?style=flat-square&logo=r&logoColor=white" alt="Built with R, Quarto and Python" />
 </p>
 
 </div>
@@ -139,6 +135,12 @@ the different categories and folders presented in the living evidence
 map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK).
 Manual screening by content experts is the gold-standard comparative
 benchmark.
+
+Use the following commands to update `AIscreenR` to the latest version.
+Once installed, restart the R terminal and VS Code to synchronize the
+changes. For more detailed information about the updates, refer to the
+official package
+[website](https://mikkelvembye.github.io/AIscreenR/index.html).
 
 > [!IMPORTANT]
 >
@@ -585,187 +587,49 @@ used as the reference standard for evaluating the performance of
 This prompt was first drafted by Jose Meneses-Echavez and then refined
 by Angela Susan Labberton (content expert with experience in the field).
 
-``` python
-import pandas as pd
-
-inc1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\inc1.csv")
-exc1 = pd.read_csv(r"C:\Users\JOFM\Desktop\LEVAK\validation\data\holdninger\hold_deskriptiv_prim\exc1.csv")
-
-# checking the dimensions
-print("inc1 shape:", inc1.shape)
-```
-
-``` python
-print("exc1 shape:", exc1.shape)
-```
-
-``` python
-# columns
-print("inc1 columns:", inc1.columns.tolist())
-```
-
-``` python
-print("exc1 columns:", exc1.columns.tolist())
-```
-
-Removing irrelevant columns in the datasets to focus on the relevant
-information for screening.
-
-``` python
-#selecting the relevant column names (those needed for the screening)
-cols = [
-    "key",
-    "title",
-    "year",
-    "authors",
-    "abstract",
-    "doi",
-    "keywords",
-    "pubmed_id",
-    "pmc_id",
-]
-
-# filtering
-inc1_clean = inc1.loc[:, cols].copy()
-exc1_clean = exc1.loc[:, cols].copy()
-
-# inspecting the filtered data
-print("included shape:", inc1_clean.shape)
-```
-
-``` python
-print("excluded shape:", exc1_clean.shape)
-```
-
-``` python
-print("included columns:", inc1_clean.columns.tolist())
-```
-
-``` python
-print("excluded columns:", exc1_clean.columns.tolist())
-```
-
-Adding the human_code column to the datasets to indicate the decisions
-made by the content experts (1 for include, 0 for exclude).
-
-``` python
-inc1_clean["human_code"] = 1  # include
-exc1_clean["human_code"] = 0  # exclude
-
-# verify that 'human_code' is added to the two files
-inc1_clean.shape
-```
-
-``` python
-inc1_clean.columns.tolist()
-```
-
-``` python
-exc1_clean.shape
-```
-
-``` python
-exc1_clean.head()
-```
-
-``` python
-type(exc1_clean)
-```
-
-Combining the two datasets
-
-``` python
-#concatenating 
-combined_1 = pd.concat([inc1_clean, exc1_clean], ignore_index=True)
-
-# checking structure
-combined_1.shape
-```
-
-``` python
-# check duplicates
-combined_1.duplicated().sum()
-```
-
-``` python
-type(combined_1) #out: pandas.DataFrame
-```
-
-Saving the combined file
-
-``` python
-from pathlib import Path
-
-out_file = Path("data/holdninger/hold_deskriptiv_prim/combined_1.csv")
-combined_1.to_csv(out_file, index=False)
-```
-
-Converting the combined file to a dataframe (CSV)
+Prompt: descriptive studies on public attitudes toward vaccination &
+uptake/coverage
 
 ``` r
-#reading the file
-combined_1 <- here::here(
-  "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
-)
+# prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
+# # •   Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.
+# # •   Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
+# # •   Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
+# # •   Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
 
-library(readr) #loading the library
 
-# converting the file to CSV using 'read_csv'
-combined_1 <- read_csv(
-  here::here(
-    "validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.csv"
-  ),
-  col_types = cols(
-    human_code = col_character(),
-    .default   = col_guess()
-  ),
-  locale = locale(encoding = "UTF-8")
-)
-
-# checking the class
-class(combined_1)
-
-# saving the csv file
-write_csv(
-  combined_1,
-  here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1_clean.csv")
-)
+## prompt_hold_desc <- "validation\prompts\holdninger\hold_deskriptiv_prim\prompt_hold_desc.txt"
+## prompt_hold_desc <- here("validation", "prompts", "holdninger", "hold_deskriptiv_prim", "prompt_hold_desc.txt")
 ```
 
-Now that the file is CSV, we can convert it to ris before using it in
-`AIscreenR`:
-
-``` r
-save_dataframe_to_ris(combined_1,
-  here::here("validation", "data", "holdninger", "hold_deskriptiv_prim", "combined_1.ris")
-)
-```
-
-Prompt for screening descriptive studies
-
-``` r
-prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
-# • Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.
-# • Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
-# • Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
-# • Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
-
-# writeLines(prompt_hold_desc, "validation/prompts/holdninger/hold_deskriptiv_prim/prompt_hold_desc.txt")
-```
-
-screening command
+Screening
 
 ``` r
 # hold_desk_valid1 <- tabscreen_gpt(
-#   data = ,
-#   prompt = HZV_prompt1,
-#   studyid = ID,
+#   data = ref_holddesk,
+#   prompt = prompt_hold_desc,
+#   studyid = record_id,
 #   title = title,
 #   abstract = abstract,
-#   model = "gpt-4o-mini",
+#   model = "gpt-6-luna",
 #   reps = 1,
 #   decision_description = TRUE
 # )
+```
+
+Analysis
+
+``` r
+# Run the analyzer function to estimate the metrics
+# hold_desk_analysis1<-screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
+# View(hold_desk_analysis1)
+
+# # Saving the analysis of the screening results
+# saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
+# writexl::write_xlsx(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.xlsx")
+
+# hold_desk_analysis1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
+# hold_desk_analysis1
 ```
 
 #### Effect studies on attitudes toward vaccination & vaccine coverage
