@@ -62,7 +62,7 @@ The first validation case ([Influenza vaccines](#influenza-vaccines)) will be us
 This **prospective** evaluation aims to assess the performance of `AIscreenR` in screening references at the title and abstract level in the different categories and folders presented in the living evidence map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK). Manual screening by content experts is the gold-standard comparative benchmark.
 
 ```{r}
-#| echo: false
+#| echo: true
 #| output: false
 #| message: false
 #| warning: false
@@ -98,7 +98,7 @@ library(here)
 
 Use the following commands to update `AIscreenR` to the latest version. Once installed, restart the R terminal and VS Code to synchronize the changes. For more detailed information about the updates, refer to the official package [website](https://mikkelvembye.github.io/AIscreenR/index.html).
 
-```{r setup, include=FALSE}
+```{r setup, include=TRUE}
 # Update
 # update.packages(oldPkgs = "AIscreenR")
 
@@ -106,9 +106,9 @@ Use the following commands to update `AIscreenR` to the latest version. Once ins
 # packageVersion("AIscreenR")
 
 ## The following code chunk configures reticulate to use the local Python environment when Python integration is required.
-Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
-library(reticulate)
-py_config()
+# Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
+# library(reticulate)
+# py_config()
 ```
 
 ```{python}
@@ -122,22 +122,20 @@ py_config()
 # pd.__version__
 ```
 
+API key for the LLMs
+
 ```{r}
-#| echo: false
+#| echo: true
 #| output: false
 #| message: false
 #| warning: false
 #| results: 'hide'
 # get_api_key()
 # Ensure that your API key is valid and your account has sufficient credits to make API requests.
-```
 
-
-```{r, include=FALSE}
 ## formals(AIscreenR::get_api_key)   # shows the variable read by AIscreenR: should be "OPENAI_API_KEY" if working with OpenAI's models
 ## usethis::edit_r_environ()         # to input a new API key, paste it in the file, and restart R
 ```
-
 
 
 ::: {.callout-important}

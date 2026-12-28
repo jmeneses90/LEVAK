@@ -136,11 +136,63 @@ map for vaccine research [LEVAK](https://github.com/jmeneses90/LEVAK).
 Manual screening by content experts is the gold-standard comparative
 benchmark.
 
+``` r
+# uploading the libraries and packages
+library(rsconnect)
+library(AIscreenR)
+library(writexl)
+library(stringr)
+library(dplyr)
+library(synthesisr)
+library(tibble)
+library(revtools)
+library(flextable)
+library(tinytex)
+library(tidyr)
+library(ggplot2)
+library(gt)
+library(webshot2)
+library(packrat)
+library(rsconnect)
+library(chromote)
+library(readxl)
+library(future)
+library(readr)
+library(openxlsx)
+library(here)
+
+# install the most recent package update
+# devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
+```
+
 Use the following commands to update `AIscreenR` to the latest version.
 Once installed, restart the R terminal and VS Code to synchronize the
 changes. For more detailed information about the updates, refer to the
 official package
 [website](https://mikkelvembye.github.io/AIscreenR/index.html).
+
+``` r
+# Update
+# update.packages(oldPkgs = "AIscreenR")
+
+# Check the package version
+# packageVersion("AIscreenR")
+
+## The following code chunk configures reticulate to use the local Python environment when Python integration is required.
+# Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
+# library(reticulate)
+# py_config()
+```
+
+API key for the LLMs
+
+``` r
+# get_api_key()
+# Ensure that your API key is valid and your account has sufficient credits to make API requests.
+
+## formals(AIscreenR::get_api_key)   # shows the variable read by AIscreenR: should be "OPENAI_API_KEY" if working with OpenAI's models
+## usethis::edit_r_environ()         # to input a new API key, paste it in the file, and restart R
+```
 
 > [!IMPORTANT]
 >
