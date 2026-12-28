@@ -139,11 +139,12 @@ benchmark.
 
 ## Workflow
 
-The following section provides a step-by-step guide to running AIscreenR
-using our validation dataset. The workflow should be reproducible in
-your local environment. Ensure that all file paths are correctly
-specified before executing the commands 💻. If you need further
-information or assistance, please do not hesitate to contact us 🤙
+The following section provides a step-by-step guide to running
+`AIscreenR` using our validation dataset. The workflow should be
+reproducible in your local environment. Ensure that all file paths are
+correctly specified before executing the commands 💻. If you need
+further information or assistance, please do not hesitate to contact us
+🤙
 
 **Uploading the packages and libraries**
 
@@ -640,6 +641,8 @@ graph TD;
 
 #### Descriptive studies on attitudes toward vaccination & vaccine coverage
 
+**Validation 1**
+
 We randomly selected 250 references from the search results from the
 databases. These were manually screened, independently and blinded, by
 Jose Meneses-Echavez and Angela Susan Labberton. A consensus meeting
@@ -651,22 +654,23 @@ used as the reference standard for evaluating the performance of
 This prompt was first drafted by Jose Meneses-Echavez and then refined
 by Angela Susan Labberton (content expert with experience in the field).
 
-Prompt: descriptive studies on public attitudes toward vaccination &
-uptake/coverage
-
 ``` r
-# prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion.
-# # •   Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.
+## prompt_hold_desc <- "Role: You are an expert systematic review screener in vaccinology and epidemiology. Task: Classify whether a study meets all eligibility criteria for inclusion. •  Inclusion Criteria (ALL required): • Population: Any demographic group, age, health status, or setting, including healthy populations and control groups with underlying conditions. • Exposure: Quantitative estimates (%) of public attitudes toward vaccines/immunization (e.g., trust, hesitancy, reactance, willingness, beliefs), vaccination coverage/uptake, or information disorders (e.g., skepticism, fake news, disinformation). • Study design: Cross-sectional studies, including those comparing coverage/uptake across timepoints. • Psychometric validations: Include ONLY if the abstract reports quantitative estimates (%) of vaccination attitudes or coverage/uptake. • Mixed-methods studies: Include ONLY if they report quantitative estimates (%) of vaccination attitudes or coverage/uptake AND do NOT evaluate interventions affecting those outcomes. • Data sources: In addition to outcomes reported by the study participants, include studies reporting attitude or coverage/uptake estimates via physicians, other healthcare providers, or administrative records (e.g., hospitals, clinics). • Countries: Data collected in World Bank high-income countries (HICs) as of 2026 (e.g., Western Europe, Oman, Hong Kong, Saudi Arabia, Australia, New Zealand). Multicountry studies qualify ONLY if the abstract clearly shows at least half of the countries are HICs.
 # # •   Exclusion Criteria (EXCLUDE if ANY apply): • Missing information: Insufficient title/abstract detail to verify eligibility; missing abstract (unless the title explicitly states an eligible design); or missing title. • Secondary analyses of previously published studies. • Intervention evaluations aimed at changing vaccination attitudes or increasing coverage/uptake. • Ineligible designs: Experimental studies; prospective or retrospective cohort studies; narrative, systematic, scoping, or mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editors; and letters without original data. • Unspecified country of data collection.
 # # •   Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
 # # •   Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
 
-
 ## prompt_hold_desc <- "validation\prompts\holdninger\hold_deskriptiv_prim\prompt_hold_desc.txt"
-## prompt_hold_desc <- here("validation", "prompts", "holdninger", "hold_deskriptiv_prim", "prompt_hold_desc.txt")
+# prompt_hold_desc <- here("validation", "prompts", "holdninger", "hold_deskriptiv_prim", "prompt_hold_desc.txt")
 ```
 
-Screening
+Screening command
+
+> [!IMPORTANT]
+>
+> OpenAI has discontinued GPT-5 mini. We are therefore testing [GPT-6
+> Luna](https://developers.openai.com/api/docs/models/gpt-6-luna),
+> following a recommendation from Mikkel Vembye \[Date: 03.12.2026\].
 
 ``` r
 # hold_desk_valid1 <- tabscreen_gpt(
@@ -679,6 +683,14 @@ Screening
 #   reps = 1,
 #   decision_description = TRUE
 # )
+```
+
+Saving the screening object
+
+``` r
+# hold_desk_valid1 <- saveRDS(hold_desk_valid1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
+# hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
+# write.xlsx(hold_desk_valid1,"validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 ```
 
 Analysis
