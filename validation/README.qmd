@@ -729,7 +729,7 @@ Screening command
 
 Analysing the screening results
 
-Counting inclusion and exclusion from AIscreenR
+Counting inclusion and exclusion from `AIscreenR`:
 
 ```{r}
 # # Count the number of included and excluded studies from AIscreenR
@@ -750,7 +750,7 @@ Performance metrics
 #     human_decision = human_code,
 #     key_result = FALSE
 # )
-# print(PNK_ES_screening1_results) # visualising 
+# print(PNK_ES_screening1_results) # visualising
 
 # saveRDS(PNK_ES_screening1_results, "validation/outputs/pnk/pnk_es/PNK_ES_screening1_results.rds") # saving the R object
 ```
@@ -823,12 +823,10 @@ This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela
 # •	Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
 # •	Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
 
-
-## prompt_hold_desc <- "validation\prompts\holdninger\hold_deskriptiv_prim\prompt_hold_desc.txt"
 #prompt_hold_desc <- here("validation", "prompts", "holdninger", "hold_deskriptiv_prim", "prompt_hold_desc.txt")
 ```
 
-Screening command
+**Screening command**
 
 ::: {.callout-important}
 OpenAI has discontinued GPT-5 mini. We are therefore testing [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), following a recommendation from Mikkel Vembye [Date: 03.12.2026].
@@ -850,16 +848,19 @@ OpenAI has discontinued GPT-5 mini. We are therefore testing [GPT-6 Luna](https:
 Saving the screening object
 ```{r}
 # hold_desk_valid1 <- saveRDS(hold_desk_valid1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
-# hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
+hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
 # write.xlsx(hold_desk_valid1,"validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 ```
 
-Analysis
+Analysis - performance metrics
 
 ```{r}
 # Run the analyzer function to estimate the metrics
-# hold_desk_analysis1<-screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
-# View(hold_desk_analysis1)
+hold_desk_analysis1<-screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
+View(hold_desk_analysis1)
+
+print(screen_analyzer(hold_desk_analysis1, human_decision = human_code, key_result = FALSE), width = Inf)
+
 
 # # Saving the analysis of the screening results
 # saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
@@ -869,6 +870,28 @@ Analysis
 # hold_desk_analysis1
 ```
 
+
+
+#### False positives analysis
+
+The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by `AIscreenR` but excluded by content experts.
+
+```{r, include= TRUE, echo=FALSE, message=FALSE, warning=FALSE, results='hide'}
+## creating the screening results file in Excel
+# influensa_valid1_screening_results_excel <- read_excel("outputs/influensa_valid1_screening_results.xlsx")
+# view(influensa_valid1_screening_results_excel)
+# colnames(influensa_valid1_screening_results_excel)
+
+# ## puling out the false positives (FP) from the screening results
+# FP_infvalid1 <- influensa_valid1_screening_results_excel%>%
+#   filter(answer_data.human_code == 0,
+#   answer_data.decision_binary == 1)
+
+# view(FP_infvalid1) # checking the file
+# write.xlsx(FP_infvalid1,"outputs/FP_infvalid1.xlsx") # saving the file
+```
+
+**Note**: We will analyze the false positives to identify any common characteristics or patterns that may have led to their inclusion by `AIscreenR`. This analysis will help us understand the limitations of `AIscreenR` and provide insights for improving its performance in future screenings. The LEVAK team used the insights from this false negative analysis to refine the prompt and put it to the test in a second round of screening.
 
 | Performance metric | Value | Interpretation |
 |---------------------|---------------------|------------------------------|
