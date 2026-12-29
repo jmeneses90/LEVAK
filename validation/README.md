@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-12-28
+2026-12-29
 
 - [Background](#background)
 - [Objective](#objective)
@@ -36,6 +36,7 @@ Jose F. Meneses-Echavez
   - [Primary research](#primary-research)
     - [Descriptive studies on attitudes toward vaccination & vaccine
       coverage](#descriptive-studies-on-attitudes-toward-vaccination--vaccine-coverage)
+    - [False positives analysis](#false-positives-analysis-1)
     - [Effect studies on attitudes toward vaccination & vaccine
       coverage](#effect-studies-on-attitudes-toward-vaccination--vaccine-coverage)
   - [Secondary research](#secondary-research)
@@ -171,6 +172,7 @@ library(future)
 library(readr)
 library(openxlsx)
 library(here)
+library(reticulate)
 
 # install the most recent package update
 # devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
@@ -193,7 +195,6 @@ official package
 
 ## The following code chunk configures reticulate to use the local Python environment when Python integration is required.
 # Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
-# library(reticulate)
 # py_config()
 ```
 
@@ -573,7 +574,7 @@ Screening command
 
 Analysing the screening results
 
-Counting inclusion and exclusion from AIscreenR
+Counting inclusion and exclusion from `AIscreenR`:
 
 ``` r
 # # Count the number of included and excluded studies from AIscreenR
@@ -594,7 +595,7 @@ Performance metrics
 #     human_decision = human_code,
 #     key_result = FALSE
 # )
-# print(PNK_ES_screening1_results) # visualising 
+# print(PNK_ES_screening1_results) # visualising
 
 # saveRDS(PNK_ES_screening1_results, "validation/outputs/pnk/pnk_es/PNK_ES_screening1_results.rds") # saving the R object
 ```
@@ -660,11 +661,10 @@ by Angela Susan Labberton (content expert with experience in the field).
 # • Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
 # • Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
 
-## prompt_hold_desc <- "validation\prompts\holdninger\hold_deskriptiv_prim\prompt_hold_desc.txt"
 #prompt_hold_desc <- here("validation", "prompts", "holdninger", "hold_deskriptiv_prim", "prompt_hold_desc.txt")
 ```
 
-Screening command
+**Screening command**
 
 > [!IMPORTANT]
 >
@@ -693,12 +693,15 @@ Saving the screening object
 # write.xlsx(hold_desk_valid1,"validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 ```
 
-Analysis
+Analysis - performance metrics
 
 ``` r
-# Run the analyzer function to estimate the metrics
+# # Run the analyzer function to estimate the metrics
 # hold_desk_analysis1<-screen_analyzer(hold_desk_valid1, human_decision = human_code, key_result = FALSE)
 # View(hold_desk_analysis1)
+
+# print(screen_analyzer(hold_desk_analysis1, human_decision = human_code, key_result = FALSE), width = Inf)
+
 
 # # Saving the analysis of the screening results
 # saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
@@ -707,6 +710,33 @@ Analysis
 # hold_desk_analysis1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
 # hold_desk_analysis1
 ```
+
+The analysis yields the following metrics:
+
+| Performance metric | Value | Interpretation |
+|----|----|----|
+| False Negatives | 58 | `AIscreenR` wrongly excluded 58 references (23%) that content experts included. |
+| Recall (Sensitivity) | 53% | `AIscreenR` missed almost half of the references included by the content experts. |
+| Precision | 87% | `AIscreenR` was right in almost 87% of the inclusions. |
+| Specificity | 92% | `AIscreenR` correctly discarded 92% of the references that the human reviewers excluded. |
+| NPV | 67% | `AIscreenR` correctly excluded 2 out of 3 irrelevant studies (those excluded by the content experts). |
+| F2 score | 41% | `AIscreenR` is acting as a safe, over-inclusive screener. Low recall must be analyzed. |
+
+**Being edited \[29 dec.\]**
+
+#### False positives analysis
+
+The LEVAK team is interested in understanding the reasons behind the
+false positives. These are the studies that were included by `AIscreenR`
+but excluded by content experts.
+
+**Note**: We will analyze the false positives to identify any common
+characteristics or patterns that may have led to their inclusion by
+`AIscreenR`. This analysis will help us understand the limitations of
+`AIscreenR` and provide insights for improving its performance in future
+screenings. The LEVAK team used the insights from this false negative
+analysis to refine the prompt and put it to the test in a second round
+of screening.
 
 #### Effect studies on attitudes toward vaccination & vaccine coverage
 
