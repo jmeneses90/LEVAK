@@ -526,7 +526,7 @@ HZV_screening_rawtable_gt <- HZV_screening_rawtable %>%
   ) %>%
   opt_stylize(color = "blue", style = 1)
 
-# 2. Save the table to your outputs folder
+# 2. Save the table to outputs folder
 # Make sure to include the file extension (.png, .pdf, or .html)
 gtsave(HZV_screening_rawtable_gt, "validation/HZV/outputs/HZV_screening_rawtable.png")
 

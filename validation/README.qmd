@@ -870,6 +870,26 @@ print(screen_analyzer(hold_desk_analysis1, human_decision = human_code, key_resu
 # hold_desk_analysis1
 ```
 
+False Negatives 58
+recall 53%
+Precision 87%
+Specificity 92%
+NPV 67%
+F2 score 41%
+
+| Performance metric | Value | Interpretation |
+|---------------------|---------------------|------------------------------|
+| False Negatives | 58 | `AIscreenR` wrongly excluded 58 references (23%) that content experts included. |
+| Recall (Sensitivity) | 53% | `AIscreenR` included half of the references included by the human reviewers. |
+| Precision | 46.9% | Of the 81 references included by `AIscreenR`, 38 were also included by the human reviewers. The other 43 (False Positives) would still require manual review. |
+| Specificity | 73.5% | `AIscreenR` correctly discarded 119 of the 162 references that the human reviewers excluded. |
+| NPV | 100% | `AIscreenR` correctly excluded all the irrelevant studies (those excluded by human coders). |
+| F2 score | 81.5% | The high value reflects the perfect recall, together with a moderate precision.
+
+
+
+
+
 
 
 #### False positives analysis
@@ -893,13 +913,7 @@ The LEVAK team is interested in understanding the reasons behind the false posit
 
 **Note**: We will analyze the false positives to identify any common characteristics or patterns that may have led to their inclusion by `AIscreenR`. This analysis will help us understand the limitations of `AIscreenR` and provide insights for improving its performance in future screenings. The LEVAK team used the insights from this false negative analysis to refine the prompt and put it to the test in a second round of screening.
 
-| Performance metric | Value | Interpretation |
-|---------------------|---------------------|------------------------------|
-| Recall (Sensitivity) | 100% | `AIscreenR` captured all 38 references considered relevant by the human reviewers. No relevant study was missed (0 False Negatives). |
-| Precision | 46.9% | Of the 81 references included by `AIscreenR`, 38 were also included by the human reviewers. The other 43 (False Positives) would still require manual review. |
-| Specificity | 73.5% | `AIscreenR` correctly discarded 119 of the 162 references that the human reviewers excluded. |
-| NPV | 100% | `AIscreenR` correctly excluded all the irrelevant studies (those excluded by human coders). |
-| F2 score | 81.5% | The high value reflects the perfect recall, together with a moderate precision.
+
 
 
 #### False positives analysis
