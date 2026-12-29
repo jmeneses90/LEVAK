@@ -98,6 +98,7 @@ library(future)
 library(readr)
 library(openxlsx)
 library(here)
+library(reticulate)
 
 # install the most recent package update
 # devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
@@ -115,7 +116,6 @@ Use the following commands to update `AIscreenR` to the latest version. Once ins
 
 ## The following code chunk configures reticulate to use the local Python environment when Python integration is required.
 # Sys.setenv(RETICULATE_PYTHON = "C:/Program Files/Python314/python.exe")
-# library(reticulate)
 # py_config()
 ```
 
@@ -125,7 +125,7 @@ Use the following commands to update `AIscreenR` to the latest version. Once ins
 #| message: false
 #| warning: false
 #| results: 'hide'
-## checking that Python is working
+## checking if Python is working
 # import pandas as pd
 # pd.__version__
 ```
@@ -823,6 +823,7 @@ This prompt was first drafted by Jose Meneses-Echavez and then refined by Angela
 # •	Constraints & Rules: • Evaluate ONLY the provided title, abstract, and keywords; do not assume full-text details. • Output Include ONLY if every inclusion criterion is met and zero exclusion criteria apply; otherwise output Exclude. Avoid tagging the reference as uncertain, decide either include or exclude.
 # •	Required Output Format: • Decision: [Include / Exclude] • Primary Reason: [One-sentence core justification alongside a concise step-by-step check against the numbered/named criteria above]"
 
+
 ## prompt_hold_desc <- "validation\prompts\holdninger\hold_deskriptiv_prim\prompt_hold_desc.txt"
 #prompt_hold_desc <- here("validation", "prompts", "holdninger", "hold_deskriptiv_prim", "prompt_hold_desc.txt")
 ```
@@ -868,6 +869,19 @@ Analysis
 # hold_desk_analysis1
 ```
 
+
+| Performance metric | Value | Interpretation |
+|---------------------|---------------------|------------------------------|
+| Recall (Sensitivity) | 100% | `AIscreenR` captured all 38 references considered relevant by the human reviewers. No relevant study was missed (0 False Negatives). |
+| Precision | 46.9% | Of the 81 references included by `AIscreenR`, 38 were also included by the human reviewers. The other 43 (False Positives) would still require manual review. |
+| Specificity | 73.5% | `AIscreenR` correctly discarded 119 of the 162 references that the human reviewers excluded. |
+| NPV | 100% | `AIscreenR` correctly excluded all the irrelevant studies (those excluded by human coders). |
+| F2 score | 81.5% | The high value reflects the perfect recall, together with a moderate precision.
+
+
+#### False positives analysis
+
+The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by `AIscreenR` but excluded by content experts.
 
 
 
