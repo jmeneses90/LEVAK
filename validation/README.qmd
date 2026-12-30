@@ -103,6 +103,7 @@ library(reticulate)
 # install the most recent package update
 # devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
 ```
+
 **Set up**
 
 Use the following commands to update `AIscreenR` to the latest version. Once installed, restart the R terminal and VS Code to synchronize the changes. For more detailed information about the updates, refer to the official package [website](https://mikkelvembye.github.io/AIscreenR/index.html).
@@ -129,6 +130,7 @@ Use the following commands to update `AIscreenR` to the latest version. Once ins
 # import pandas as pd
 # pd.__version__
 ```
+
 **API key** 
 
 ```{r}
@@ -866,21 +868,20 @@ Analysis - performance metrics
 # saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
 # writexl::write_xlsx(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.xlsx")
 
-# hold_desk_analysis1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
-# hold_desk_analysis1
+hold_desk_analysis1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
+hold_desk_analysis1
 ```
 
 The analysis yields the following metrics:
 
 | Performance metric | Value | Interpretation |
 |---------------------|---------------------|------------------------------|
-| False Negatives | 58 | `AIscreenR` wrongly excluded 58 references (23%) that content experts included. |
+| False Negatives | 58 | `AIscreenR` wrongly excluded 58 references (23% of all screened references, or 47% of those included by content experts). |
 | Recall (Sensitivity) | 53% | `AIscreenR` missed almost half of the references included by the content experts. |
-| Precision | 87% | `AIscreenR` was right in almost 87% of the inclusions. |
+| Precision | 87% | `AIscreenR` was right in 87% of the inclusions. |
 | Specificity | 92% | `AIscreenR` correctly discarded 92% of the references that the human reviewers excluded. |
-| NPV | 67% | `AIscreenR` correctly excluded 2 out of 3 irrelevant studies (those excluded by the content experts). |
-| F2 score | 41% | `AIscreenR` is acting as a safe, over-inclusive screener. Low recall must be analyzed.
-
+| NPV | 67% | 2 out of 3 references excluded by `AIscreenR` were truly irrelevant. |
+| F2 score | 41% | `AIscreenR` is acting as a strict, under-inclusive screener—rarely including irrelevant studies, but missing nearly half of the relevant ones. Low recall needs to be investigated.
 
 
 **Being edited [29 dec.]**
