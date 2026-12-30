@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-12-29
+2026-12-30
 
 - [Background](#background)
 - [Objective](#objective)
@@ -36,7 +36,7 @@ Jose F. Meneses-Echavez
   - [Primary research](#primary-research)
     - [Descriptive studies on attitudes toward vaccination & vaccine
       coverage](#descriptive-studies-on-attitudes-toward-vaccination--vaccine-coverage)
-    - [False positives analysis](#false-positives-analysis-1)
+    - [False negative analysis](#false-negative-analysis)
     - [Effect studies on attitudes toward vaccination & vaccine
       coverage](#effect-studies-on-attitudes-toward-vaccination--vaccine-coverage)
   - [Secondary research](#secondary-research)
@@ -173,6 +173,7 @@ library(readr)
 library(openxlsx)
 library(here)
 library(reticulate)
+library(quarto)
 
 # install the most recent package update
 # devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
@@ -706,37 +707,46 @@ Analysis - performance metrics
 # # Saving the analysis of the screening results
 # saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
 # writexl::write_xlsx(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.xlsx")
-
-# hold_desk_analysis1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
-# hold_desk_analysis1
 ```
 
 The analysis yields the following metrics:
 
 | Performance metric | Value | Interpretation |
 |----|----|----|
-| False Negatives | 58 | `AIscreenR` wrongly excluded 58 references (23%) that content experts included. |
+| False Negatives | 58 | `AIscreenR` wrongly excluded 58 references (23% of all screened references, or 47% of those included by content experts). |
 | Recall (Sensitivity) | 53% | `AIscreenR` missed almost half of the references included by the content experts. |
-| Precision | 87% | `AIscreenR` was right in almost 87% of the inclusions. |
+| Precision | 87% | `AIscreenR` was right in 87% of the inclusions. |
 | Specificity | 92% | `AIscreenR` correctly discarded 92% of the references that the human reviewers excluded. |
-| NPV | 67% | `AIscreenR` correctly excluded 2 out of 3 irrelevant studies (those excluded by the content experts). |
-| F2 score | 41% | `AIscreenR` is acting as a safe, over-inclusive screener. Low recall must be analyzed. |
+| NPV | 67% | 2 out of 3 references excluded by `AIscreenR` were truly irrelevant. |
+| F2 score | 41% | `AIscreenR` is acting as a strict, under-inclusive screener—rarely including irrelevant studies, but missing nearly half of the relevant ones. Low recall needs to be investigated. |
 
-**Being edited \[29 dec.\]**
+#### False negative analysis
 
-#### False positives analysis
+Using the `AIscreenR`’s
+[`disagreements`](https://mikkelvembye.github.io/AIscreenR/articles/generating-disagreement-reports.html)
+function, we prepared a report of the discrepancies for the content
+expert (Angela) for review and subsequent prompt optimization.
 
-The LEVAK team is interested in understanding the reasons behind the
-false positives. These are the studies that were included by `AIscreenR`
-but excluded by content experts.
+``` r
+# hold_desk_valid1 <- read_excel("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 
-**Note**: We will analyze the false positives to identify any common
-characteristics or patterns that may have led to their inclusion by
-`AIscreenR`. This analysis will help us understand the limitations of
-`AIscreenR` and provide insights for improving its performance in future
-screenings. The LEVAK team used the insights from this false negative
-analysis to refine the prompt and put it to the test in a second round
-of screening.
+# report_holdesk1 <- report(
+#   data = hold_desk_valid1,
+#   studyid = answer_data.record_id,
+#   title = answer_data.title,
+#   abstract = answer_data.abstract,
+#   gpt_answer = answer_data.detailed_description,
+#   human_code = answer_data.human_code,
+#   final_decision_gpt_num = answer_data.decision_binary,
+#   file = "Disagreements_holddesk1",
+#   format = "docx", #pdf and html are also accepted
+#   document_title = "Study Report - Disagreement Explanations_holddesk1",
+#   directory = "validation/outputs/holdninger/hold_deskriptiv_prim", # where the output will be saved
+#   open = TRUE
+# )
+```
+
+xxx \[edits: Dec 30, 2026 - Jose Meneses\].
 
 #### Effect studies on attitudes toward vaccination & vaccine coverage
 
@@ -747,6 +757,9 @@ references were exported in RIS format and saved in the folder
 setting.txt”. Bo and Angela will check a random sample of between 50-100
 references to see how many relevant references could have been missed by
 this search.
+
+Update: 10.12.2026: Bo and Brita will start screening of the randomly
+selected 250 refs by mid Jan. 2027.
 
 ``` r
 # testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")

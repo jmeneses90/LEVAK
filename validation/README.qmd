@@ -851,7 +851,7 @@ OpenAI has discontinued GPT-5 mini. We are therefore testing [GPT-6 Luna](https:
 Saving the screening object
 ```{r}
 # hold_desk_valid1 <- saveRDS(hold_desk_valid1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
-hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
+# hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
 # write.xlsx(hold_desk_valid1,"validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 ```
 
@@ -898,9 +898,9 @@ Using the `AIscreenR`'s [`disagreements`](https://mikkelvembye.github.io/AIscree
 #   human_code = answer_data.human_code,
 #   final_decision_gpt_num = answer_data.decision_binary,
 #   file = "Disagreements_holddesk1",
-#   format = "docx",
+#   format = "docx", #pdf and html are also accepted
 #   document_title = "Study Report - Disagreement Explanations_holddesk1",
-#   directory = "validation/outputs/holdninger/hold_deskriptiv_prim",
+#   directory = "validation/outputs/holdninger/hold_deskriptiv_prim", # where the output will be saved
 #   open = TRUE
 # )
 ```
@@ -913,6 +913,8 @@ xxx [edits: Dec 30, 2026 - Jose Meneses].
 #### Effect studies on attitudes toward vaccination & vaccine coverage
 
 Date: 09.11.2026 - Ingvild run the searches only in MEDLINE without the search terms of setting. This search yields 792 references. The references were exported in RIS format and saved in the folder "data/holdninger/hold_tiltak_prim" with the name "Test LEVAK tiltak uten setting.txt". Bo and Angela will check a random sample of between 50-100 references to see how many relevant references could have been missed by this search.
+
+Update: 10.12.2026: Bo and Brita will start screening of the randomly selected 250 refs by mid Jan. 2027.
 
 ```{r}
 # testref <- read_ris_to_dataframe("C:/Users/JOFM/OneDrive - Folkehelseinstituttet/Vaksinasjon av voksne og risikogrupper - LEVAK/LEVAK/validation/data/holdninger/hold_tiltak_prim/Test LEVAK tiltak uten setting.txt")
