@@ -99,6 +99,7 @@ library(readr)
 library(openxlsx)
 library(here)
 library(reticulate)
+library(quarto)
 
 # install the most recent package update
 # devtools::install_github("MikkelVembye/AIscreenR", quiet = TRUE)
@@ -850,7 +851,7 @@ OpenAI has discontinued GPT-5 mini. We are therefore testing [GPT-6 Luna](https:
 Saving the screening object
 ```{r}
 # hold_desk_valid1 <- saveRDS(hold_desk_valid1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
-# hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
+hold_desk_valid1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.rds")
 # write.xlsx(hold_desk_valid1,"validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 ```
 
@@ -884,12 +885,31 @@ The analysis yields the following metrics:
 | F2 score | 41% | `AIscreenR` is acting as a strict, under-inclusive screener—rarely including irrelevant studies, but missing nearly half of the relevant ones. Low recall needs to be investigated.
 
 
-**Being edited [29 dec.]**
-
 
 #### False positives analysis
 
 The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by `AIscreenR` but excluded by content experts.
+
+```{r}
+hold_desk_valid1 <- read_excel("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
+
+report_holdesk1 <- report(
+  data = hold_desk_valid1,
+  studyid = answer_data.record_id,
+  title = answer_data.title,
+  abstract = answer_data.abstract,
+  gpt_answer = answer_data.detailed_description,
+  human_code = answer_data.human_code,
+  final_decision_gpt_num = answer_data.decision_binary,
+  file = "Disagreements_holddesk1",
+  format = "docx",
+  document_title = "Study Report - Disagreement Explanations_holddesk1",
+  directory = "validation/outputs/holdninger/hold_deskriptiv_prim",
+  open = TRUE
+)
+```
+
+
 
 ```{r, include= TRUE, echo=FALSE, message=FALSE, warning=FALSE, results='hide'}
 ## creating the screening results file in Excel
