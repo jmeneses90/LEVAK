@@ -868,9 +868,6 @@ Analysis - performance metrics
 # # Saving the analysis of the screening results
 # saveRDS(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
 # writexl::write_xlsx(hold_desk_analysis1, "validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.xlsx")
-
-hold_desk_analysis1 <- readRDS("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_analysis1.rds")
-hold_desk_analysis1
 ```
 
 The analysis yields the following metrics:
@@ -885,53 +882,31 @@ The analysis yields the following metrics:
 | F2 score | 41% | `AIscreenR` is acting as a strict, under-inclusive screener—rarely including irrelevant studies, but missing nearly half of the relevant ones. Low recall needs to be investigated.
 
 
+#### False negative analysis
 
-#### False positives analysis
-
-The LEVAK team is interested in understanding the reasons behind the false positives. These are the studies that were included by `AIscreenR` but excluded by content experts.
+Using the `AIscreenR`'s [`disagreements`](https://mikkelvembye.github.io/AIscreenR/articles/generating-disagreement-reports.html) function, we prepared a report of the discrepancies for the content expert (Angela) for review and subsequent prompt optimization.
 
 ```{r}
-hold_desk_valid1 <- read_excel("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
+# hold_desk_valid1 <- read_excel("validation/outputs/holdninger/hold_deskriptiv_prim/hold_desk_valid1.xlsx")
 
-report_holdesk1 <- report(
-  data = hold_desk_valid1,
-  studyid = answer_data.record_id,
-  title = answer_data.title,
-  abstract = answer_data.abstract,
-  gpt_answer = answer_data.detailed_description,
-  human_code = answer_data.human_code,
-  final_decision_gpt_num = answer_data.decision_binary,
-  file = "Disagreements_holddesk1",
-  format = "docx",
-  document_title = "Study Report - Disagreement Explanations_holddesk1",
-  directory = "validation/outputs/holdninger/hold_deskriptiv_prim",
-  open = TRUE
-)
+# report_holdesk1 <- report(
+#   data = hold_desk_valid1,
+#   studyid = answer_data.record_id,
+#   title = answer_data.title,
+#   abstract = answer_data.abstract,
+#   gpt_answer = answer_data.detailed_description,
+#   human_code = answer_data.human_code,
+#   final_decision_gpt_num = answer_data.decision_binary,
+#   file = "Disagreements_holddesk1",
+#   format = "docx",
+#   document_title = "Study Report - Disagreement Explanations_holddesk1",
+#   directory = "validation/outputs/holdninger/hold_deskriptiv_prim",
+#   open = TRUE
+# )
 ```
 
 
-xxx
-
-```{r, include= TRUE, echo=FALSE, message=FALSE, warning=FALSE, results='hide'}
-## creating the screening results file in Excel
-# influensa_valid1_screening_results_excel <- read_excel("outputs/influensa_valid1_screening_results.xlsx")
-# view(influensa_valid1_screening_results_excel)
-# colnames(influensa_valid1_screening_results_excel)
-
-# ## puling out the false positives (FP) from the screening results
-# FP_infvalid1 <- influensa_valid1_screening_results_excel%>%
-#   filter(answer_data.human_code == 0,
-#   answer_data.decision_binary == 1)
-
-# view(FP_infvalid1) # checking the file
-# write.xlsx(FP_infvalid1,"outputs/FP_infvalid1.xlsx") # saving the file
-```
-
-**Note**: We will analyze the false positives to identify any common characteristics or patterns that may have led to their inclusion by `AIscreenR`. This analysis will help us understand the limitations of `AIscreenR` and provide insights for improving its performance in future screenings. The LEVAK team used the insights from this false negative analysis to refine the prompt and put it to the test in a second round of screening.
-
-
-
-
+xxx [edits: Dec 30, 2026 - Jose Meneses].
 
 
 
