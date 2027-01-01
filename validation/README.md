@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2026-12-30
+2027-01-01
 
 - [Background](#background)
 - [Objective](#objective)
