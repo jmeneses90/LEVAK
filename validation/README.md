@@ -201,6 +201,16 @@ official package
 
 **API key**
 
+> \[!IMPORTANT\] Other LLMs are also available in AIscreenR, for which
+> you’d have to get an API key and follow the package’s instructions for
+> setting up the screening with each key. Visit the
+> [website](https://mikkelvembye.github.io/AIscreenR/index.html) for
+> further details.
+
+> \[!NOTE\] Note that for this validation, we are using OpenAI’s LLMs
+> (e.g., gpt-4o-mini or gpt-6-luna). Check each screening command to
+> find out which LLM is being used.
+
 ``` r
 get_api_key()
 # Ensure that your API key is valid and your account has sufficient credits to make API requests.
