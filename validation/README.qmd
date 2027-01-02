@@ -602,7 +602,11 @@ Required Output Format
 
 **Note** - The two `FN`s correspond to an scoping review [https://dx.doi.org/10.1016/j.vaccine.2026.128341](#0) and 2) a research letter without abstract (<https://dx.doi.org/10.1001/jama.2026.2173>)
 
-## stability assessment
+## Stability assessment
+
+> **Date:** 02 January 2027 | **Operator:** Jose Meneses | **Setting** Local workstation (NIPH, Oslo, Norway) | **Purpose:** stability assessment inf_es using prompt 2 and ref_valid1, and gpt-6-luna.
+
+Influenza validation 3️⃣ was repeated using gpt-6-luna to assess the stability of the results. The prompt was kept the same as in the previous evaluation.
 
 ```{r}
 # inf_es_stab1 <-  tabscreen_gpt(
@@ -619,13 +623,40 @@ Required Output Format
 
 
 ```{r}
-saveRDS(
-  inf_es_stab1,
-  here("validation", "outputs", "influensa", "inf_es", "inf_es_stab1.rds") 
-)
+# saveRDS(
+#   inf_es_stab1,
+#   here("validation", "outputs", "influensa", "inf_es", "inf_es_stab1.rds") 
+# )
 
-write.xlsx(inf_es_stab1,"validation/outputs/influensa/inf_es/inf_es_stab1.xlsx")
+# write.xlsx(inf_es_stab1,"validation/outputs/influensa/inf_es/inf_es_stab1.xlsx")
 ```
+
+
+```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+# screen_analyzer(inf_es_stab1, human_decision = human_code, key_result = FALSE)
+# print(screen_analyzer(inf_es_stab1, human_decision = human_code, key_result = FALSE), width = Inf)
+# inf_es_stab1_analysis <- screen_analyzer(inf_es_stab1, human_decision = human_code, key_result = FALSE)
+# saveRDS(inf_es_stab1_analysis, "validation/outputs/influensa/inf_es/inf_es_stab1_analysis.rds")
+# view(inf_es_stab1_analysis)
+```
+
+```{r}
+#| echo: false
+#| output: false
+#| message: false
+#| warning: false
+#| results: 'hide'
+
+
+```
+
+
 
 ## Burden of disease and risk groups 🫂
 
