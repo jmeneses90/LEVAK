@@ -450,7 +450,11 @@ Print the results of the screening done by `AIscreenR`. Check the following vari
 #| warning: FALSE
 #| output: FALSE
 
-HZV_screening <- readRDS("validation/HZV/outputs/HZV_screening.rds") # load the screening results
+HZV_screening <- readRDS(
+  here("validation", "HZV", "outputs", "HZV_screening.rds")
+)
+
+# load the screening results
 
 # Preview of the screening results data.
 view(HZV_screening$answer_data) # inspect the data
@@ -460,7 +464,10 @@ HZV_screening$answer_data %>%
   count(decision_binary)
 
 #Saving the screening results file
-saveRDS(HZV_screening, "validation/HZV/outputs/HZV_screening.rds")
+saveRDS(
+  HZV_screening, 
+  here("validation", "HZV", "outputs", "HZV_screening.rds")
+)
 ```
 
 `AIscreenR` excluded 10,227 references and included 1,214.
@@ -496,8 +503,12 @@ HZV_screening_rawtable <- HZV_screening$answer_data %>%
 view(HZV_screening_rawtable)
 
 # Saving the object in R and also as Excel
-saveRDS(HZV_screening_rawtable, "validation/HZV/outputs/HZV_screening_rawtable.rds")
-writexl::write_xlsx(HZV_screening_rawtable, "validation/HZV/outputs/HZV_screening_rawtable.xlsx")
+saveRDS(
+  HZV_screening_rawtable, 
+  here("validation", "HZV", "outputs", "HZV_screening_rawtable.rds")
+  )
+
+writexl::write_xlsx(HZV_screening_rawtable, here("validation", "HZV", "outputs", "HZV_screening_rawtable.xlsx"))
 ```
 
 ```{r}
@@ -530,7 +541,7 @@ HZV_screening_rawtable_gt <- HZV_screening_rawtable %>%
 
 # 2. Save the table to outputs folder
 # Make sure to include the file extension (.png, .pdf, or .html)
-gtsave(HZV_screening_rawtable_gt, "validation/HZV/outputs/HZV_screening_rawtable.png")
+gtsave(HZV_screening_rawtable_gt, here("validation", "HZV", "outputs", "HZV_screening_rawtable.png"))
 
 # 3. Display the table (clean Markdown pipe table in GFM; gt object in HTML)
 if (knitr::is_html_output()) {
@@ -610,7 +621,7 @@ confusion_ordered <- HZV_confusion_final %>%
   select(Human, Included, Excluded) # Reorder columns to put "Included" first
 
 # 2. Saving the Excel file for this table
-write_xlsx(HZV_confusion_final, "validation/HZV/outputs/HZV_confusion_final.xlsx")
+write_xlsx(HZV_confusion_final, here("validation", "HZV", "outputs", "HZV_confusion_final.xlsx"))
 
 # 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
 if (knitr::is_html_output()) {
@@ -676,8 +687,8 @@ HZV_analysis<-screen_analyzer(HZV_screening, human_decision = human_code, key_re
 View(HZV_analysis)
 
 # Saving the analysis of the screening results
-saveRDS(HZV_analysis, "validation/HZV/outputs/HZV_analysis.rds")
-writexl::write_xlsx(HZV_analysis, "validation/HZV/outputs/HZV_analysis.xlsx")
+saveRDS(HZV_analysis, here("validation", "HZV", "outputs", "HZV_analysis.rds"))
+writexl::write_xlsx(HZV_analysis, here("validation", "HZV", "outputs", "HZV_analysis.xlsx"))
 ```
 
 
@@ -722,7 +733,9 @@ The unit of analysis at this stage consists of all False Negatives identified in
 #| output: FALSE
 
 # Create the groups in the confusion matrix: TP, TN, FN, FP
-HZV_screening_excel <- read_excel("validation/HZV/outputs/HZV_screening_excel.xlsx")
+HZV_screening_excel <- read_excel(
+  here("validation", "HZV", "outputs", "HZV_screening_excel.xlsx")
+  )
 
 HZV_confusion<- HZV_screening_excel%>%  # new object
   mutate(result_type = case_when(
@@ -731,20 +744,24 @@ HZV_confusion<- HZV_screening_excel%>%  # new object
     human_code == 0 & decision_binary == 1 ~ "False Positive (FP)",
     human_code == 1 & decision_binary == 0 ~ "False Negative (FN)"
   ))
-view(HZV_confusion)
-saveRDS(HZV_confusion, "validation/HZV/outputs/HZV_confusion.rds")
+# view(HZV_confusion)
+
+saveRDS(
+  HZV_confusion,
+  here("validation", "HZV", "outputs", "HZV_confusion.rds")
+  )
 
 # Extract the FNs from "HZV_confusion"
 HZV_FN<- HZV_confusion%>%
   filter(result_type== "False Negative (FN)") 
-view(HZV_FN)
+# view(HZV_FN)
 # This is the new variable containing all the False Negatives(FNs).
 
 HZV_FN <- HZV_FN |> 
   dplyr::select(ID, title, abstract) #preparing the dataset for the next screening round
 
-writexl::write_xlsx(HZV_FN, "validation/HZV/outputs/HZV_FN.xlsx")
-saveRDS(HZV_FN, "validation/HZV/outputs/HZV_FN.rds")
+writexl::write_xlsx(HZV_FN, here("validation", "HZV", "outputs", "HZV_FN.xlsx"))
+saveRDS(HZV_FN, here("validation", "HZV", "outputs", "HZV_FN.rds"))
 ```
 
 With the False Negatives now stored in an object called 'HZV_FN', we will export this dataset to review the exclusion reasons provided by `AIscreenR` (column "detailed_description"). This analysis will directly inform the necessary refinements to our screening prompt.
@@ -776,7 +793,10 @@ Evaluation Rule: Does the study meet all the inclusion criteria? Only include th
 If you are uncertain about the inclusion of a study or if the study shows signs that the full text might meet the inclusion criteria,
 choose INCLUDE to minimize the risk of missing relevant studies."
 
-writeLines(HZV_prompt2, "validation/HZV/prompts/HZV_prompt2") #saving the prompt in the corresponding folder
+writeLines(
+  HZV_prompt2, 
+  here("validation", "HZV", "prompts", "HZV_prompt2")
+  ) #saving the prompt in the corresponding folder
 ```
 
 **Screening the False Negatives using the optimised prompt**
@@ -803,7 +823,12 @@ On February 27, 2026, the `FN`s were screened with the optimized prompt. We hypo
 #   reps = 1
 #   )
 
-# saveRDS(HZV_FN_screening, "validation/HZV/outputs/HZV_FN_screening.rds")
+HZV_FN_screening <- readRDS(here("validation", "HZV", "outputs", "HZV_FN_screening.rds"))
+
+saveRDS(
+ HZV_FN_screening, 
+ here("validation", "HZV", "outputs", "HZV_FN_screening.rds")
+ )
 ```
 
 To evaluate the impact of the optimised prompt, we measured the reduction in False Negatives (`FN`s). This is calculated by subtracting the new `FN`s (optimized) from the `FN`s in the initial screening. This equals the prompt's effectiveness in capturing previously missed relevant references, thereby improving recall.
@@ -848,7 +873,7 @@ To validate the performance of GPT-5-mini in controlling `FN`s, we re-ran the or
   #)
 
 # Distribution of LLM-generated screening decisions
-HZV_FN_gpt5_screening <- readRDS("validation/HZV/outputs/HZV_FN_gpt5_screening.rds")
+HZV_FN_gpt5_screening <- readRDS(here("validation", "HZV", "outputs", "HZV_FN_gpt5_screening.rds"))
 
 HZV_FN_gpt5_screening$answer_data %>%  
   count(decision_binary) #Checking the raw numbers
@@ -856,7 +881,10 @@ HZV_FN_gpt5_screening$answer_data %>%
 view(HZV_FN_gpt5_screening$answer_data) # inspect the data
 
 #Saving the results file
-saveRDS(HZV_FN_gpt5_screening, "validation/HZV/outputs/HZV_FN_gpt5_screening.rds")
+saveRDS(
+  HZV_FN_gpt5_screening, 
+  here ("validation", "HZV", "outputs", "HZV_FN_gpt5_screening.rds")
+  )
 ```
 
 GPT-5-mini included 33 `FN` references (**69%** `FN` reduction rate), relative to the 29 references included by GPT-4o-mini (**60%** `FN` reduction rate). This represents a **9%** screening performance gain with GPT-5-mini over GPT-4o-mini 👏
@@ -897,10 +925,10 @@ In **HZV screening 2 using GPT-4o-mini**, `AIscreenR` included 1,367 and exclude
 #| warning: FALSE
 #| output: FALSE
 
-HZV_screening2 <- readRDS("validation/HZV/outputs/HZV_screening2.rds")
+HZV_screening2 <- readRDS(here("validation", "HZV", "outputs", "HZV_screening2.rds"))
 
 #Saving the results file
-saveRDS(HZV_screening2, "validation/HZV/outputs/HZV_screening2.rds")
+saveRDS(HZV_screening2, here("validation", "HZV", "outputs", "HZV_screening2.rds"))
 
 # Preview of the screening results data.
 view(HZV_screening2$answer_data) # inspect the data
@@ -916,7 +944,10 @@ HZV_screening2$answer_data$decision_binary[is.na(HZV_screening2$answer_data$deci
 HZV_screening2$answer_data %>%  
   count(decision_binary)
 
-writexl::write_xlsx(HZV_screening2$answer_data, "validation/HZV/outputs/HZV_screening2.xlsx") # Export to Excel
+writexl::write_xlsx(
+  HZV_screening2$answer_data,
+  here("validation", "HZV", "outputs", "HZV_screening2.xlsx")
+  ) # Export to Excel
 ```
 
 We prepare the `confusion matrix`:
@@ -957,7 +988,7 @@ HZV_confusion2_final <- HZV_confusion2_df %>% # using the dataframe (df)
     AIScreenR = if_else(decision_binary == 1, "Included", "Excluded")
   ) %>%
     pivot_wider(id_cols = Human,names_from = AIScreenR,values_from = n)
-View(HZV_confusion2_final)
+# View(HZV_confusion2_final)
 ```
 
 The evaluation of the **HZV screening 2 using GPT-4o-mini** (n = 11,445 references from the searches) is shown in @tbl-confusion-matrix2_gpt4omini.
@@ -977,7 +1008,7 @@ confusion2_ordered <- HZV_confusion2_final %>%
   select(Human, Included, Excluded) # Reorder columns to put "Included" first
 
 # 2. Saving the Excel file for this table
-write_xlsx(HZV_confusion2_final, "validation/HZV/outputs/HZV_confusion2_final.xlsx")
+write_xlsx(HZV_confusion2_final, here("validation", "HZV", "outputs", "HZV_confusion2_final.xlsx"))
 
 # 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
 if (knitr::is_html_output()) {
@@ -1042,8 +1073,8 @@ Interpreting the results of **HZV screening 2 using GPT-4o-mini**:
 HZV_analysis2<- screen_analyzer(HZV_screening2, human_decision = human_code, key_result = FALSE)
 
 # Saving the analysis of the screening results
-saveRDS(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.rds")
-writexl::write_xlsx(HZV_analysis2, "validation/HZV/outputs/HZV_analysis2.xlsx")
+saveRDS(HZV_analysis2, here("validation", "HZV", "outputs", "HZV_analysis2.rds"))
+writexl::write_xlsx(HZV_analysis2, here("validation", "HZV", "outputs", "HZV_analysis2.xlsx"))
 ```
 
 | Performance metric | Value | Interpretation |
@@ -1090,9 +1121,11 @@ Running the screening using the optimized prompt, the entire dataset & `GPT-5-mi
 #| warning: FALSE
 #| output: FALSE
 
-HZV_screening_5gpt <- readRDS("validation/HZV/outputs/HZV_screening_5gpt.rds")
+HZV_screening_5gpt <- readRDS(
+  here("validation", "HZV", "outputs", "HZV_screening_5gpt.rds")
+  )
 # Preview of the screening results data.
-view(HZV_screening_5gpt$answer_data) # inspect the data
+# view(HZV_screening_5gpt$answer_data) # inspect the data
 
 # Distribution of LLM-generated screening decisions
 HZV_screening_5gpt$answer_data%>%  
@@ -1106,7 +1139,7 @@ HZV_screening_5gpt$answer_data %>%
   count(decision_binary)
 
 #Saving the results file
-saveRDS(HZV_screening_5gpt, "validation/HZV/outputs/HZV_screening_5gpt.rds")
+saveRDS(HZV_screening_5gpt, here("validation", "HZV", "outputs", "HZV_screening_5gpt.rds"))
 ```
 
 In **HZV screening using GPT-5-mini**, `AIscreenR` excluded 9,366 references and included 2,079. Of note, *two* references were marked as 'NA' by the software. We checked these manually and reclassified them as excluded (0) as they are not deemed relevant to the study.
@@ -1120,8 +1153,8 @@ In **HZV screening using GPT-5-mini**, `AIscreenR` excluded 9,366 references and
 ## Organizing the data in a data frame.
 # Preparing the raw data for the metrics:
 HZV_confusion2_gpt5 <- table( Human = HZV_screening_5gpt$answer_data$human_code, AI = HZV_screening_5gpt$answer_data$decision_binary)
-print(HZV_confusion2_gpt5)
-colnames(HZV_confusion2_gpt5)
+# print(HZV_confusion2_gpt5)
+# colnames(HZV_confusion2_gpt5)
 ```
 
 ```{r}
@@ -1142,7 +1175,7 @@ HZV_confusion2_gpt5_final <- HZV_confusion2_gpt5 %>% # using the dataframe (df)
     AIscreenR = if_else(decision_binary == 1, "Included", "Excluded")
   ) %>%
     pivot_wider(id_cols = Human,names_from = AIscreenR,values_from = n)
-View(HZV_confusion2_gpt5_final)
+# View(HZV_confusion2_gpt5_final)
 ```
 
 The evaluation of the **HZV screening using GPT-5-mini** is shown in @tbl-HZV_confusion2_gpt5.
@@ -1161,12 +1194,12 @@ confusion2_gpt5_ordered <- HZV_confusion2_gpt5_final %>%
   select(Human, Included, Excluded) # Reorder columns to put "Included" first
 
 # 2. Saving the Excel file for this table
-write_xlsx(HZV_confusion2_gpt5_final, "validation/HZV/outputs/HZV_confusion2_gpt5_final.xlsx")
+write_xlsx(HZV_confusion2_gpt5_final, here("validation", "HZV", "outputs", "HZV_confusion2_gpt5_final.xlsx"))
 
 # 3. Display table (gt object in HTML; clean Markdown pipe table with Total row in GFM)
 if (knitr::is_html_output()) {
   confusion2_gpt5_ordered %>%
-    gt(rowname_col = "Human") %>%
+    gt(rowname_col = "Human") %> %
     tab_header(
       title = "Confusion matrix AIscreenR vs HZV team - optimized prompt using `GPT-5-mini`",
       subtitle = "Performance analysis in study selection"
@@ -1227,10 +1260,10 @@ We estimate the metrics using the `screen_analyzer` function in `AIscreenR`.
 
 # Run the analyzer function to estimate the metrics
 HZV_5gpt_analysis<-screen_analyzer(HZV_screening_5gpt, human_decision = human_code, key_result = FALSE)
-HZV_5gpt_analysis
+# HZV_5gpt_analysis
 
 # Saving the analysis of the screening results
-saveRDS(HZV_5gpt_analysis, "validation/HZV/outputs/HZV_5gpt_analysis.rds")
+saveRDS(HZV_5gpt_analysis, here("validation", "HZV", "outputs", "HZV_5gpt_analysis.rds"))
 ```
 
 | Performance metric | Value | Interpretation |

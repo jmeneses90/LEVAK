@@ -44,8 +44,8 @@ Adult Vaccination Program in Norway, referred to as **LEVAK** (in
 Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be
 an interactive living evidence hub covering the three vaccines included
 in the national program: `COVID-19`, `influenza`, and `pneumococcal`
-vaccines alongside research on `public attitudes toward vaccination`,
-`information disorders`, and interventions to
+vaccines alongside research on `public attitudes toward vaccination`
+(including `information disorders`) and interventions to
 `increase uptake/coverage`.
 
 We evaluated the performance `AIscreenR` for title and abstract
@@ -58,7 +58,7 @@ screening decisions serve as the reference standard.
 
 We prepared the reference library and developed prompts based on the
 selection criteria used in the HTA. We present a confusion matrix and
-report performance metrics, including accuracy and workload savings.
+report performance metrics, including recall and specificity.
 
 The screening results presented in this report are the product of an
 iterative process. An initial screening `HZV Screening 1` was conducted
@@ -418,9 +418,6 @@ We centralize all packages and functions used for the evaluation and
 reporting into a dedicated code chunk.
 
 ``` r
-#install.packages("rsconnect")
-library(rsconnect)
-
 # Load packages and libraries
 library(AIscreenR)
 library(writexl)
@@ -442,8 +439,10 @@ library(future)
 library(openxlsx)
 library(languageserver)
 library(knitr)
+library(rsconnect)
+library(here)
 
-devtools::install_github("MikkelVembye/AIscreenR") # most recent pakcage updates
+# devtools::install_github("MikkelVembye/AIscreenR") # most recent pakcage updates
 ```
 
 ### API Key 🔑
@@ -456,7 +455,7 @@ following code:
 ``` r
 # usethis::edit_r_environ() # Run this code to open your .Renviron file and  write CHATGPT_KEY=your_key. Thereafter, close and save the .Renviron file and restart RStudio (ctrl + shift + F10). From now on, the AIscreenR functions will automatically use get_api_key() to retrieve your API key from your R environment. 
 
-get_api_key() # To check the API Key was saved successfully.
+# get_api_key() # To check the API Key was saved successfully.
 ```
 
 ### Importing the dataset
@@ -470,7 +469,7 @@ represents a unique study ([Vembye et al. 2025](#ref-vembye2025)).
 First, we import the references that will be screened by `AIscreenR`.
 
 ``` r
-HZV_references<-read_excel("validation/HZV/data/HZV_References.xlsx")
+HZV_references<-read_excel(here("validation", "HZV", "data", "HZV_References.xlsx"))
 # This is the main file from the search results and coded with the screening decision from the  human reviewers (content experts).
 
 # In case you want to restrict the dataframe only to the variables required by AIscreenR: 
@@ -478,7 +477,10 @@ HZV_references <- HZV_references %>%
   select(ID, human_code, title, abstract, studyid)
 
 # saving the file in the data folder
-saveRDS(HZV_references, "validation/HZV/data/HZV_references.rds")
+saveRDS(
+  HZV_references,
+  here("validation", "HZV", "data", "HZV_references.rds")
+)
 ```
 
 ### Missing titles check
@@ -588,7 +590,11 @@ following variables:
   and 0 for exclusion.
 
 ``` r
-HZV_screening <- readRDS("validation/HZV/outputs/HZV_screening.rds") # load the screening results
+HZV_screening <- readRDS(
+  here("validation", "HZV", "outputs", "HZV_screening.rds")
+)
+
+# load the screening results
 
 # Preview of the screening results data.
 view(HZV_screening$answer_data) # inspect the data
@@ -598,7 +604,10 @@ HZV_screening$answer_data %>%
   count(decision_binary)
 
 #Saving the screening results file
-saveRDS(HZV_screening, "validation/HZV/outputs/HZV_screening.rds")
+saveRDS(
+  HZV_screening, 
+  here("validation", "HZV", "outputs", "HZV_screening.rds")
+)
 ```
 
 `AIscreenR` excluded 10,227 references and included 1,214.
@@ -727,8 +736,8 @@ HZV_analysis<-screen_analyzer(HZV_screening, human_decision = human_code, key_re
 View(HZV_analysis)
 
 # Saving the analysis of the screening results
-saveRDS(HZV_analysis, "validation/HZV/outputs/HZV_analysis.rds")
-writexl::write_xlsx(HZV_analysis, "validation/HZV/outputs/HZV_analysis.xlsx")
+saveRDS(HZV_analysis, here("validation", "HZV", "outputs", "HZV_analysis.rds"))
+writexl::write_xlsx(HZV_analysis, here("validation", "HZV", "outputs", "HZV_analysis.xlsx"))
 ```
 
 The following table presents the key performance metrics of `AIscreenR`
@@ -780,7 +789,9 @@ by `AIscreenR`.
 
 ``` r
 # Create the groups in the confusion matrix: TP, TN, FN, FP
-HZV_screening_excel <- read_excel("validation/HZV/outputs/HZV_screening_excel.xlsx")
+HZV_screening_excel <- read_excel(
+  here("validation", "HZV", "outputs", "HZV_screening_excel.xlsx")
+  )
 
 HZV_confusion<- HZV_screening_excel%>%  # new object
   mutate(result_type = case_when(
@@ -789,20 +800,24 @@ HZV_confusion<- HZV_screening_excel%>%  # new object
     human_code == 0 & decision_binary == 1 ~ "False Positive (FP)",
     human_code == 1 & decision_binary == 0 ~ "False Negative (FN)"
   ))
-view(HZV_confusion)
-saveRDS(HZV_confusion, "validation/HZV/outputs/HZV_confusion.rds")
+# view(HZV_confusion)
+
+saveRDS(
+  HZV_confusion,
+  here("validation", "HZV", "outputs", "HZV_confusion.rds")
+  )
 
 # Extract the FNs from "HZV_confusion"
 HZV_FN<- HZV_confusion%>%
   filter(result_type== "False Negative (FN)") 
-view(HZV_FN)
+# view(HZV_FN)
 # This is the new variable containing all the False Negatives(FNs).
 
 HZV_FN <- HZV_FN |> 
   dplyr::select(ID, title, abstract) #preparing the dataset for the next screening round
 
-writexl::write_xlsx(HZV_FN, "validation/HZV/outputs/HZV_FN.xlsx")
-saveRDS(HZV_FN, "validation/HZV/outputs/HZV_FN.rds")
+writexl::write_xlsx(HZV_FN, here("validation", "HZV", "outputs", "HZV_FN.xlsx"))
+saveRDS(HZV_FN, here("validation", "HZV", "outputs", "HZV_FN.rds"))
 ```
 
 With the False Negatives now stored in an object called ‘HZV_FN’, we
@@ -835,7 +850,10 @@ Evaluation Rule: Does the study meet all the inclusion criteria? Only include th
 If you are uncertain about the inclusion of a study or if the study shows signs that the full text might meet the inclusion criteria,
 choose INCLUDE to minimize the risk of missing relevant studies."
 
-writeLines(HZV_prompt2, "validation/HZV/prompts/HZV_prompt2") #saving the prompt in the corresponding folder
+writeLines(
+  HZV_prompt2, 
+  here("validation", "HZV", "prompts", "HZV_prompt2")
+  ) #saving the prompt in the corresponding folder
 ```
 
 **Screening the False Negatives using the optimised prompt**
@@ -860,7 +878,12 @@ using the gpt-4o-mini model.
 #   reps = 1
 #   )
 
-# saveRDS(HZV_FN_screening, "validation/HZV/outputs/HZV_FN_screening.rds")
+HZV_FN_screening <- readRDS(here("validation", "HZV", "outputs", "HZV_FN_screening.rds"))
+
+saveRDS(
+ HZV_FN_screening, 
+ here("validation", "HZV", "outputs", "HZV_FN_screening.rds")
+ )
 ```
 
 To evaluate the impact of the optimised prompt, we measured the
@@ -907,7 +930,7 @@ model variable to GPT-5-mini, and compared the results.
   #)
 
 # Distribution of LLM-generated screening decisions
-HZV_FN_gpt5_screening <- readRDS("validation/HZV/outputs/HZV_FN_gpt5_screening.rds")
+HZV_FN_gpt5_screening <- readRDS(here("validation", "HZV", "outputs", "HZV_FN_gpt5_screening.rds"))
 
 HZV_FN_gpt5_screening$answer_data %>%  
   count(decision_binary) #Checking the raw numbers
@@ -915,7 +938,10 @@ HZV_FN_gpt5_screening$answer_data %>%
 view(HZV_FN_gpt5_screening$answer_data) # inspect the data
 
 #Saving the results file
-saveRDS(HZV_FN_gpt5_screening, "validation/HZV/outputs/HZV_FN_gpt5_screening.rds")
+saveRDS(
+  HZV_FN_gpt5_screening, 
+  here ("validation", "HZV", "outputs", "HZV_FN_gpt5_screening.rds")
+  )
 ```
 
 GPT-5-mini included 33 `FN` references (**69%** `FN` reduction rate),
