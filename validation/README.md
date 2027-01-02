@@ -1,6 +1,6 @@
 # LEVAK validation framework
 Jose F. Meneses-Echavez
-2027-01-01
+2027-01-02
 
 - [Background](#background)
 - [Objective](#objective)
@@ -107,11 +107,27 @@ updated)
 
 ## Background
 
-The study selection (screening) process in the living evidence map for
-the Adult Immunisation in Norway
-[LEVAK](https://github.com/jmeneses90/LEVAK) is supported by the
-[AIscreenR](https://mikkelvembye.github.io/AIscreenR/index.html)
+LEVAK is intended to be an interactive living evidence hub covering the
+three vaccines included in the Adult Vaccination Program in Norway:
+`COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research
+on `public attitudes toward vaccination` (including
+`information disorders`) and interventions to
+`increase uptake/coverage`. The LEVAK team collaborates with the content
+experts (vaccine researchers) at the Norwegian Institute of Public
+Health to prioritize the research questions. A peer-reviewed search is
+run and deduplicated. The study selection (screening) is supported by
+the [AIscreenR](https://mikkelvembye.github.io/AIscreenR/index.html)
 package.
+
+We evaluated the performance `AIscreenR` for title and abstract
+screening, using a health technology assessment (HTA) of herpes zoster
+vaccination (HZV) as a benchmark \[@HZV_FHI2026\]. The content experts
+screened manually the 11,445 titles and abstracts, and their decisions
+serve as the reference standard.
+
+We prepared the reference library and developed prompts based on the
+selection criteria used in the HTA. We present a confusion matrix and
+report performance metrics, including recall and specificity.
 
 For a step-by-step guide on how to use `AIscreenR`, please refer to the
 [AIscreenR
