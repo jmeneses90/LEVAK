@@ -183,20 +183,20 @@ References from 2026 are used in this validation 1️⃣. To develop a robust pr
 The dataset is in RIS format. We will read the RIS file into a dataframe and then rename some columns for better clarity.
 
 ```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE}
-# ref_inf_valid_1 <- read_ris_to_dataframe("validation/data/influensa/inf_es/Influensa_effekt_validering_1st200.txt")
+ref_inf_valid_1 <- read_ris_to_dataframe("validation/data/influensa/inf_es/Influensa_effekt_validering_1st200.txt")
 
-# Rename U4 to "human_code"
-# ref_inf_valid_1 <- ref_inf_valid_1 %>%
-#   rename(human_code = U4)
+Rename U4 to "human_code"
+ref_inf_valid_1 <- ref_inf_valid_1 %>%
+  rename(human_code = U4)
 
-#Rename record_id to "ID"
-# ref_inf_valid_1 <- ref_inf_valid_1 %>%
-#   rename(ID = record_id)
+Rename record_id to "ID"
+ref_inf_valid_1 <- ref_inf_valid_1 %>%
+  rename(ID = record_id)
 
-# colnames(ref_inf_valid_1) #checking the columns
+colnames(ref_inf_valid_1) #checking the columns
 
 # saving the references in the workspace
-# saveRDS(ref_inf_valid_1, "validation/data/influensa/inf_es/ref_inf_valid_1.rds")
+saveRDS(ref_inf_valid_1, "validation/data/influensa/inf_es/ref_inf_valid_1.rds")
 ```
 
 ## Prompt
@@ -293,7 +293,9 @@ The content experts (human_coders) independently read the remaining `234 referen
 We first selected the remaining 234 references from 2026:
 
 ```{r, include= TRUE, echo=TRUE, message=FALSE, warning=FALSE}
-# references_inf_valid_2 <- read_ris_to_dataframe("data/Influensa_2d_2026_234_validering.txt")
+references_inf_valid_2 <- read_ris_to_dataframe(
+  here("validation", "data", "influensa", "inf_es", "Influensa_2d_2026_234_validering.txt")
+  )
 ```
 
 ```{r}
@@ -303,15 +305,15 @@ We first selected the remaining 234 references from 2026:
 #| warning: false
 #| results: 'hide'
 
-## Renaming U4 to 'human_code':
+Renaming U4 to 'human_code':
 
-# references_inf_valid_2 <- references_inf_valid_2 %>% 
-#   rename(human_code = U4)
+references_inf_valid_2 <- references_inf_valid_2 %>% 
+  rename(human_code = U4)
 
-#   # Rename record_id to "ID"
-# references_inf_valid_2 <- references_inf_valid_2 %>%
-#   rename(ID = record_id)
-# colnames(references_inf_valid_2) # check the column names to ensure they are correctly renamed.
+  # Rename record_id to "ID"
+references_inf_valid_2 <- references_inf_valid_2 %>%
+  rename(ID = record_id)
+colnames(references_inf_valid_2) # check the column names to ensure they are correctly renamed.
 ```
 
 **Screening** 
@@ -429,28 +431,28 @@ To preserve validity, we used the same prompt:
 After detailed analysis of the previous screening results, the content experts add *Immunogenicity* into the prompt. We test the results comparing against the previous two evaluations above.
 
 ```{r}
-# prompt_influensa_valid_2 <- "Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. Task: Evaluate the study meets the eligibility criteria below, based strictly on its title and abstract.
-# Eligibility Criteria
-# 1. Inclusion Criteria (Must meet ALL of the following):
-# - Population: Human participants of any age, health status, or vaccination history.
-# - Intervention: Explicitly evaluates the effects, efficacy, safety or immunogenicity of influenza vaccines. The study MUST report specific outcome data for influenza vaccines. Include immunogenicity studies only if they explicitly address the antibody response.
-# - Comparator: Any comparator (e.g., no vaccine, placebo vaccine, another influenza vaccine, or vaccine against another disease).
-# - Eligible Study Designs:
-# •	Experimental studies: Randomized controlled trials and quasi-experimental studies (non-randomized trials).
-# •	Observational studies: Post-marketing surveillance (Phase IV trials), case-control studies (traditional and test-negative), nested case-control, self-controlled case series, case-crossover studies, and cohort studies (prospective and retrospective).
-# •	Health-economic studies: Cost-effectiveness analysis (CEA), cost-utility analysis (CUA), cost-minimization analysis (CMA), cost-benefit analysis (CBA), and cost-consequence analysis.
-# •	Secondary research: systematic reviews (with or without meta-analysis), overviews of reviews, living evidence maps, and clinical guidelines explicitly based on systematic reviews.
-# 2. Exclusion Criteria (Exclude if ANY of the following apply):
-# - Missing Information: Insufficient details in the title/abstract to confirm eligibility; missing abstract (unless the title explicitly specifies an eligible study design); or missing title.
-# - Out of Scope: Non-human studies; studies not evaluating/reporting specific effects, efficacy, or safety data for influenza vaccines.
-# - Ineligible Study Designs: Cross-sectional studies; surveys or self-reported data lacking outcome validation; qualitative studies; narrative (non-systematic) reviews; scoping reviews; mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editor; and letters without original data.
-# Constraints & Rules
-# - Base your decision ONLY on the provided title and abstract. Full-text evaluation is not possible to confirm eligibility.
-# - Include a study ONLY if every inclusion criterion is met and no exclusion criterion applies.
-# Required Output Format
-# - Decision: [Include / Exclude]
-# - Primary Reason: [Briefly state the core reason for the decision]
-# - Rationale: [Provide a concise, step-by-step breakdown referencing specific criteria]"
+prompt_influensa_valid_2 <- "Role: You are an expert systematic review screener specializing in vaccinology and epidemiology. Task: Evaluate the study meets the eligibility criteria below, based strictly on its title and abstract.
+Eligibility Criteria
+1. Inclusion Criteria (Must meet ALL of the following):
+- Population: Human participants of any age, health status, or vaccination history.
+- Intervention: Explicitly evaluates the effects, efficacy, safety or immunogenicity of influenza vaccines. The study MUST report specific outcome data for influenza vaccines. Include immunogenicity studies only if they explicitly address the antibody response.
+- Comparator: Any comparator (e.g., no vaccine, placebo vaccine, another influenza vaccine, or vaccine against another disease).
+- Eligible Study Designs:
+•	Experimental studies: Randomized controlled trials and quasi-experimental studies (non-randomized trials).
+•	Observational studies: Post-marketing surveillance (Phase IV trials), case-control studies (traditional and test-negative), nested case-control, self-controlled case series, case-crossover studies, and cohort studies (prospective and retrospective).
+•	Health-economic studies: Cost-effectiveness analysis (CEA), cost-utility analysis (CUA), cost-minimization analysis (CMA), cost-benefit analysis (CBA), and cost-consequence analysis.
+•	Secondary research: systematic reviews (with or without meta-analysis), overviews of reviews, living evidence maps, and clinical guidelines explicitly based on systematic reviews.
+2. Exclusion Criteria (Exclude if ANY of the following apply):
+- Missing Information: Insufficient details in the title/abstract to confirm eligibility; missing abstract (unless the title explicitly specifies an eligible study design); or missing title.
+- Out of Scope: Non-human studies; studies not evaluating/reporting specific effects, efficacy, or safety data for influenza vaccines.
+- Ineligible Study Designs: Cross-sectional studies; surveys or self-reported data lacking outcome validation; qualitative studies; narrative (non-systematic) reviews; scoping reviews; mapping reviews; case reports; case series; editorials; conference proceedings; commentaries; replies to editor; and letters without original data.
+Constraints & Rules
+- Base your decision ONLY on the provided title and abstract. Full-text evaluation is not possible to confirm eligibility.
+- Include a study ONLY if every inclusion criterion is met and no exclusion criterion applies.
+Required Output Format
+- Decision: [Include / Exclude]
+- Primary Reason: [Briefly state the core reason for the decision]
+- Rationale: [Provide a concise, step-by-step breakdown referencing specific criteria]"
 ```
 
 ```{r}
@@ -546,7 +548,6 @@ After detailed analysis of the previous screening results, the content experts a
 ```
 
 
-
 ```{r}
 #| echo: false
 #| output: false
@@ -600,6 +601,31 @@ After detailed analysis of the previous screening results, the content experts a
 
 
 **Note** - The two `FN`s correspond to an scoping review [https://dx.doi.org/10.1016/j.vaccine.2026.128341](#0) and 2) a research letter without abstract (<https://dx.doi.org/10.1001/jama.2026.2173>)
+
+## stability assessment
+
+```{r}
+# inf_es_stab1 <-  tabscreen_gpt(
+#   data = ref_inf_valid_1,
+#   prompt = prompt_influensa_valid_2, 
+#   studyid = ID,
+#   title = title,
+#   abstract = abstract,
+#   model = "gpt-6-luna",
+#   reps = 1,
+#   decision_description = TRUE
+# )
+```
+
+
+```{r}
+saveRDS(
+  inf_es_stab1,
+  here("validation", "outputs", "influensa", "inf_es", "inf_es_stab1.rds") 
+)
+
+write.xlsx(inf_es_stab1,"validation/outputs/influensa/inf_es/inf_es_stab1.xlsx")
+```
 
 ## Burden of disease and risk groups 🫂
 
