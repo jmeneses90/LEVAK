@@ -22,13 +22,13 @@ editor: source
 
 # Summary
 
-This proof of concept evaluates the performance of an AI-assisted workflow for literature selection within the living evidence map for the Adult Vaccination Program in Norway, referred to as **LEVAK** (in Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an interactive living evidence hub covering the three vaccines included in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination`, `information disorders`, and interventions to `increase uptake/coverage`.
+This proof of concept evaluates the performance of an AI-assisted workflow for literature selection within the living evidence map for the Adult Vaccination Program in Norway, referred to as **LEVAK** (in Norwegian, *Levende Evidenskart for Vaksiner*). LEVAK is intended to be an interactive living evidence hub covering the three vaccines included in the national program: `COVID-19`, `influenza`, and `pneumococcal` vaccines alongside research on `public attitudes toward vaccination` (including `information disorders`) and interventions to `increase uptake/coverage`.
 
 We evaluated the performance `AIscreenR` for title and abstract screening, using a health technology assessment (HTA) of herpes zoster vaccination (HZV) as a benchmark [@HZV_FHI2026].
 
 Researchers at the Norwegian Institute of Public Health conducted the original manual screening of 11,445 titles and abstracts. Their screening decisions serve as the reference standard.
 
-We prepared the reference library and developed prompts based on the selection criteria used in the HTA. We present a confusion matrix and report performance metrics, including accuracy and workload savings.
+We prepared the reference library and developed prompts based on the selection criteria used in the HTA. We present a confusion matrix and report performance metrics, including recall and specificity.
 
 The screening results presented in this report are the product of an iterative process. An initial screening `HZV Screening 1` was conducted using a first draft of the prompt with GPT-4o-mini. After inspecting the false negatives, an optimized prompt was deployed in both GPT-4o-mini and GPT-5-mini to compare their performance. Based on the results of this iteration, we then conducted `HZV Screening 2` using both models.
 
@@ -259,9 +259,6 @@ We centralize all packages and functions used for the evaluation and reporting i
 #| warning: false
 #| results: 'hide'
 
-#install.packages("rsconnect")
-library(rsconnect)
-
 # Load packages and libraries
 library(AIscreenR)
 library(writexl)
@@ -283,8 +280,10 @@ library(future)
 library(openxlsx)
 library(languageserver)
 library(knitr)
+library(rsconnect)
+library(here)
 
-devtools::install_github("MikkelVembye/AIscreenR") # most recent pakcage updates
+# devtools::install_github("MikkelVembye/AIscreenR") # most recent pakcage updates
 ```
 
 ### API Key 🔑
@@ -300,7 +299,7 @@ devtools::install_github("MikkelVembye/AIscreenR") # most recent pakcage updates
 
 # usethis::edit_r_environ() # Run this code to open your .Renviron file and  write CHATGPT_KEY=your_key. Thereafter, close and save the .Renviron file and restart RStudio (ctrl + shift + F10). From now on, the AIscreenR functions will automatically use get_api_key() to retrieve your API key from your R environment. 
 
-get_api_key() # To check the API Key was saved successfully.
+# get_api_key() # To check the API Key was saved successfully.
 ```
 
 ### Importing the dataset
@@ -316,7 +315,7 @@ First, we import the references that will be screened by `AIscreenR`.
 #| warning: false
 #| results: false
 
-HZV_references<-read_excel("validation/HZV/data/HZV_References.xlsx")
+HZV_references<-read_excel(here("validation", "HZV", "data", "HZV_References.xlsx"))
 # This is the main file from the search results and coded with the screening decision from the  human reviewers (content experts).
 
 # In case you want to restrict the dataframe only to the variables required by AIscreenR: 
@@ -324,7 +323,10 @@ HZV_references <- HZV_references %>%
   select(ID, human_code, title, abstract, studyid)
 
 # saving the file in the data folder
-saveRDS(HZV_references, "validation/HZV/data/HZV_references.rds")
+saveRDS(
+  HZV_references,
+  here("validation", "HZV", "data", "HZV_references.rds")
+)
 ```
 
 ### Missing titles check
